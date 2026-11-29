@@ -28,7 +28,7 @@ explicit handoff. Follow [writing notes](references/modeling-guide.md#retain-imp
 
 ## Current boundary
 
-Targets plugin 0.12.1, CLI 0.12.1, Plan 0.24 and API 0.10.x. Hosted web themes require API 0.10.1.
+Targets plugin 0.12.2, CLI 0.12.2, Plan 0.24 and API 0.10.x. Publishing live screens requires API 0.10.2 or a later patch on that line.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
@@ -147,10 +147,10 @@ Plan content.
 
 After root adoption, run later First Draft commands from `.firstdraft/design/`; never initialize the generated root.
 
-Before reserving a hosted sketch Project, check for Chrome or `FIRSTDRAFT_CHROME_PATH`. After readiness,
-run `firstdraft_cli project start` and [share its URL](references/interview.md#interview-flow). Retry in the same
-folder. Without Chrome, if the owner chooses a local walkthrough, use ordinary `plan init`. Honor headless and
-Plan-only requests.
+After readiness, run `firstdraft_cli project start` for a new hosted interview and
+[share its URL](references/interview.md#interview-flow). Retry in the same planning folder.
+For a local-only walkthrough, keep the Plan and screen files on the owner's computer.
+Honor headless and Plan-only requests.
 
 When ready to author a Plan, establish or propose the application name. If the folder has no Plan file yet,
 initialize it (including in a Project just started for screen review):
@@ -179,8 +179,8 @@ Follow the [interview](references/interview.md#interview-flow). For a new app wi
 [sketches](references/sketch-review.md) and a working Plan together, using the same examples. Refine both
 in chat. Explain custom work from matching analysis.
 
-Resume existing work. If `plan init` preceded reservation, sketch locally and use that Project’s ordinary Plan
-commands. An empty Plan still needs the opening interview. Honor direct Plan, diagnostic or Compile requests and model a headless app directly. Delegation
+Resume existing work in the same planning folder. A Project started with `plan init` can add hosted Screens after
+its first successful Plan push. An empty Plan still needs the opening interview. Honor direct Plan, diagnostic or Compile requests and model a headless app directly. Delegation
 ends questions. Choose the design and include it in the read-back without waiting for design selection.
 [Compile approval](#read-back-and-approve-the-candidate-before-compile) still applies.
 
@@ -253,7 +253,7 @@ Compile waits for the user's go-ahead: they approve the candidate and its gaps, 
 made before the read-back counts only when it said not to wait for them, as in "decide everything and build it
 without checking with me". Delegating decisions, as with "make the rest of the decisions for me", is not a go-ahead.
 
-End the read-back with the same Project URL the owner has been reviewing. For a Plan-only Project, give
+End the read-back with the pinned URL of the published review the owner is approving. For a Plan-only Project, give
 `<service-origin>/projects/<project-id>` using the selected origin and the ID from `plan push`.
 Point out the diagram of records, fields and links, and the relevant available views of sample data, access,
 decisions and gaps. On a local-only walkthrough, link the selected local sketch. If the user already said not
@@ -277,25 +277,20 @@ analysis with gaps can; do not require removal of the corresponding Plan fields.
 
 ## Request the selected Compile journey
 
-On the user's go-ahead, read [Product Compile](references/diagnostics-and-recovery.md#product-compile) and compile
-into the current folder:
+Read [Product Compile](references/diagnostics-and-recovery.md#product-compile). For published screens, including
+a Project begun with `plan init` and `plan push`, use the current approved revision. Show any intervening changes.
 
 ```sh
 firstdraft_cli() { sh "<skill-dir>/scripts/firstdraft.sh" "$@"; }
-firstdraft_cli plan compile
+firstdraft_cli plan compile --revision <approved-review-uuid>
 ```
 
-Every Project reserved with `project start` needs `--revision <reviewed-uuid>` on that Compile command.
-Publish the review first and use the current revision the owner approved. If it is stale, show what changed.
+A reserved Project needs its first approved review before Compile. For Plan-only work, omit `--revision`.
+Check the root-adoption preconditions. The default `--output .` preserves root `.git` and archives planning
+files under `.firstdraft/design/`. Where required, including on Windows, append an absent output path such
+as `--output ./application`. Both use the service Compiler without creating a GitHub repository.
 
-The default output is equivalent to `plan compile --output .`. Read the root-adoption preconditions before invoking it. The CLI
-preserves an existing root `.git` and archives planning material under `.firstdraft/design/`. Use an absent path
-such as `firstdraft_cli plan compile --output ./application`, when those rules require it. Root adoption
-is POSIX-only; Windows requires an absent output path. Both forms use the service Compiler and create no GitHub
-repository.
-
-Invoke it exactly once without another confirmation or gap field; do not reimplement CLI internals. Tell the user
-it usually takes under a minute.
+Invoke once on approval, without another confirmation or gap field. Tell the user it usually takes under a minute.
 
 Report the output only after materialization verifies. On `request_outcome_unknown`, rerun the same command once,
 with the same output. A validated retained ID permits status and, after success, download. Never Compile

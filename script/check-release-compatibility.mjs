@@ -187,7 +187,7 @@ export function assertSkillsReleaseCompatibility({
 
   assert.equal(packageTemplate.name, compatibility.plugin_source.package);
   assert.deepEqual(packageTemplate.dependencies, packageDocument.dependencies);
-  assert.deepEqual(packageTemplate.bundleDependencies, ["jsonc-parser", "playwright-core"]);
+  assert.deepEqual(packageTemplate.bundleDependencies, ["jsonc-parser"]);
   assert.deepEqual(packageTemplate.publishConfig, {
     access: "public",
     provenance: true,

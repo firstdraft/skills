@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 
-export const cliRevision = "7c1ea55d9b5a264059491637609a8e1562a17284";
+export const cliRevision = "3fc1e6b30157869f904520ff3792b5e90bd592ea";
 export const cliRuntimeSha256 =
-  "b52d093bbe2e18f28cf1d65ce16b1cc35dccfce8ef5a3ea1ae8b21814b3a30a5";
+  "bad860174333913e454c10d83ce128cbbcad175996a45383a7acda480c989bcf";
 export const cliPackageName = "@firstdraft.com/cli";
-export const cliPackageVersion = "0.12.1";
+export const cliPackageVersion = "0.12.2";
 
 // What `firstdraft start` prints for production with no saved login and no token: it makes no request. The lines
 // come from the pinned CLI's src/agent-sentences.js, and the diagnostics reference quotes them.
@@ -87,7 +87,7 @@ export const packedFileAllowlist = [
   "src/review-theme.js",
   "src/root-output.js",
   "src/service-client.js",
-  "src/sketch-capture.js",
+  "src/sketch-sources.js",
   "src/uuid-v7.js",
   "src/version.js",
 ];

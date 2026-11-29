@@ -301,7 +301,7 @@ These pass analysis as `valid` with no gap:
   ask for a control. Leave `theme` out for always light.
 - **Tell, when the person gives a brand color:** use `web_theme.overrides.light` and `.dark` for website colors.
   For hosted screens, let the owner choose the theme in the [screen review](../sketch-review.md).
-  The CLI carries that choice into the published Plan and captures. Compile the approved revision.
+  The CLI carries that choice into the published Plan and live Screens. Compile the approved revision.
 - **Tell, for `"toggle"` with a native client:** the phone apps follow the system setting, and First Draft gives
   them no in-app switch. Recommend keeping `"toggle"`. When the person asked for the switch in the apps, say that
   you will write it, that it takes a while, and ask whether they want to see the app first.

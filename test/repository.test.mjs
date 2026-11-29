@@ -343,7 +343,7 @@ test("Claude Code packaging selects canonical authoring source exactly once", as
   });
   assert.equal(packageTemplate.version, version);
   assert.equal(installableManifest.version, version);
-  assert.deepEqual(packageTemplate.bundleDependencies, ["jsonc-parser", "playwright-core"]);
+  assert.deepEqual(packageTemplate.bundleDependencies, ["jsonc-parser"]);
   assert.deepEqual(installableManifest.skills, checkoutManifest.skills);
   assert.equal(installableManifest.userConfig, undefined);
 
