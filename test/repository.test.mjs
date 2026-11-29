@@ -46,7 +46,7 @@ const reviewedFixtureCompilerRelease =
   "foundation-plan-rails/compiler-application-2026-08-28-reviewed-realization";
 // The bundled Plan schema is a byte-for-byte copy of the service's schema. This constant is its only digest record:
 // the service's release check reads it here by name, so keep the name and the one-line string.
-const foundationPlanSchemaDigest = "88c72a5ce5699bddc5da880f298dad907272f70f27e72384326a9b8fc30e03f0";
+const foundationPlanSchemaDigest = "64ab996f933e90254edc9d697d6a090a8cfa1109976b62824260e08c1bfb8072";
 const prettyJsonSha256 = (value) =>
   createHash("sha256")
     .update(`${JSON.stringify(value, null, 2)}\n`)
@@ -343,7 +343,7 @@ test("Claude Code packaging selects canonical authoring source exactly once", as
   });
   assert.equal(packageTemplate.version, version);
   assert.equal(installableManifest.version, version);
-  assert.deepEqual(packageTemplate.bundleDependencies, ["playwright-core"]);
+  assert.deepEqual(packageTemplate.bundleDependencies, ["jsonc-parser", "playwright-core"]);
   assert.deepEqual(installableManifest.skills, checkoutManifest.skills);
   assert.equal(installableManifest.userConfig, undefined);
 

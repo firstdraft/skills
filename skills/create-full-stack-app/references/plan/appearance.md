@@ -1,24 +1,23 @@
 ---
 name: appearance
-description: application.appearance: theme, tint_color, and background_color for the website and native apps, plus the icons every app gets. Open it when the person mentions dark mode, brand colors, or icons.
+description: application.appearance: theme, web_theme, tint_color, and background_color for the website and native apps, plus the icons every app gets. Open it when the person mentions dark mode, brand colors, or icons.
 ---
 
 # Appearance
 
-`application.appearance` has three keys. `theme` chooses light and dark behavior for the website and any native
-client. `tint_color` and `background_color` are brand colors that only the native iPhone and Android clients use.
+`application.appearance` has four keys. `theme` chooses light and dark behavior for the website and any native
+client. `web_theme` styles the website. `tint_color` and `background_color` set the native iPhone and Android colors.
 Every app also gets a favicon, a touch icon, and a web manifest without any Plan choice; the Plan cannot change them.
 
-Use `theme` for "dark mode", "follow my phone's setting", or "let people choose". Use the colors only together with
-a [native client](native-apps.md). The website's buttons, links, and backgrounds keep the stock shadcn Zinc
-(gray-and-black) tokens in `app/assets/stylesheets/theme.css` whatever the Plan says; a web brand color is work after
-Compile. An Entity's icon is on [Entities](entities.md).
+Use `theme` for "dark mode", "follow my phone's setting", or "let people choose". Use `web_theme` for website
+colors, type, and shape. See [Native apps](native-apps.md) for native clients and [Entities](entities.md) for Entity icons.
 
-- **First Draft generates:** the theme mode in an initializer, the layout's classes and theme-color metadata, the
+- **First Draft generates:** authored web theme rules in `app/assets/stylesheets/theme.css`, the theme mode in an
+  initializer, the layout's classes and theme-color metadata, the
   theme script and Light / Dark / System selector when the mode needs them, one browser spec for `auto` and
   `toggle`, matching static error pages and manifest colors, native color assets and native light or dark selection,
   and black-on-white monogram icons for every app.
-- **You write after Compile:** web brand colors in `app/assets/stylesheets/theme.css`, replacement icon artwork,
+- **You write after Compile:** custom component styles, replacement icon artwork,
   and an in-app Light / Dark / System control in a native client.
 
 Where analysis leaves something out, it reports a gap code such as
@@ -91,10 +90,29 @@ choice lives in the browser's `localStorage`; no Account column stores it.
 | Key | Required | Values | Default | Generates |
 | --- | --- | --- | --- | --- |
 | `theme` | no | `"light"`, `"dark"`, `"auto"`, `"toggle"`, lower case | `"light"` | See [What each theme generates](#what-each-theme-generates). Any other value, `null`, or `"Dark"` is rejected (`foundation_plan.schema.const`). |
+| `web_theme` | no | A preset combines `brand` (grove, berry, lake), `typography` (sans, serif, humanist), and `corners` (crisp, classic, soft). Use `overrides` alone to customize Core defaults, or add it to a preset. It contains `light`, `dark`, and `shared` token maps, with optional `prose`. | Omitted | Applies the authored web theme to the Rails app. |
 | `tint_color` | no | a color, below | iOS: the system accent; Android: `#1565C0` light, `#90CAF9` dark | Native only: iOS `AccentColor` asset, set as the window's tint (native bars, tabs, and buttons); Android `foundation_accent`, used as Material `colorPrimary`. Links and buttons inside the web pages keep the website's colors. |
 | `background_color` | no | a color, below | white light, black dark | Native only: iOS `FoundationBackground` asset; Android `foundation_background`, used as `colorSurface` and window background. It fills the launch screen, the window, and the web view behind the page. Each web page paints its own `--background` over it, so it shows while a page loads, at overscroll, and on native screens. |
 
-A color is one of:
+For primary buttons, this complete `web_theme` value changes one color in each mode:
+
+```json
+{
+  "overrides": {
+    "light": { "--primary": "#165949" },
+    "dark": { "--primary": "#9bd6b7" },
+    "shared": {}
+  }
+}
+```
+
+Compile writes the light and dark values into `app/assets/stylesheets/theme.css`. Each color override is a
+six-digit hexadecimal value. Ordinary generated `.text-link` anchors inherit their
+surrounding text color and use a muted hover color. To give those links their own brand color, update the
+`.text-link` rule in `app/assets/stylesheets/application.tailwind.css` after Compile. A prose link can use the
+separate prose color settings.
+
+A native color is one of:
 
 | Shape | Example | Generates |
 | --- | --- | --- |
@@ -244,12 +262,6 @@ Nothing else in a Plan names `appearance`. Two other Application keys decide wha
 
 ## Not generated
 
-- **Web brand colors.** No Plan key changes the website's buttons, links, or backgrounds; no gap is reported. After
-  Compile, edit `app/assets/stylesheets/theme.css`. Primary buttons read `--primary` and `--primary-foreground`.
-  Each token appears in three blocks: `:root` (light), `.dark`, and the `prefers-color-scheme: dark` block that
-  `auto` and `toggle` use. Values are `oklch(…)`; any CSS color works. Generated text links use the `text-link`
-  class in `app/assets/stylesheets/application.tailwind.css`, underlined in the surrounding text color; a colored
-  link means adding a color there. Check contrast in each mode you ship.
 - **An in-app theme control in a native client.** With `"toggle"` and a native client, analysis reports
   `foundation_plan.gap.appearance.native_theme_preference.not_generated`, status `partially_generated`, at
   `application.appearance.theme`. The Plan stays `valid` and Compile succeeds. The iPhone and Android apps and the
@@ -278,7 +290,7 @@ Nothing else in a Plan names `appearance`. Two other Application keys decide wha
 These pass analysis as `valid` with no gap:
 
 - **`tint_color` or `background_color` without a native client.** They generate nothing: the compiled website is
-  identical to the same Plan with only `"theme": "light"`. Tell the person the website keeps its stock colors.
+  identical to the same Plan with only `"theme": "light"`. Use `web_theme` for website colors.
 - **A colored icon expectation.** Colors never reach the favicon or touch icon.
 - **A name that starts with an accent, emoji, or symbol.** The icon is a plain circle; the name itself is kept.
 
@@ -287,8 +299,9 @@ These pass analysis as `valid` with no gap:
 - **Ask:** "Should the app always be light, always dark, follow the device, or let each person choose?"
   Recommend `"auto"` when the person mentions dark mode without asking for a switch, and `"toggle"` only when they
   ask for a control. Leave `theme` out for always light.
-- **Tell, when the person gives a brand color:** the website keeps its stock gray-and-black controls; the color
-  reaches only native apps through `tint_color`. Offer to change `theme.css` after Compile.
+- **Tell, when the person gives a brand color:** use `web_theme.overrides.light` and `.dark` for website colors.
+  For hosted screens, let the owner choose the theme in the [screen review](../sketch-review.md).
+  The CLI carries that choice into the published Plan and captures. Compile the approved revision.
 - **Tell, for `"toggle"` with a native client:** the phone apps follow the system setting, and First Draft gives
   them no in-app switch. Recommend keeping `"toggle"`. When the person asked for the switch in the apps, say that
   you will write it, that it takes a while, and ask whether they want to see the app first.

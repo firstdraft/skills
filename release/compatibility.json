@@ -1,7 +1,7 @@
 {
   "format": "firstdraft.release-compatibility/1",
   "component": "skills",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "plugin_source": {
     "package": "@firstdraft.com/claude-code",
     "tarball_sha256": "942d5a88af1bc257802c7166d0316e6b24a18d09f00643e726deb39b072f3f23"
@@ -12,7 +12,7 @@
       "< 0.11.0"
     ],
     "cli": [
-      "= 0.12.0"
+      "= 0.12.1"
     ],
     "foundation_plan_formats": [
       "firstdraft.foundation-plan.sketch/0.24"

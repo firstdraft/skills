@@ -96,6 +96,18 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-11-28: Review linked screens and choose a web theme
+
+**Skills — released in plugin 0.12.1.**
+
+- Existing apps: nothing to do. To adopt a theme in an existing Rails app, review its current styles with the owner.
+
+Owners can follow links between captured screens, copy a reference to an element for feedback, and choose a web
+theme for the next publication. Publishing the screens carries the theme choice into the reviewed Foundation Plan.
+The Rails app compiled from that revision uses the Plan’s web theme. See the
+[screen review guide](skills/create-full-stack-app/references/sketch-review.md) and
+[Appearance](skills/create-full-stack-app/references/plan/appearance.md).
+
 ## 2026-11-27: Walk through setup in the reviewed Project
 
 **Skills — released in plugin 0.12.0.**

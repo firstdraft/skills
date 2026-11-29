@@ -10,8 +10,8 @@ other prefix or suffix, and any interleaved output fail closed. Branch on the ob
 fields rather than the human-readable `detail` or broad process exit status. A successful `plan compile` or
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
-This plugin bundles `@firstdraft.com/cli@0.12.0`. Its exact reviewed revision and runtime digest are owned by
-[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.12.0/script/cli-contract/config.mjs)
+This plugin bundles `@firstdraft.com/cli@0.12.1`. Its exact reviewed revision and runtime digest are owned by
+[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.12.1/script/cli-contract/config.mjs)
 at this plugin's protected release tag. The version alone does not establish that First Draft accepts this setup;
 [`start`](#check-readiness-with-start) asks it. These source checks do not prove plugin/catalog publication, service
 authentication, staging compatibility, or a complete user journey.
@@ -107,7 +107,7 @@ it says.
 ## Local state and credentials
 
 `.firstdraft/foundation-plan.json` is the agent-authored candidate. `.firstdraft/state.json` is private,
-CLI-owned Project, origin, and ETag state. The Sketches receipts and pending request under `.firstdraft/`,
+CLI-owned Project, origin, and ETag state. The screen review receipts and pending request under `.firstdraft/`,
 the hosted writer PID in `.firstdraft-root-output/hosted-writer.pid`, and `.firstdraft/compilation.json` are private: `plan compile` and
 `compilation download` record there the Compilation whose code they wrote, and reports and notes about generated code
 name it. After root
@@ -124,7 +124,7 @@ Plans resumed without the flag.
 `start` and the login commands do not read the Project, so give them its origin. For new work that is production,
 or staging when the user asked for it. In a resumed Project, read only `api_url` from `.firstdraft/state.json`. When
 it has one, set `FIRSTDRAFT_API_URL` to it for `start` and both login steps, production included, so that a variable
-already in the environment cannot select another origin; a printed `--staging` agrees with the staging URL. A reserved Sketches Project saves its origin at `project start`. An unreserved Plan-only folder without an
+already in the environment cannot select another origin; a printed `--staging` agrees with the staging URL. A Project reserved for screen review saves its origin at `project start`. An unreserved Plan-only folder without an
 `api_url` uses the new-work origin. When the state cannot be read, ask the
 user which environment the Project uses.
 
@@ -240,7 +240,7 @@ so the read-back covers the complete GapSet. For a hosted sketch review, use `sk
 the revision it returns. On approval, use `plan compile --revision <reviewed-uuid>` with the requested output.
 For a Plan-only Project, use `plan push`. Its `plan compile` repeats that exact-byte push.
 
-### Hosted Sketches recovery
+### Hosted screen review recovery
 
 - After an interrupted publish, replay `sketches publish` in the same folder. If another writer is active,
   wait for it. After a killed writer, check `.firstdraft-root-output/hosted-writer.pid` and verify that its
@@ -248,7 +248,9 @@ For a Plan-only Project, use `plan push`. Its `plan compile` repeats that exact-
   is empty, first verify that every writer, Compile and download using this folder has stopped. Preserve any
   journal or artifact files and the pending publication. Then replay the publish.
 - For `409 sketch_review_conflict`,
-  reconcile against the current review and Head as [publishing a correction](sketch-review.md#make-the-first-walkthrough) describes.
+  check the current theme selection as well as the review and Head. Reconcile them as [publishing a correction](sketch-review.md#make-the-first-walkthrough) describes.
+- If the service says it cannot render authored web theme overrides, preserve the working Plan. Share the local screens until the owner can publish to a service that supports hosted themes.
+- If the service rejects the working web theme (`422 invalid_review_theme`), check its preset and override values against [Appearance](plan/appearance.md) before publishing again.
 - With `422 invalid_sketch_review`, repair the input named in `response.detail`. With Plan diagnostics, repair the
   Plan and any affected screens. `413 payload_too_large` calls for a smaller review. `413 sketch_quota_reached`
   means the Project has reached its review storage limit. A smaller review may fit within the byte limit.
@@ -308,11 +310,10 @@ application through ordinary development.
 
 Run `firstdraft_cli plan setup` from the planning workspace or from a fresh clone of the compiled app. The CLI
 can identify the Project from the app's `.firstdraft/gaps.json` when planning state is absent. Pass
-`--revision <review-id>` to read a specific sketch review, and `--workshop` for the workshop steps.
+`--revision <review-id>` to read a specific screen review, and `--workshop` for the workshop steps.
 
 To guide setup for the compiled app from a clone, compare `review.plan_sha256` with `source.sha256` in
-`.firstdraft/gaps.json`. If they differ, tell the owner the list describes a different Plan. For a Sketches
-Project, use `--revision` to read the review that matches the compiled Plan if you have its ID. Leave provider
+`.firstdraft/gaps.json`. If they differ, tell the owner the list describes a different Plan. For a Project with published screens, use `--revision` to read the review that matches the compiled Plan if you have its ID. Leave provider
 setup pending if you cannot identify the compiled Plan or find a matching list, and tell the owner what is missing.
 If the owner is reviewing a newer Plan, use the review ID and Plan digest from that publication instead.
 For a Plan-only Project, check `review.plan_sha256` against the intended Plan on every read. Share the matching
@@ -324,7 +325,7 @@ For a Plan-only Project, check `review.plan_sha256` against the intended Plan on
   if it never received one. The owner can still open the Project. Wait for a valid result before getting provider
   credentials or relying on a provisional iPhone preview.
 
-To reread a sketch review, pass its returned `review.id` as `--revision` and keep `--workshop` in a workshop.
+To reread a screen review, pass its returned `review.id` as `--revision` and keep `--workshop` in a workshop.
 If the intended review has no valid result, check Analysis in the Project. Make any needed Plan corrections in
 the planning workspace, publish the revised Plan, and wait for matching valid analysis before reading its Setup
 list. For a rejected read, see [stable error families](#stable-error-families).
@@ -405,7 +406,7 @@ An `invalid_output_path` preflight makes no request. For an absent destination t
 second check may follow an accepted Plan push and analysis reads but still prevents Compilation. For root adoption,
 correct only the reported precondition or select an absent output; do not delete or overwrite owner material. A
 `materialization_failed` result with `reason: "root_rollback_incomplete"` retains the private
-`.firstdraft-root-output` journal. Preserve its files. Only a [hosted writer’s empty reservation](#hosted-sketches-recovery)
+`.firstdraft-root-output` journal. Preserve its files. Only a [hosted writer’s empty reservation](#hosted-screen-review-recovery)
 uses the simpler cleanup above. Do not run Git restoration commands. Reconcile the journal with the
 current path identities; some moves may already have been reversed. Restore the exact original index through Git's
 index lock when applicable. Reverse the remaining `artifact_moves` in reverse recorded order, moving each
@@ -415,7 +416,7 @@ archive there before the original planning `.firstdraft` can return to the root.
 `.firstdraft` directory. Verify the recorded original snapshot before removing the transaction.
 
 Success writes one validated JSON object containing the Project, Compilation, absolute output path, file count, and
-manifest digest. Absent output contains the artifact and any approved Sketches files under `.firstdraft/design/sketches/`.
+manifest digest. Absent output contains the artifact and any approved screen files under `.firstdraft/design/sketches/`.
 The CLI leaves repository creation to the owner. Root adoption
 additionally contains preserved `.firstdraft/design/` and existing `.git` paths and reports the move/index facts above.
 The CLI runs no formatter and repairs nothing. When absent output is nested in Drawing Board or another Git worktree,
@@ -650,14 +651,14 @@ the notes and `.firstdraft/gaps.json` as separate sources; never edit the retain
 | Output mode | What carries the notes |
 | --- | --- |
 | Current-root adoption (`plan compile`, `plan compile --output .`, or `compilation download <id> --output .`) | The CLI moves the planning-root file into `.firstdraft/design/`. Verify it arrived and describes the selected Plan. Only previously tracked archived files are staged; explicitly include untracked notes in the authorized application commit. |
-| Absent output (`plan compile --output ./application`) | The CLI writes the artifact and any sources included in the published Sketches revision. Copy selected local-only sources and supporting files as the [Sketches handoff](sketch-review.md#use-the-selected-source-in-the-working-app) describes. After verified materialization, copy the notes into the app location above and add discovery guidance. |
+| Absent output (`plan compile --output ./application`) | The CLI writes the artifact and any sources included in the published screen revision. Copy selected local-only sources and supporting files as the [screen handoff](sketch-review.md#use-the-selected-source-in-the-working-app) describes. After verified materialization, copy the notes into the app location above and add discovery guidance. |
 | Retained Compilation download to an absent directory | The artifact does not contain workspace notes. Recover the matching planning notes separately and carry them into the downloaded app; a download alone cannot recover missing notes. |
 
 For a manual transfer, inspect any existing destination and reconcile it instead of overwriting it. Compare the
 copied contents with the reviewed notes. Continue maintaining the app copy; a retained planning copy is a handoff
 snapshot, not a second editable authority. On a later download, confirm the notes describe that retained Plan and
 identify later requirements separately rather than silently pairing the artifact with unrelated current notes.
-A retained Sketches Compilation requires the matching local revision receipt, Plan bytes and selected sources
+A retained Compilation linked to a screen review requires the matching local revision receipt, Plan bytes and selected sources
 before download. Restore those in the planning workspace if needed. The CLI verifies them and carries the selected
 screens and assets into either output. For separate output, copy any required companion license notices alongside
 the assets before repository handoff. Identify the selection in the notes and verify the files against it.
@@ -813,7 +814,7 @@ write the field it names again in plain words, or give a page or code in its sha
 | `report progress`, `report failure`, `note wrong_output` | `compilation_not_recorded` | No Compilation was given and none is recorded for this Project, so nothing was sent. Name the Compilation the code came from: put its `compilation.id` from `plan compile` right after `report progress` or `report failure`, or pass it to the note with `--compilation-id`. |
 | `note unstated_request`, `note unclear_guidance`, `note wrong_output` | `note_incomplete` | Exit 2: a field the note needs had nothing left after shaping, so nothing was sent. `detail` names each such field. Write it again in plain words, or give a page or code in its shape. |
 | `plan init` | `local_initialization_failed` | Preserve possibly partial local state. |
-| `project start`, `sketches publish`, `plan compile`, `compilation download` | `sketch_review_failed` | Follow [hosted Sketches recovery](#hosted-sketches-recovery). |
+| `project start`, `sketches publish`, `plan compile`, `compilation download` | `sketch_review_failed` | Follow [hosted screen review recovery](#hosted-screen-review-recovery). |
 | `start` | `authentication_required`, `account_unavailable`, `invalid_server_response`, `invalid_configuration` | Not ready; see [check readiness with start](#check-readiness-with-start). |
 | `login --no-wait`, `login --finish` | `authorization_pending`, `authorization_expired`, `authorization_denied`, `login_not_started`, `login_failed` | The agent's login did not finish; see [log in for the user](#log-in-for-the-user). |
 | `project start`, `sketches publish`, `plan push`, `plan status`, `plan setup`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel` | `authentication_required` | The environment's token is missing or was rejected. Run `start` for the Project's origin and follow its lines. Then rerun the command, except when the error carries `current`: a Compilation already started, so resume it by `current.compilation.id` as [ambiguous mutations](#ambiguous-mutations) describes, and never start another. |
@@ -825,14 +826,14 @@ write the field it names again in plain words, or give a page or code in its sha
 | `plan push`, `plan compile` | `request_outcome_unknown` | A mutation or its response was not fully verified. See phase rules below. |
 | `plan status` | `status_unavailable`, `invalid_server_response`, `server_rejected` | The analysis read failed transport or protocol validation, or received a bounded rejection. |
 | `plan status --wait` | `analysis_changed`, `wait_timed_out` | The pinned run changed or remained processing for two minutes. |
-| `plan setup` | `plan_setup_unavailable` | The read could not reach the service or the service refused it. With `404 setup_not_found`, check the Project and the published review ID. Publish the intended Sketches review if it is still local, or push the Plan if this is a Plan-only Project with no accepted Plan. With `404 project_not_found`, check the origin and signed-in owner. Then rerun the read for the intended selection. |
+| `plan setup` | `plan_setup_unavailable` | The read could not reach the service or the service refused it. With `404 setup_not_found`, check the Project and the published review ID. Publish the intended screen review if it is still local, or push the Plan if this is a Plan-only Project with no accepted Plan. With `404 project_not_found`, check the origin and signed-in owner. Then rerun the read for the intended selection. |
 | `plan setup` | `invalid_server_response` | The service answered successfully but the setup list was malformed or belonged to a different selection. Report the error and use the reviewed Project to verify the selected revision before retrying. |
 | `plan compile` | `analysis_changed`, `analysis_wait_timed_out` | The accepted generation changed or did not reach a terminal analysis within two minutes. |
 | `plan compile` | `analysis_status_unavailable`, `invalid_analysis_status`, `analysis_status_rejected` | Compile's analysis read failed or was rejected. |
 | `plan compile` | `plan_not_valid` | The accepted graph did not reach `valid`; inspect `current`. |
 | `plan compile` | `local_plan_changed` | Local bytes or their accepted ETag changed before the Compilation start. |
-| `plan compile` | `compilation_start_rejected`, `compilation_status_unavailable`, `invalid_compilation_status` | The Compilation start or status did not complete its validated contract. For `compilation_active`, follow [stuck Compilation recovery](#stuck-compilation-recovery). For `sketch_review_changed`, follow [hosted Sketches recovery](#hosted-sketches-recovery). |
-| `plan compile` | `compilation_start_rejected` with `422 unsupported_plan_format` | Update the Plan to the current format in the same Project. Publish it with its sketches, or push it for a Plan-only Project. Read matching analysis and use the newly reviewed revision for a Sketches Compile. |
+| `plan compile` | `compilation_start_rejected`, `compilation_status_unavailable`, `invalid_compilation_status` | The Compilation start or status did not complete its validated contract. For `compilation_active`, follow [stuck Compilation recovery](#stuck-compilation-recovery). For `sketch_review_changed`, follow [hosted screen review recovery](#hosted-screen-review-recovery). |
+| `plan compile` | `compilation_start_rejected` with `422 unsupported_plan_format` | Update the Plan to the current format in the same Project. Publish it with its sketches, or push it for a Plan-only Project. Read matching analysis and use the newly reviewed revision when compiling the screens. |
 | `plan compile` | `compilation_changed`, `compilation_wait_timed_out`, `compilation_failed`, `compilation_cancelled` | The pinned Compilation changed, remained nonterminal, or reached a non-success terminal state. For `compilation_failed`, follow [Failed Compilation](#failed-compilation). |
 | `plan compile` | `invalid_output_path` | Preflight makes no request; an absent-path post-analysis recheck may follow an accepted push and reads, but no Compilation starts. Preserve owner material and correct only the reported root precondition or choose an absent path. |
 | `plan compile`, `compilation download` | `artifact_unavailable`, `invalid_artifact`, `materialization_failed` | No verified local tree was installed. |

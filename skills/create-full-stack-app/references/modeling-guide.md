@@ -46,7 +46,7 @@ column. A counter or secure token listed as a form input gets no control and a
 ## Interview toward one coherent candidate
 
 Follow the [interview flow](interview.md#interview-flow) for the order of questions. Treat the interview as an
-incremental design conversation. Draw the principal screens first. For hosted Sketches, publish them with a small
+incremental design conversation. Draw the principal screens first. For hosted review, publish them with a small
 working Plan. As answers arrive, submit both together with `sketches publish`. Use `plan push` for Plan-only work. Prioritize
 answers that change the graph, access model, or requested clients.
 
@@ -501,7 +501,7 @@ when the user wants Light, Dark, and System choices: the browser starts at Syste
 preference, following OS changes only while System is selected. Fixed modes ignore old saved preferences.
 Native `toggle` output stays automatic with one reviewed gap for the absent native preference control; preserve
 the authored choice and requested clients instead of replacing `toggle` with `auto` or dropping a client.
-Web components retain the stock Zinc theme. Native launcher icons use the app name's black-on-white monogram,
+Web components use the [authored web theme](plan/appearance.md) when present and Zinc by default. Native launcher icons use the app name's black-on-white monogram,
 like the bookmark assets. Android shows
 one stack, up to five tabs, or four tabs plus More for every overflow destination. After Compilation, use the
 [selected native preview path](plan/native-apps.md#previewing-after-compile). Ordinary Rails iteration uses the local web app.
@@ -576,7 +576,7 @@ Write it for a reader who is not technical, in this order:
    walkthrough, link the selected local screens and Plan.
 
 When the user asks about the generated schema or models, explain what the reviewed Plan requests. In a hosted
-Sketches Project, get approval for the displayed revision before running a preview Compile. Pass that revision
+Project with a screen review, get approval for the displayed revision before running a preview Compile. Pass that revision
 with `--revision` and use an absent folder such as `--output ../<application key>-preview`. On the ordinary
 Plan-only path, an owner can also request a separate preview Compile. In either case the approval covers the
 preview only. Wait for the owner’s go-ahead before compiling the app in its intended destination.

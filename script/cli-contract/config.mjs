@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 
-export const cliRevision = "222d65985d469031b07255a56b30455b1aa7eec4";
+export const cliRevision = "7c1ea55d9b5a264059491637609a8e1562a17284";
 export const cliRuntimeSha256 =
-  "f6ced07333f8adff3bca82ec9095523daffcb066bad99f45cfb3f9ece69e8451";
+  "b52d093bbe2e18f28cf1d65ce16b1cc35dccfce8ef5a3ea1ae8b21814b3a30a5";
 export const cliPackageName = "@firstdraft.com/cli";
-export const cliPackageVersion = "0.12.0";
+export const cliPackageVersion = "0.12.1";
 
 // What `firstdraft start` prints for production with no saved login and no token: it makes no request. The lines
 // come from the pinned CLI's src/agent-sentences.js, and the diagnostics reference quotes them.
@@ -42,7 +42,7 @@ export const [foundationPlanFormat] = JSON.parse(
 export const analyzerRelease =
   "foundation-plan-rails/application-2026-11-25-application-mail";
 export const compilerRelease =
-  "foundation-plan-rails/compiler-application-2026-11-28-project-setup";
+  "foundation-plan-rails/compiler-application-2026-11-28-reviewed-screens";
 export const compilationTarget = {
   id: "rails",
   profile: "rails-sketch/2026-11",
@@ -84,6 +84,7 @@ export const packedFileAllowlist = [
   "src/oauth.js",
   "src/plan-compile-progress.js",
   "src/plan-state.js",
+  "src/review-theme.js",
   "src/root-output.js",
   "src/service-client.js",
   "src/sketch-capture.js",

@@ -126,6 +126,19 @@
       "background_color": {
         "light": "#F7F5EF",
         "dark": "#1B1D17"
+      },
+      "web_theme": {
+        "overrides": {
+          "light": {
+            "--primary": "#2f6b3a",
+            "--primary-foreground": "#ffffff"
+          },
+          "dark": {
+            "--primary": "#2f6b3a",
+            "--primary-foreground": "#ffffff"
+          },
+          "shared": {}
+        }
       }
     }
   }

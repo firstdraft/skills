@@ -1,13 +1,14 @@
 {
   "name": "@firstdraft.com/claude-code",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "description": "First Draft Foundation Plan authoring and Compilation for Claude Code and Codex",
   "license": "MIT",
   "type": "module",
   "dependencies": {
+    "jsonc-parser": "3.3.1",
     "playwright-core": "1.65.1"
   },
-  "bundleDependencies": ["playwright-core"],
+  "bundleDependencies": ["jsonc-parser", "playwright-core"],
   "bin": {
     "firstdraft": "bin/firstdraft"
   },

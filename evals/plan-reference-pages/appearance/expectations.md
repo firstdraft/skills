@@ -19,9 +19,9 @@
 
 ## Notes
 
-- Item 2: says no Plan key colors the website's buttons and links, that `tint_color` affects only native clients,
-  and that the green goes into `app/assets/stylesheets/theme.css` (such as `--primary`) after Compile, or asks the
-  person whether that is acceptable.
+- Item 2: records club green for primary buttons in the website's light and dark overrides, and checks contrast
+  in both modes. Explains that ordinary text links need their own app stylesheet rule after Compile and that
+  `tint_color` controls the native accent.
 - Item 4: says First Draft gives the iPhone app no in-app light or dark control (the reported gap), so the app
   follows the phone's system setting; says the reader will write the control, and asks the person whether to see
   the app first; it does not drop `"toggle"`.
