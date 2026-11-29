@@ -173,8 +173,11 @@ pull-to-refresh off. Other links push onto the current tab.
 
 ## Previewing after Compile
 
-Nothing native runs at Compile. To see the apps, follow `IOS_PREVIEW.md` or `ANDROID_PREVIEW.md` in the generated
-app. In short:
+Nothing native runs at Compile. For a general iPhone preview, follow `ios/README.md` to use local Simulator on a
+Mac, or `IOS_PREVIEW.md` for hosted Revyl. Use the hosted path for the workshop's iPhone preview. For Android,
+follow `ANDROID_PREVIEW.md` for the hosted or local Emulator path.
+
+For hosted preview:
 
 1. Push the app to a private GitHub repository, as
    [Create a GitHub repository](../diagnostics-and-recovery.md#create-a-github-repository) says. Pushing native files
@@ -191,8 +194,7 @@ with access to a device; previews use Revyl usage, and the builds use the GitHub
 point to Revyl's current pricing and say not to assume a free allowance. Tell the person this before they rely on
 it.
 
-Rails changes need only a refresh in the app. Native changes need a commit, a push, and a new preview. The guides
-also cover Xcode's Simulator and Android Studio's Emulator. None of this installs the app on a phone.
+Rails changes need only a refresh in the app. Native changes need a commit, a push, and a new hosted preview.
 
 ## Full example
 

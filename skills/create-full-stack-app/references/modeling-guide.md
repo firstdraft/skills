@@ -503,17 +503,19 @@ Native `toggle` output stays automatic with one reviewed gap for the absent nati
 the authored choice and requested clients instead of replacing `toggle` with `auto` or dropping a client.
 Web components retain the stock Zinc theme. Native launcher icons use the app name's black-on-white monogram,
 like the bookmark assets. Android shows
-one stack, up to five tabs, or four tabs plus More for every overflow destination. After Compilation, preview both
-native apps in Revyl with the [native preview steps](plan/native-apps.md#previewing-after-compile). Ordinary
-Rails iteration uses the local web app; native preview is not a release or development prerequisite.
+one stack, up to five tabs, or four tabs plus More for every overflow destination. After Compilation, use the
+[selected native preview path](plan/native-apps.md#previewing-after-compile). Ordinary Rails iteration uses the local web app.
 Nonempty delivery, broader Account shapes, the Policy leaves that the
 [Policies page](plan/policies.md#not-generated) lists as gaps, and broader clients remain unsupported
-or incomplete. Requirements without a v0.23 shape, including notification trigger/template definitions, deployment,
+or incomplete. Requirements without a v0.24 shape, including notification trigger/template definitions, deployment,
 and iPad, remain in [implementation notes](#retain-implementation-requirements) and the semantic read-back as
 currently unplannable rather than being invented as Plan JSON or promised a GapSet record.
 The authored `delivery` channel block itself remains in the Plan and receives its expected service-support gap.
 When any of those requirements sends email, also write `"mail": "resend"`, so the app has its mail provider before
 the sending code is written; see [Plan structure](plan/plan-structure.md#mail).
+Record any owner prerequisite First Draft cannot infer as an
+[external requirement](plan/plan-structure.md#external-requirements). Keep the feature's behavior in its ordinary
+Plan keys or in the implementation notes.
 
 ## Preserve intent during diagnostics
 

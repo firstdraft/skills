@@ -87,8 +87,8 @@ function fixture(t) {
   };
   write("pages/widgets.md", page);
   write("examples/widgets/page-lines.txt", "def polish\nwidget.polish!\n");
-  write("examples/widgets/examples/boxed.json", { format: "firstdraft.foundation-plan.sketch/0.23" });
-  write("examples/widgets/examples/plain.json", { format: "firstdraft.foundation-plan.sketch/0.23" });
+  write("examples/widgets/examples/boxed.json", { format: "firstdraft.foundation-plan.sketch/0.24" });
+  write("examples/widgets/examples/plain.json", { format: "firstdraft.foundation-plan.sketch/0.24" });
   write("examples/widgets/observed/boxed.json", { ...result({ diagnostics: [warning] }), readme: [] });
   write("examples/widgets/observed/plain.json", { ...result({ gaps: [gap] }), readme: [readmeEntry] });
   write("compiled/widgets/examples/boxed.json", result({ diagnostics: [warning] }));
@@ -261,11 +261,11 @@ test("a code that no reference page names is listed with the example that report
 test("--update rewrites observed results, records new examples, deletes stale ones, and never edits a page", (t) => {
   const { root, write, check, read } = fixture(t);
   write("compiled/widgets/examples/plain.json", result({ gaps: [{ ...gap, reason: "The shine needs wax." }] }));
-  write("examples/widgets/examples/fresh.json", { format: "firstdraft.foundation-plan.sketch/0.23" });
+  write("examples/widgets/examples/fresh.json", { format: "firstdraft.foundation-plan.sketch/0.24" });
   write("compiled/widgets/examples/fresh.json", result());
   write("examples/widgets/observed/gone.json", result());
   write("pages/gears.md", "# Gears\n");
-  write("examples/gears/examples/first.json", { format: "firstdraft.foundation-plan.sketch/0.23" });
+  write("examples/gears/examples/first.json", { format: "firstdraft.foundation-plan.sketch/0.24" });
   write("compiled/gears/examples/first.json", result());
 
   const { findings, notes } = check({ update: true });

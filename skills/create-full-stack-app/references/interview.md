@@ -7,6 +7,7 @@ to model each answer. The Skill owns the read-back, the user's go-ahead, and Com
 
 - [Start from the user's goal](#start-from-the-users-goal)
 - [Interview flow](#interview-flow)
+- [Walk through Project Setup](#walk-through-project-setup)
 - [Ask, tell, or decide](#ask-tell-or-decide)
 - [Meaning and implementation](#meaning-and-implementation)
 - [See what First Draft emits](#see-what-first-draft-emits)
@@ -59,7 +60,8 @@ Use this flow for a new app. Resume an existing Plan or sketch at its current st
 Plan operation, skips sketching, or is modeling a system without screens can go directly to that work.
 
 1. **Start the Project and invite materials.** For a new hosted sketch interview, share the Project URL
-   from `project start` on the first turn. Invite design exports, screenshots, sample spreadsheets, forms or
+   from `project start` on the first turn. For an explicit workshop, add `?context=workshop` to the first link and
+   preserve that context when sharing review links. Invite design exports, screenshots, sample spreadsheets, forms or
    reports. Read what is already there, including an old Lovable, Claude Design or Figma prototype. If there are
    no materials, ask the user to describe the idea, or use the description already given. Restate the goal and
    propose a name. Ask at most two opening questions.
@@ -79,7 +81,9 @@ Plan operation, skips sketching, or is modeling a system without screens can go 
    imply. Choose routes and projections from what each person sees and does. Ask about expensive choices the
    sketches leave open, including [access](#access), deletion, and requested clients. For a transition such as
    approval on a record’s page, ask who may take it and use that answer for its `authorization` so Compile can
-   generate the button. Make implementation choices as [meaning and implementation](#meaning-and-implementation) describes. Hosting is a supplied default:
+   generate the button. Record [external requirements](plan/plan-structure.md#external-requirements) for any
+   owner prerequisite the Plan cannot already account for. Make implementation choices as
+   [meaning and implementation](#meaning-and-implementation) describes. Hosting is a supplied default:
    the app is set up for Render's free plan with a free Neon database, and a paid option is planned.
 5. **Review one candidate.** Publish the revised sketches and Plan and read their matching analysis and GapSet. Show how its
    available diagram, data, decisions and access views relate to the chosen screens. Review custom action access
@@ -97,6 +101,42 @@ If screens are in scope, produce or complete the sketch and include the selected
 Name delegated choices. Lead with at most three yes-or-no confirmations for choices that would cost most if
 wrong, such as deleting records or widening access. These are the only questions after delegation. Follow the
 [existing go-ahead rule](../SKILL.md#read-back-and-approve-the-candidate-before-compile) for Compile.
+
+## Walk through Project Setup
+
+At the end of a hosted interview, publish the candidate and wait for matching `valid` analysis. Show the
+participant the result and the relevant gaps before they open any provider accounts. Then open Setup for that
+same Plan. In the workshop, use the review ID from `sketches publish`:
+
+```sh
+firstdraft_cli plan setup --revision <review-id> --workshop
+```
+
+Use `plan setup --revision <review-id>` for a general sketch review and `plan setup` for a general Plan-only
+Project. Match `review.plan_sha256` against the Plan digest from the matching publication or push. Share the
+returned `project.url`. If the list describes a different Plan, reconcile the current review before walking it
+through. Begin provider setup when the reply reports `"analysis": "valid"`. For a preliminary list or a failed
+read, follow [Project Setup recovery](diagnostics-and-recovery.md#read-project-setup). Honor a local-only request
+and discuss known prerequisites without calling the service.
+
+Use that one list to explain which provider the owner needs, why, when, and where they act. Take them through the
+steps they can do now. Let them enter credentials in the provider or the app's private environment and tell you
+when they are ready. Leave later steps on the Project's list and return to that view when they are needed. Keep
+credentials, private links, and implementation notes out of publication. If the Plan changes, revise it and publish
+it with its screens for Sketches, or push it for Plan-only work. Show the matching `valid` analysis before
+reopening Setup for that Plan.
+Keep delivery integration work in the implementation plan even when Setup lists its provider accounts. Leave
+store release identity and enrollment for the stage the list gives them.
+
+In the workshop, if the review lacks an iPhone target, ask the participant to add it with you. Write
+`application.native.ios` and republish the review. Show the participant the matching `valid` analysis and
+check its gaps for anything that would prevent the iPhone build. Then read Setup again with the new review
+ID before continuing provider setup or Compile. Every participant previews their own unsigned Simulator build in
+Revyl and deploys their own app using Render Free and Neon Free. Follow the
+[workshop guide](https://firstdraft.com/workshop/guide#provider-setup) for the handoff into those steps and for
+starting the participant's maintenance schedule afterward. In a general interview, honor the user's native choice.
+For an iPhone preview, Setup points to local Simulator with Xcode on a Mac and to the hosted Revyl guide as an
+alternative.
 
 ## Ask, tell, or decide
 
@@ -265,7 +305,8 @@ appearance. Name every default you told the user, delegated choice, and proposal
 
 These steps are outside the Plan and do not block local development. They come after the
 [test run](diagnostics-and-recovery.md#run-the-generated-tests). Before the read-back, write the items that apply under
-`## After Compile` in `implementation-notes.md`, so the agent that continues in the app finds them:
+`## After Compile` in `implementation-notes.md`, so the agent that continues in the app finds them. For steps
+covered by the hosted Project's Setup view, link to the reviewed list and carry on there.
 
 - [ ] Error tracking: the app includes Rollbar, which reports production errors only once `ROLLBAR_ACCESS_TOKEN`
       is set in the Render environment.
@@ -288,10 +329,8 @@ These steps are outside the Plan and do not block local development. They come a
       the New workspace form shows Hobby as "Limit reached" and offers Pro, never choose Pro or any paid plan.
       Deploy into an existing workspace instead, preferably the one with the fewest free web services, and tell
       the user the app shares that workspace's 750 free instance hours.
-      The Render CLI cannot create a workspace; select it with `render workspace set <id> --confirm`.
-      If Render cannot see the repository, connect GitHub for that workspace. Then follow `DEPLOY.md`, using its
-      "Deploy from the command line" section for the Neon and Render CLIs. The free plan sleeps when idle.
-- [ ] Phone preview (apps with iPhone or Android): preview in Revyl with the
-      [native preview steps](plan/native-apps.md#previewing-after-compile).
+      Follow the dashboard Blueprint or command-line path in `DEPLOY.md`. The free plan sleeps when idle.
+- [ ] Phone preview (apps with iPhone or Android): use the chosen
+      [native preview path](plan/native-apps.md#previewing-after-compile). Workshop iPhone previews use Revyl.
 
 The user sets every key; never ask for, print, or commit its value.

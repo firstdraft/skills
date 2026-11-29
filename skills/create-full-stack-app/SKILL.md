@@ -8,8 +8,7 @@ license: "MIT"
 
 For a new app with screens, give the user their Project URL, then sketch the screens together. Publish the
 first sketches with a working Foundation Plan. Refine both in conversation until the user is ready to Compile.
-Run and develop the generated app locally. A Codespace, a GitHub repository and native preview are optional.
-Compilation does not deploy.
+Develop locally. A Codespace, GitHub repository, and native preview are optional outside the workshop.
 
 ## Preserve implementation requirements
 
@@ -29,14 +28,12 @@ explicit handoff. Follow [writing notes](references/modeling-guide.md#retain-imp
 
 ## Current boundary
 
-Targets plugin 0.11.0, CLI 0.11.0, API 0.9.1, Plan 0.23; catalog selection is separate.
+Targets plugin 0.12.0, CLI 0.12.0, API 0.10.0, Plan 0.24. Catalog selection is separate.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) controls theme and native colors.
 - iPhone and Android apps mirror Web navigation, including protected lists and Account, and sign in on web pages.
 - Preserve unsupported requests and their gaps, including selected clients and access. Artifacts retain the Plan and GapSet.
-- Preview iPhone and Android apps in [Revyl](references/plan/native-apps.md#previewing-after-compile); Rails
-  work needs only the local web app.
 
 Support claims rest on the matching analysis, its GapSet, and its `analyzer_release` and `compiler_release`.
 `valid` does not prove Compilation, and Compilation does not prove behavior.
@@ -48,8 +45,8 @@ is left to write, and decisions to raise.
 
 Plan and records:
 
-- [Plan structure](references/plan/plan-structure.md): root and Application keys, `mail`, names, paths, omission;
-  open first.
+- [Plan structure](references/plan/plan-structure.md): root and Application keys, `mail`, external requirements,
+  names, paths, omission. Open first.
 - [Entities](references/plan/entities.md): `key`, `name`, `primary_descriptor`, `icon`; adding or naming a record type.
 - [Fields](references/plan/fields.md): shared Field keys; text, number, date, URL, and zone types; any stored value.
 - [Defaults](references/plan/defaults.md): `default` on a Field or Reference; a value a new record starts with.
@@ -103,7 +100,7 @@ For CLI work:
   read [ambiguous mutations](references/diagnostics-and-recovery.md#ambiguous-mutations) only when the named error
   requires it.
 
-The bundled [JSON Schema](references/foundation-plan-0.23.schema.json) is reference data, not prose: never read it
+The bundled [JSON Schema](references/foundation-plan-0.24.schema.json) is reference data, not prose: never read it
 end to end; for a question the pages leave open, read only the definition of the exact property or `$defs` name.
 `plan push` validates the Plan, so install nothing and add no local validation.
 
@@ -151,8 +148,9 @@ Plan content.
 After root adoption, run later First Draft commands from `.firstdraft/design/`; never initialize the generated root.
 
 Before reserving a hosted sketch Project, check for Chrome or `FIRSTDRAFT_CHROME_PATH`. After readiness,
-run `firstdraft_cli project start` and share its URL. Retry in the same folder. Without Chrome, if the owner
-chooses a local walkthrough, skip reservation and use ordinary `plan init`. Honor headless and Plan-only requests.
+run `firstdraft_cli project start` and [share its URL](references/interview.md#interview-flow). Retry in the same
+folder. Without Chrome, if the owner chooses a local walkthrough, use ordinary `plan init`. Honor headless and
+Plan-only requests.
 
 When ready to author a Plan, establish or propose the application name. If the folder has no Plan file yet,
 initialize it (including in a Project just started for Sketches):
@@ -248,6 +246,8 @@ so does a request for a private GitHub repository: create that repository after 
 [Create a GitHub repository](references/diagnostics-and-recovery.md#create-a-github-repository) says. Compile
 creates a verified local directory and does not deploy. Do not enumerate absent subject families or immaterial
 properties.
+
+During the hosted read-back, [walk through Project Setup](references/interview.md#walk-through-project-setup).
 
 Compile waits for the user's go-ahead: they approve the candidate and its gaps, or tell you to build it. A request
 made before the read-back counts only when it said not to wait for them, as in "decide everything and build it
