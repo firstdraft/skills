@@ -59,6 +59,7 @@ For records and subjects the screen represents, include their `subject_uuid` val
   same files when the owner asks for a change. For hosted capture, render these to the declared HTML pages.
   Keep the ERB partials and their fingerprints with the implementation notes for transfer after Compile.
 - **Imported designs.** Inspect the supplied screens and flows, then redraw them in the target components.
+  Map supplied brand colors and type to the shared theme variables and use those variables in the screen styles.
   Keep original exports available for comparison. Use synthetic or permission-cleared values for the preview.
   For inspection-only originals already inside a planning folder, agree how to exclude them before root
   adoption archives that folder, or use a separate output and carry the selected files there. Preserve originals.
@@ -67,7 +68,9 @@ When you can draw the screens, initialize a small working Plan in the reserved P
 screens and Data with its examples. Check the desktop and mobile layouts. Run `firstdraft_cli sketches publish`
 from the planning folder with Google Chrome installed or `FIRSTDRAFT_CHROME_PATH` set to its executable.
 On success, share the Project URL and point out where the owner can check the screens and examples while gaps
-are analyzing. If capture or publication fails, link the local HTML and Plan. The hosted Project still shows its
+are analyzing. At the first Screens review, point out **Edit theme**. The owner can try colors and fonts there
+or ask you to change them. The specimen previews edits immediately. Publishing refreshes the actual screens.
+If capture or publication fails, link the local HTML and Plan. The hosted Project still shows its
 last published review, if any. Before compiling a reserved Project, publish the corrected revision, show it
 to the owner, and obtain approval for that revision. If this host lacks Chrome, install it or move the
 planning folder, including its private state, to an owner-controlled host that can capture.
@@ -89,9 +92,9 @@ A screenshot works too. Make the edit in the app-owned source. Use CSS variables
 stylesheet, such as `var(--primary)` and `var(--primary-foreground)` for a button's background and text and
 `var(--font-heading)` for headings. A hard-coded style can hide the owner's theme change.
 
-On the current **Screens** tab the owner can try colors, type, prose styles and layout settings in the theme
-specimen, even before the first capture. They can compare drafts and choose **Use for next publish**. Run
-`firstdraft_cli sketches publish` to apply that selection to `application.appearance.web_theme.overrides` in
+The theme specimen works even before the first capture. In the autosaving editor, each token edit or switch
+to another numbered theme saves the active theme for the next publish. Check that the editor shows it saved.
+Run `firstdraft_cli sketches publish` to apply the saved selection to `application.appearance.web_theme.overrides` in
 the working Plan and capture the screens at both widths. The selection replaces the local overrides.
 If an interrupted publish is pending, its retry replays the saved revision. Publish again to include later choices.
 If the working Plan changed during publication, reconcile the returned `published_web_theme` with that draft
