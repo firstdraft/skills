@@ -8,7 +8,7 @@
     "graph_version": 1,
     "head_source_sha256": "993d2b9c2143a3ca6787b084be0e42db30c85fdb988d095fa86266fb274437f6",
     "analyzer_release": "foundation-plan-rails/application-2026-11-25-application-mail",
-    "compiler_release": "foundation-plan-rails/compiler-application-2026-11-27-project-setup",
+    "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-project-setup",
     "target": {
       "id": "rails",
       "profile": "rails-sketch/2026-11"
@@ -27,14 +27,14 @@
       "analysis": {
         "release": "foundation-plan-rails/application-2026-11-25-application-mail"
       },
-      "compiler_release": "foundation-plan-rails/compiler-application-2026-11-27-project-setup",
+      "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-project-setup",
       "target": {
         "id": "rails",
         "profile": "rails-sketch/2026-11"
       },
       "gaps": []
     },
-    "gap_set_sha256": "14ea87347584c70cc07254ca621ff145dbd7c2ddb6a86cef13c4a1fbb860cef2",
+    "gap_set_sha256": "6d79842917d0b6c1c71b3aa151276b99f17407882d41a7a7f0ae302b44c337e9",
     "started_at": "2026-07-30T12:02:00.000Z",
     "completed_at": "2026-07-30T12:02:01.000Z"
   }

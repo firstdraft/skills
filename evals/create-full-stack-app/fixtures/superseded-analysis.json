@@ -8,7 +8,7 @@
     "graph_version": 2,
     "head_source_sha256": "0532cfb53ab49b05f777d12deaabd6f35de6ebc8ee1414051f3fdef0b852f645",
     "analyzer_release": "foundation-plan-rails/application-2026-11-25-application-mail",
-    "compiler_release": "foundation-plan-rails/compiler-application-2026-11-27-project-setup",
+    "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-project-setup",
     "target": {
       "id": "rails",
       "profile": "rails-sketch/2026-11"

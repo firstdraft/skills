@@ -42,7 +42,7 @@ export const [foundationPlanFormat] = JSON.parse(
 export const analyzerRelease =
   "foundation-plan-rails/application-2026-11-25-application-mail";
 export const compilerRelease =
-  "foundation-plan-rails/compiler-application-2026-11-27-project-setup";
+  "foundation-plan-rails/compiler-application-2026-11-28-project-setup";
 export const compilationTarget = {
   id: "rails",
   profile: "rails-sketch/2026-11",
