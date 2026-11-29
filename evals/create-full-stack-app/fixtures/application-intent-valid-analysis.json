@@ -6,9 +6,9 @@
   "analysis": {
     "id": "01900000-0000-7000-8000-000000000905",
     "graph_version": 1,
-    "head_source_sha256": "6af7263769f12c93484936361b17b80a709dc93073586a0e59e6901ad893c8f6",
+    "head_source_sha256": "993d2b9c2143a3ca6787b084be0e42db30c85fdb988d095fa86266fb274437f6",
     "analyzer_release": "foundation-plan-rails/application-2026-11-25-application-mail",
-    "compiler_release": "foundation-plan-rails/compiler-application-2026-11-27-ruby-4-0-10",
+    "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-project-setup",
     "target": {
       "id": "rails",
       "profile": "rails-sketch/2026-11"
@@ -18,7 +18,7 @@
     "gap_set": {
       "format": "firstdraft.foundation-gaps/2",
       "source": {
-        "sha256": "6af7263769f12c93484936361b17b80a709dc93073586a0e59e6901ad893c8f6"
+        "sha256": "993d2b9c2143a3ca6787b084be0e42db30c85fdb988d095fa86266fb274437f6"
       },
       "project": {
         "id": "01900000-0000-7000-8000-000000000020",
@@ -27,14 +27,14 @@
       "analysis": {
         "release": "foundation-plan-rails/application-2026-11-25-application-mail"
       },
-      "compiler_release": "foundation-plan-rails/compiler-application-2026-11-27-ruby-4-0-10",
+      "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-project-setup",
       "target": {
         "id": "rails",
         "profile": "rails-sketch/2026-11"
       },
       "gaps": []
     },
-    "gap_set_sha256": "0555f0f0859b840bfac2354999fea3ab3a6249e6018681305554d4109c4c896e",
+    "gap_set_sha256": "6d79842917d0b6c1c71b3aa151276b99f17407882d41a7a7f0ae302b44c337e9",
     "started_at": "2026-07-30T12:02:00.000Z",
     "completed_at": "2026-07-30T12:02:01.000Z"
   }

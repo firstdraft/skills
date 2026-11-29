@@ -200,7 +200,75 @@ export async function verifyPackedExecutable(context) {
   );
   assertErrorEnvelope(invalidCompilation, "invalid_arguments", { status: 2 });
 
+  await verifyPackedSetup(context);
   await verifyPackedDownload(context, project);
+}
+
+async function verifyPackedSetup(context) {
+  const clone = path.join(context.installationDirectory, "packed-app-setup");
+  const metadata = path.join(clone, ".firstdraft");
+  mkdirSync(metadata, { recursive: true });
+  const compiledPlanSha256 = "b".repeat(64);
+  const compiledRevision = "01900000-0000-7000-8000-000000000994";
+  writeFileSync(
+    path.join(metadata, "gaps.json"),
+    JSON.stringify(gapSetDocument({ headSourceSha256: compiledPlanSha256 })),
+  );
+
+  const newerPlanSha256 = "a".repeat(64);
+  const newerRevision = "01900000-0000-7000-8000-000000000995";
+  const reads = [
+    { args: [], revision: newerRevision, planSha256: newerPlanSha256, analysis: "preliminary" },
+    {
+      args: ["--revision", newerRevision],
+      revision: newerRevision,
+      planSha256: newerPlanSha256,
+      analysis: "valid",
+    },
+    {
+      args: ["--revision", compiledRevision],
+      revision: compiledRevision,
+      planSha256: compiledPlanSha256,
+      analysis: "valid",
+    },
+  ];
+  const requests = [];
+  const server = createServer(async (request, response) => {
+    const { revision, planSha256, analysis } = reads[requests.length];
+    requests.push([request.method, request.url]);
+    await writeResponse(response, jsonResponse({
+      review: { id: revision, plan_sha256: planSha256 },
+      context: "workshop",
+      analysis,
+      steps: [],
+    }));
+  });
+  const apiUrl = await listen(server);
+
+  try {
+    for (const { args, revision, planSha256, analysis } of reads) {
+      const result = await invokeExecutableAsync(
+        context.executable,
+        ["plan", "setup", "--workshop", ...args],
+        clone,
+        { FIRSTDRAFT_API_URL: apiUrl },
+      );
+      assert.equal(result.status, 0, result.stderr);
+      assert.equal(result.stderr, "");
+      const body = JSON.parse(result.stdout);
+      assert.equal(body.analysis, analysis);
+      assert.deepEqual(body.review, { id: revision, plan_sha256: planSha256 });
+      assert.equal(body.project.url, `${apiUrl}/projects/${projectId}?document=setup&review=${revision}&context=workshop`);
+    }
+    const setupPath = `/v1/projects/${projectId}/setup`;
+    assert.deepEqual(requests, [
+      ["GET", `${setupPath}?context=workshop`],
+      ["GET", `${setupPath}?review=${newerRevision}&context=workshop`],
+      ["GET", `${setupPath}?review=${compiledRevision}&context=workshop`],
+    ]);
+  } finally {
+    server.close();
+  }
 }
 
 async function verifyPackedDownload(context, project) {

@@ -1,0 +1,30 @@
+{
+  "format": "firstdraft.foundation-plan.sketch/0.24",
+  "target": {
+    "id": "rails",
+    "profile": "rails-sketch/2026-11"
+  },
+  "application": {
+    "key": "inventory_setup",
+    "name": "Inventory Setup",
+    "native": {},
+    "delivery": {},
+    "entities": [],
+    "external_requirements": [
+      {
+        "provider": "OpenAI",
+        "purpose": "Search for items by meaning",
+        "needed": "before_feature_test",
+        "destination": "application_environment",
+        "environment_variable": "OPENAI_API_KEY"
+      },
+      {
+        "provider": "Anthropic",
+        "purpose": "Draft items from photos",
+        "needed": "later",
+        "destination": "application_environment",
+        "environment_variable": "ANTHROPIC_API_KEY"
+      }
+    ]
+  }
+}

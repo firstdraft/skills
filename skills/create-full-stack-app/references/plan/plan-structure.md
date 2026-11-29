@@ -26,7 +26,7 @@ The smallest Plan that compiles. `entities` may be empty while you work out the 
 
 ```json
 {
-  "format": "firstdraft.foundation-plan.sketch/0.23",
+  "format": "firstdraft.foundation-plan.sketch/0.24",
   "target": {"id": "rails", "profile": "rails-sketch/2026-11"},
   "application": {
     "key": "reading_club",
@@ -90,7 +90,7 @@ PNG icons are a monogram of the name's first character.
 
 | Key | Required | Values | Default | Generates |
 | --- | --- | --- | --- | --- |
-| `format` | yes | `"firstdraft.foundation-plan.sketch/0.23"` | | Nothing. Any other version is rejected (`foundation_plan.unsupported_format`). |
+| `format` | yes | `"firstdraft.foundation-plan.sketch/0.24"` | | Nothing. Any other version is rejected (`foundation_plan.unsupported_format`). |
 | `target.id` | yes | `"rails"` | | Nothing; the only target. |
 | `target.profile` | yes | `"rails-sketch/2026-11"` | | Nothing; the only profile. Other values are rejected. |
 | `application` | yes | object | | Everything below. |
@@ -107,6 +107,7 @@ No other root key is allowed. Do not add `id`, `project_id`, or `revision`: the 
 | `delivery` | yes | `{}`, or with any of `"email"`, `"web_push"`, `"ios_push"`, `"android_push"`, each `{}` | | No code. A nonempty map is valid and adds one gap, which the README lists under "What you supply"; see [Not generated](#not-generated). |
 | `entities` | yes | array of Entities, may be `[]` | | One model, migration, factory, and model spec per Entity; see [Entities](entities.md). |
 | `description` | no | nonempty text | none | Nothing. A one-sentence statement of the idea for people reviewing the Plan. |
+| `external_requirements` | no | 1 to 12 distinct requirements | none | Nothing in the application. Adds owner prerequisites to [Project Setup](#external-requirements). |
 | `topics` | no | one or more `{name, entities}` | none | Nothing. Groups Entities for review; see [Topics](#topics). |
 | `domain` | no | lowercase host name with at least one dot, such as `example.com` | none | `config.action_mailer.default_url_options = {host: "<domain>"}` in production, and the native apps' identifiers. |
 | `mail` | no | `"resend"` | none, but an Account that sends mail selects `"resend"` | Production sends mail through Resend; see [Mail](#mail). |
@@ -129,6 +130,55 @@ The Application has no `subject_uuid`; adding one is rejected. `ios_push` requir
 When a Plan has two or more Entities and no `topics`, analysis warns `foundation_plan.topics.missing` and suggests
 groups from References alone. When some Entity is in no topic, it warns `foundation_plan.topics.incomplete`. Group
 Entities the way the person would explain the app, and put every Entity in a topic.
+
+### External requirements
+
+Use `application.external_requirements` for an owner action the interview discovers and the Plan cannot already
+derive. Project Setup already accounts for Render and Neon, the iPhone preview, Cloudinary for upload Fields,
+and Resend for mail. It includes later provider setup for selected `delivery` channels, such as Apple Developer,
+Firebase, a browser push provider, or a transactional mail provider. For a selected native client on a Plan without
+`domain`, it also lists that client's store release identity. Use those steps for these prerequisites.
+
+When a feature needs an additional service, ask which service, what it enables, when it is needed, and where the
+owner acts. Keep the feature itself in its usual Plan keys or implementation notes.
+
+| Key | Value |
+| --- | --- |
+| `provider` | Short provider name, up to 60 characters. |
+| `purpose` | Plain-language reason, up to 160 characters. Leave out URLs, credentials, and configuration values. |
+| `needed` | `before_feature_test`, `before_production_use`, or `later`. Choose the first point the feature needs the action. |
+| `destination` | `application_environment` for a value the app reads from its environment, or `provider_account` for work entirely at the provider. |
+| `environment_variable` | Optional name such as `OPENAI_API_KEY`, only for `application_environment` and only when the app's variable name is known. |
+
+An environment value can be an API key or a public booking link. The owner enters either value in the app's
+environment when the integration is ready. Keep the values out of the requirement metadata.
+
+An app for finding where things belong uses OpenAI for search by meaning and Anthropic for drafting items from
+photos. If photo drafting comes later, the two prerequisites could look like this under `application`:
+
+```json
+{
+  "external_requirements": [
+    {
+      "provider": "OpenAI",
+      "purpose": "Search for items by meaning",
+      "needed": "before_feature_test",
+      "destination": "application_environment",
+      "environment_variable": "OPENAI_API_KEY"
+    },
+    {
+      "provider": "Anthropic",
+      "purpose": "Draft items from photos",
+      "needed": "later",
+      "destination": "application_environment",
+      "environment_variable": "ANTHROPIC_API_KEY"
+    }
+  ]
+}
+```
+
+These entries describe owner actions. Write and test any API integration in the application. Omit
+`external_requirements` when the Plan already accounts for every prerequisite.
 
 ### Mail
 
@@ -315,7 +365,7 @@ with a list and detail page.
 
 ```json
 {
-  "format": "firstdraft.foundation-plan.sketch/0.23",
+  "format": "firstdraft.foundation-plan.sketch/0.24",
   "target": {"id": "rails", "profile": "rails-sketch/2026-11"},
   "application": {
     "key": "reading_club",

@@ -27,7 +27,7 @@ app; for an earlier one worth keeping, give its agent the prompt under
 
 - the portable create-full-stack-app Skill and its task routing;
 - deferred UI extension and consistency-review Skill auditions;
-- beginner-to-machine-reference authoring guidance for Foundation Plan 0.23;
+- beginner-to-machine-reference authoring guidance for Foundation Plan 0.24;
 - the exact schema, one reference page per Plan capability, and review checklists packaged with the Skill;
 - behavioral evaluations for agent workflow changes;
 - shared Claude/Codex plugin assembly around the canonical Skills and reviewed CLI package; and
@@ -46,7 +46,7 @@ behavior. This repository teaches an agent how to use those contracts without cr
 | Review improvements for an existing app or workflow | [First Draft changelog](CHANGELOG.md) |
 | Change Plan authoring guidance | [Skill entrypoint](skills/create-full-stack-app/SKILL.md), then [interview guide](skills/create-full-stack-app/references/interview.md), [sketch review](skills/create-full-stack-app/references/sketch-review.md), or [modeling guide](skills/create-full-stack-app/references/modeling-guide.md) |
 | Check current Foundation Plan capability | The [index of Plan reference pages](skills/create-full-stack-app/SKILL.md#load-references-only-when-needed), one per capability |
-| Inspect exact Plan structure | [Bundled schema](skills/create-full-stack-app/references/foundation-plan-0.23.schema.json) |
+| Inspect exact Plan structure | [Bundled schema](skills/create-full-stack-app/references/foundation-plan-0.24.schema.json) |
 | Add or run behavioral evaluations | [Evaluation guide](evals/README.md) |
 | Prepare or publish a release | [Release runbook](RELEASING.md) |
 | Commit, review, or land a change | [Contributing guide](CONTRIBUTING.md) |

@@ -9,7 +9,7 @@ import { canonicalPluginSkillNames } from "../script/claude-plugin-boundaries.mj
 import { foundationPlanFormat } from "../script/cli-contract/config.mjs";
 
 const schema = JSON.parse(await readFile(
-  new URL("../skills/create-full-stack-app/references/foundation-plan-0.23.schema.json", import.meta.url),
+  new URL("../skills/create-full-stack-app/references/foundation-plan-0.24.schema.json", import.meta.url),
   "utf8",
 ));
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });

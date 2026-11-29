@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://firstdraft.com/schemas/foundation-plan/sketch-0.23",
+  "$id": "https://firstdraft.com/schemas/foundation-plan/sketch-0.24",
   "title": "Foundation Plan",
-  "description": "The working sketch/0.23 JSON import and export representation for one First Draft Project graph.",
+  "description": "The working sketch/0.24 JSON import and export representation for one First Draft Project graph.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -14,7 +14,7 @@
     "format": {
       "title": "Format",
       "description": "Names the Foundation Plan serialization vocabulary and its version.",
-      "const": "firstdraft.foundation-plan.sketch/0.23"
+      "const": "firstdraft.foundation-plan.sketch/0.24"
     },
     "target": {
       "$ref": "#/$defs/target"
@@ -83,6 +83,89 @@
         }
       }
     },
+    "externalRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "purpose",
+        "needed",
+        "destination"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "maxLength": 60,
+          "allOf": [
+            {
+              "$ref": "#/$defs/externalRequirementText"
+            }
+          ],
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9 .&'-]*[A-Za-z0-9])?$"
+        },
+        "purpose": {
+          "type": "string",
+          "maxLength": 160,
+          "allOf": [
+            {
+              "$ref": "#/$defs/nonblankString"
+            },
+            {
+              "$ref": "#/$defs/externalRequirementText"
+            }
+          ],
+          "pattern": "^[^\\u0000-\\u001F\\u007F<>=:/\\\\]+$"
+        },
+        "needed": {
+          "enum": [
+            "before_feature_test",
+            "before_production_use",
+            "later"
+          ]
+        },
+        "destination": {
+          "enum": [
+            "application_environment",
+            "provider_account"
+          ]
+        },
+        "environment_variable": {
+          "description": "An environment variable name only. Omit it until the agent knows the integration's name for the variable.",
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+          "not": {
+            "enum": [
+              "DATABASE_URL",
+              "CLOUDINARY_URL",
+              "RESEND_API_KEY",
+              "MAIL_FROM",
+              "SECRET_KEY_BASE"
+            ]
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "destination": {
+            "const": "provider_account"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "environment_variable"
+          ]
+        }
+      }
+    },
+    "externalRequirementText": {
+      "description": "Rejects uninterrupted runs of at least 32 token characters that contain both letters and digits.",
+      "not": {
+        "type": "string",
+        "pattern": "(?=[A-Za-z0-9_-]{32})(?=[A-Za-z0-9_-]*[A-Za-z])(?=[A-Za-z0-9_-]*[0-9])[A-Za-z0-9_-]+"
+      }
+    },
     "nonnegativeCount": {
       "title": "Nonnegative count",
       "description": "A whole-number count within JSON's exactly interoperable integer range.",
@@ -146,6 +229,17 @@
           "description": "Review metadata: a short statement of the idea for people reviewing the Plan. It does not request behavior.",
           "type": "string",
           "minLength": 1
+        },
+        "external_requirements": {
+          "title": "External requirements",
+          "description": "Review metadata: provider access the owner needs for a feature described in the interview. Omit requirements that First Draft can derive from the Plan. Record names and purpose only. Never include credential values or account URLs.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/externalRequirement"
+          }
         },
         "domain": {
           "title": "Application domain",

@@ -6,9 +6,9 @@
   "analysis": {
     "id": "01900000-0000-7000-8000-000000000901",
     "graph_version": 1,
-    "head_source_sha256": "f9331ef6c5427a67c8e4cdb02c5a00ac50bee5b7cbcb24451c96857802deaf3e",
+    "head_source_sha256": "e3db607fcedcc88422f288f332fe1070f0a7663194330542460493ee6fd8887e",
     "analyzer_release": "foundation-plan-rails/application-2026-11-25-application-mail",
-    "compiler_release": "foundation-plan-rails/compiler-application-2026-11-27-ruby-4-0-10",
+    "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-project-setup",
     "target": {
       "id": "rails",
       "profile": "rails-sketch/2026-11"

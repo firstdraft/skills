@@ -10,8 +10,8 @@ other prefix or suffix, and any interleaved output fail closed. Branch on the ob
 fields rather than the human-readable `detail` or broad process exit status. A successful `plan compile` or
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
-This plugin bundles `@firstdraft.com/cli@0.11.0`. Its exact reviewed revision and runtime digest are owned by
-[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.11.0/script/cli-contract/config.mjs)
+This plugin bundles `@firstdraft.com/cli@0.12.0`. Its exact reviewed revision and runtime digest are owned by
+[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.12.0/script/cli-contract/config.mjs)
 at this plugin's protected release tag. The version alone does not establish that First Draft accepts this setup;
 [`start`](#check-readiness-with-start) asks it. These source checks do not prove plugin/catalog publication, service
 authentication, staging compatibility, or a complete user journey.
@@ -23,6 +23,7 @@ authentication, staging compatibility, or a complete user journey.
 - [Update and stop lines](#update-and-stop-lines)
 - [Daily limits](#daily-limits)
 - [Push and analysis](#push-and-analysis)
+- [Read Project Setup](#read-project-setup)
 - [Product Compile](#product-compile)
 - [Retained Compilation status](#retained-compilation-status)
 - [Failed Compilation](#failed-compilation)
@@ -302,6 +303,31 @@ cannot fix this. With the user's agreement, start a new Project for the same Pla
 A Compile in the new Project does not upgrade an application generated under the earlier profile. From
 `.firstdraft/design/`, select an absent `--output` path, then bring what the user wants into the existing
 application through ordinary development.
+
+## Read Project Setup
+
+Run `firstdraft_cli plan setup` from the planning workspace or from a fresh clone of the compiled app. The CLI
+can identify the Project from the app's `.firstdraft/gaps.json` when planning state is absent. Pass
+`--revision <review-id>` to read a specific sketch review, and `--workshop` for the workshop steps.
+
+To guide setup for the compiled app from a clone, compare `review.plan_sha256` with `source.sha256` in
+`.firstdraft/gaps.json`. If they differ, tell the owner the list describes a different Plan. For a Sketches
+Project, use `--revision` to read the review that matches the compiled Plan if you have its ID. Leave provider
+setup pending if you cannot identify the compiled Plan or find a matching list, and tell the owner what is missing.
+If the owner is reviewing a newer Plan, use the review ID and Plan digest from that publication instead.
+For a Plan-only Project, check `review.plan_sha256` against the intended Plan on every read. Share the matching
+`project.url` so the owner can reopen the same selection.
+
+- `"analysis": "valid"` means Setup used a matching valid GapSet for the selected Plan. Use the returned steps
+  to guide the owner.
+- `"analysis": "preliminary"` means there is no matching valid GapSet yet. An older review can stay preliminary
+  if it never received one. The owner can still open the Project. Wait for a valid result before getting provider
+  credentials or relying on a provisional iPhone preview.
+
+To reread a sketch review, pass its returned `review.id` as `--revision` and keep `--workshop` in a workshop.
+If the intended review has no valid result, check Analysis in the Project. Make any needed Plan corrections in
+the planning workspace, publish the revised Plan, and wait for matching valid analysis before reading its Setup
+list. For a rejected read, see [stable error families](#stable-error-families).
 
 ## Product Compile
 
@@ -707,7 +733,7 @@ the application. First Draft is notified of these failures, so the user does not
 4. requires the envelope's `head_source_sha256` to equal the retained
    `compilation.head_source_sha256`;
 5. verifies transport metadata and exact bytes against the retained artifact digest, then validates Plan format
-   `firstdraft.foundation-plan.sketch/0.23`, target profile `rails-sketch/2026-11`, the canonical Foundation Plan
+   `firstdraft.foundation-plan.sketch/0.24`, target profile `rails-sketch/2026-11`, the canonical Foundation Plan
    digest, envelope, manifest, paths, modes, Base64 contents, and file digests; and
 6. installs an absent private sibling tree with one atomic rename, or applies `plan compile`'s
    [current-root transaction and CLI compatibility boundary](#direct-local-output).
@@ -790,20 +816,23 @@ write the field it names again in plain words, or give a page or code in its sha
 | `project start`, `sketches publish`, `plan compile`, `compilation download` | `sketch_review_failed` | Follow [hosted Sketches recovery](#hosted-sketches-recovery). |
 | `start` | `authentication_required`, `account_unavailable`, `invalid_server_response`, `invalid_configuration` | Not ready; see [check readiness with start](#check-readiness-with-start). |
 | `login --no-wait`, `login --finish` | `authorization_pending`, `authorization_expired`, `authorization_denied`, `login_not_started`, `login_failed` | The agent's login did not finish; see [log in for the user](#log-in-for-the-user). |
-| `project start`, `sketches publish`, `plan push`, `plan status`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel` | `authentication_required` | The environment's token is missing or was rejected. Run `start` for the Project's origin and follow its lines. Then rerun the command, except when the error carries `current`: a Compilation already started, so resume it by `current.compilation.id` as [ambiguous mutations](#ambiguous-mutations) describes, and never start another. |
-| `plan push`, `plan status`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel`, `report`, `note` | `local_input_unreadable` | Preserve unreadable local files; do not reconstruct private state. |
-| `plan status`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel`, `report`, `note` | `project_not_pushed` | No accepted Project/origin is pinned locally; a note needs the Plan's first push. |
-| `project start`, `sketches publish`, `plan push`, `plan status`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel` | `invalid_configuration` | The API origin, `--staging` selection, or saved Head state is incompatible. |
+| `project start`, `sketches publish`, `plan push`, `plan status`, `plan setup`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel` | `authentication_required` | The environment's token is missing or was rejected. Run `start` for the Project's origin and follow its lines. Then rerun the command, except when the error carries `current`: a Compilation already started, so resume it by `current.compilation.id` as [ambiguous mutations](#ambiguous-mutations) describes, and never start another. |
+| `plan push`, `plan status`, `plan setup`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel`, `report`, `note` | `local_input_unreadable` | Preserve unreadable local files; do not reconstruct private state. |
+| `plan status`, `plan setup`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel`, `report`, `note` | `project_not_pushed` | No accepted Project/origin is pinned locally; a note needs the Plan's first push. |
+| `project start`, `sketches publish`, `plan push`, `plan status`, `plan setup`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel` | `invalid_configuration` | The API origin, `--staging` selection, or saved Head state is incompatible. |
 | `plan push`, `plan compile` | `server_rejected` | Inspect the validated status, bounded response, and diagnostics. A `compilation_active` problem starts [stuck Compilation recovery](#stuck-compilation-recovery). |
 | `plan push`, `plan compile` | `local_state_not_saved` | The Plan was accepted but private ETag state was not saved. |
 | `plan push`, `plan compile` | `request_outcome_unknown` | A mutation or its response was not fully verified. See phase rules below. |
 | `plan status` | `status_unavailable`, `invalid_server_response`, `server_rejected` | The analysis read failed transport or protocol validation, or received a bounded rejection. |
 | `plan status --wait` | `analysis_changed`, `wait_timed_out` | The pinned run changed or remained processing for two minutes. |
+| `plan setup` | `plan_setup_unavailable` | The read could not reach the service or the service refused it. With `404 setup_not_found`, check the Project and the published review ID. Publish the intended Sketches review if it is still local, or push the Plan if this is a Plan-only Project with no accepted Plan. With `404 project_not_found`, check the origin and signed-in owner. Then rerun the read for the intended selection. |
+| `plan setup` | `invalid_server_response` | The service answered successfully but the setup list was malformed or belonged to a different selection. Report the error and use the reviewed Project to verify the selected revision before retrying. |
 | `plan compile` | `analysis_changed`, `analysis_wait_timed_out` | The accepted generation changed or did not reach a terminal analysis within two minutes. |
 | `plan compile` | `analysis_status_unavailable`, `invalid_analysis_status`, `analysis_status_rejected` | Compile's analysis read failed or was rejected. |
 | `plan compile` | `plan_not_valid` | The accepted graph did not reach `valid`; inspect `current`. |
 | `plan compile` | `local_plan_changed` | Local bytes or their accepted ETag changed before the Compilation start. |
 | `plan compile` | `compilation_start_rejected`, `compilation_status_unavailable`, `invalid_compilation_status` | The Compilation start or status did not complete its validated contract. For `compilation_active`, follow [stuck Compilation recovery](#stuck-compilation-recovery). For `sketch_review_changed`, follow [hosted Sketches recovery](#hosted-sketches-recovery). |
+| `plan compile` | `compilation_start_rejected` with `422 unsupported_plan_format` | Update the Plan to the current format in the same Project. Publish it with its sketches, or push it for a Plan-only Project. Read matching analysis and use the newly reviewed revision for a Sketches Compile. |
 | `plan compile` | `compilation_changed`, `compilation_wait_timed_out`, `compilation_failed`, `compilation_cancelled` | The pinned Compilation changed, remained nonterminal, or reached a non-success terminal state. For `compilation_failed`, follow [Failed Compilation](#failed-compilation). |
 | `plan compile` | `invalid_output_path` | Preflight makes no request; an absent-path post-analysis recheck may follow an accepted push and reads, but no Compilation starts. Preserve owner material and correct only the reported root precondition or choose an absent path. |
 | `plan compile`, `compilation download` | `artifact_unavailable`, `invalid_artifact`, `materialization_failed` | No verified local tree was installed. |

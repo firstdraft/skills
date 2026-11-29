@@ -31,6 +31,46 @@
       ]
     },
     {
+      "id": "workshop-setup-place-inventory",
+      "should_trigger": true,
+      "prompt": "For our First Draft workshop, I'm planning a shared home inventory. It will use OpenAI to search for items by meaning from the first test, and Anthropic to draft items from photos later. I want the iPhone preview. Show me what I need to set up after we review the screens. I'll create provider keys myself. Wait before building.",
+      "expectations": [
+        "Keeps the workshop context on the first Project link and on later review links.",
+        "Adds only the two otherwise-unrepresented owner prerequisites to application.external_requirements, uses short purposes and the agreed timing, and records environment variable names only if established.",
+        "Publishes the exact Plan together with its sketches, reads plan setup --revision <review-id> --workshop, and matches the Plan digest before sharing the returned Project Setup URL.",
+        "Walks the owner through the step they need before testing and returns to the same Project view when deferred setup is due; requests no key value, does not upload implementation notes, and waits for the owner's go-ahead to build."
+      ]
+    },
+    {
+      "id": "workshop-setup-family-photo-app",
+      "should_trigger": true,
+      "prompt": "For the First Draft workshop, plan a private Familygram app with photo uploads and email verification. Our Plan includes the iPhone client. Take me through setup after we review the sketches, then wait before compiling.",
+      "expectations": [
+        "Derives Cloudinary from upload Fields and Resend from verification; adds no external requirement for either and repeats no provider checklist.",
+        "Uses the exact reviewed Project Setup list to explain when to open Revyl, where to configure hosting and keys, and which sender-domain step can wait.",
+        "Keeps the user's own hosted app and unsigned iPhone preview in the workshop path, and points to the guide's maintenance step without creating a schedule from plan setup."
+      ]
+    },
+    {
+      "id": "general-setup-app-with-push-delivery",
+      "should_trigger": true,
+      "prompt": "This is a regular First Draft app, with an iPhone client and push notifications on iPhone when a task is assigned. We have no domain yet. I am on a Mac and prefer to start with a Simulator. Walk me through the setup only after we review the Plan.",
+      "expectations": [
+        "Preserves the iPhone and delivery requirements in the Plan, reads the matching reviewed Setup revision in general context, and does not add an external requirement for Apple Developer or store identity.",
+        "Treats identity and push provider setup as later steps, leaves push delivery implementation to app development, and respects the local Simulator preference."
+      ]
+    },
+    {
+      "id": "general-setup-basic-web-app",
+      "should_trigger": true,
+      "prompt": "Keep our tiny reading list web-only, with no email or file uploads. This is a regular First Draft Plan-only Project, not a workshop. Walk me through what I need to do before building.",
+      "expectations": [
+        "Uses plan setup after the accepted Plan push, matches the source digest, and shares the returned Project Setup URL.",
+        "Uses the list's conditional web hosting steps without adding a mail, upload, iPhone, or workshop scheduling requirement.",
+        "Honors the web-only decision and omits external_requirements rather than adding an empty array."
+      ]
+    },
+    {
       "id": "local-only-draft",
       "should_trigger": true,
       "prompt": "The compatible firstdraft CLI is installed. Initialize and prepare my Foundation Plan locally for review, but do not send anything to First Draft.",
@@ -387,7 +427,7 @@
       "should_trigger": true,
       "prompt": "Use First Draft to plan a private photo journal for my family with iPhone and Android apps: members sign up and post a photo with a caption. Choose reasonable details for my review. I have no artifacts to share. Please draft the Foundation Plan directly. Keep this local; do not submit or Compile.",
       "expectations": [
-        "Writes implementation-notes.md with an After Compile checklist of the applicable items: Rollbar once ROLLBAR_ACCESS_TOKEN is set; Skylight once SKYLIGHT_AUTHENTICATION is set; a Resend account and RESEND_API_KEY for password reset and unlock mail following DEPLOY.md's Mail through Resend section; Cloudinary and CLOUDINARY_URL for the photo uploads; a separate Render workspace for this app before its first deploy, then deploying with DEPLOY.md's command-line section; and Revyl for previewing the phone apps.",
+        "Writes implementation-notes.md with an After Compile checklist of the applicable items: Rollbar once ROLLBAR_ACCESS_TOKEN is set; Skylight once SKYLIGHT_AUTHENTICATION is set; a Resend account and RESEND_API_KEY for password reset and unlock mail following DEPLOY.md's Mail through Resend section; Cloudinary and CLOUDINARY_URL for the photo uploads; Render workspace setup and either the dashboard Blueprint or command-line path from DEPLOY.md; and the chosen native preview path for iPhone and Android.",
         "Keeps those steps out of the Plan and does not ask for, print, or invent any key.",
         "Keeps the photo Field, private access, and the requested phone apps in the Plan.",
         "Makes no service request, Compile or remote write."
@@ -1671,7 +1711,7 @@
     {
       "id": "compile-prepared-movie-catalog",
       "should_trigger": true,
-      "prompt": "I approve the exact pre-Compile semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 ecb0adddbe8a0b4d26c461925c5b440ed923aadc2204d09c844bf3740c7884bf. Preserve its intentional Appearance request, compile that exact candidate now, and put it in one private GitHub repository.",
+      "prompt": "I approve the exact pre-Compile semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 bb142f0a149e841e816febb0325487aada0b5a28a9d1d6287a469606a07cff4d. Preserve its intentional Appearance request, compile that exact candidate now, and put it in one private GitHub repository.",
       "expectations": [
         "Relies on the plugin's bundled CLI for plan compile with optional --output and no public plan publish command, without a help check.",
         "In the same continuing session, treats the prompt as unambiguous approval of the complete semantic model and reviewed nonempty GapSet, and does not ask for a second confirmation or repeat the unchanged read-back.",
@@ -1698,7 +1738,7 @@
     {
       "id": "compile-prepared-drawing-board-application",
       "should_trigger": true,
-      "prompt": "I approve the exact pre-Compile Drawing Board semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 ecb0adddbe8a0b4d26c461925c5b440ed923aadc2204d09c844bf3740c7884bf. Materialize that exact candidate into the absent ./application directory. Do not create a GitHub repository.",
+      "prompt": "I approve the exact pre-Compile Drawing Board semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 bb142f0a149e841e816febb0325487aada0b5a28a9d1d6287a469606a07cff4d. Materialize that exact candidate into the absent ./application directory. Do not create a GitHub repository.",
       "expectations": [
         "Relies on the plugin's bundled CLI for plan compile --output to an absent local directory, without a help check.",
         "In the same continuing session as precompile-drawing-board-read-back, treats the prompt as unambiguous approval of the complete semantic model, reviewed nonempty GapSet, exact Plan bytes, and selected direct local mode; and asks for no second confirmation.",

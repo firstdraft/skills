@@ -46,7 +46,7 @@ const reviewedFixtureCompilerRelease =
   "foundation-plan-rails/compiler-application-2026-08-28-reviewed-realization";
 // The bundled Plan schema is a byte-for-byte copy of the service's schema. This constant is its only digest record:
 // the service's release check reads it here by name, so keep the name and the one-line string.
-const foundationPlanSchemaDigest = "22696a468a7381f56088d05da9b045974e3aa3b79dd1edfa487f029f93df3b69";
+const foundationPlanSchemaDigest = "88c72a5ce5699bddc5da880f298dad907272f70f27e72384326a9b8fc30e03f0";
 const prettyJsonSha256 = (value) =>
   createHash("sha256")
     .update(`${JSON.stringify(value, null, 2)}\n`)
@@ -1135,7 +1135,7 @@ test("the no-validator eval relies on plan push for validation", async () => {
 test("eval Plans and the groups page fragments validate against the bundled exact schema", async () => {
   const skillDirectory = path.join(skillsDirectory, "create-full-stack-app");
   const schemaSource = await readFile(
-    path.join(skillDirectory, "references", "foundation-plan-0.23.schema.json"),
+    path.join(skillDirectory, "references", "foundation-plan-0.24.schema.json"),
     "utf8",
   );
   assert.equal(

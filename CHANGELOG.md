@@ -96,6 +96,17 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-11-27: Walk through setup in the reviewed Project
+
+**Skills — released in plugin 0.12.0.**
+
+- Existing apps: nothing to do for applications you have already built.
+
+The Skill reads Setup from the exact Foundation Plan review and walks the owner through its provider steps before
+building. Plan 0.24 can record provider prerequisites the interview discovers and First Draft cannot derive.
+The workshop walkthrough covers each participant’s own iPhone preview and hosted app using the workshop guide.
+To continue an in-progress Plan 0.23, republish it in Plan 0.24 on the same Project before compiling.
+
 ## 2026-11-27: Protected record links send guests to sign in
 
 **Rails Compiler — released.**
