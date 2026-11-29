@@ -1,7 +1,7 @@
 # Sketch the app before modeling it
 
 After `firstdraft_cli start` reports readiness in a new hosted interview, run `firstdraft_cli project start`
-in the planning folder and give the owner its URL. They can open Sketches immediately. Read the supplied
+in the planning folder and give the owner its URL. The **Screens** tab opens immediately. Read the supplied
 materials or ask for the idea. Draw enough screens to show who acts and what changes for the next person.
 A small app may need only one screen. A local-only request applies to revisions as well as new apps. Keep the
 Plan, screen sources and browser preview local while it applies, even in a previously hosted Project. Resume
@@ -24,22 +24,26 @@ controls. Create `sketches/board.json` with the named screens in reading order a
     { "id": "guest-ballot", "name": "Guest ballot", "source": "ballot.html" },
     { "id": "host-desk", "name": "Host desk", "source": "desk.html" }
   ],
-  "assets": ["theme.css"]
+  "assets": ["screens.css"]
 }
 ```
 
-Use stable IDs and relative source paths inside `sketches/`. Link the shared CSS from the pages. Give controls
-and sections the owner may point at a descriptive key such as `data-sketch-key="submit-picks"` and, when needed,
-`data-sketch-label="Submit picks"`. Keep an element's key through edits that preserve its meaning.
+Use stable IDs and relative source paths inside `sketches/`. Link the shared CSS from the pages. Link between screens
+with ordinary anchors such as `<a href="desk.html">Host desk</a>` so the owner can follow them in Navigate.
+For a clickable card or image, wrap its visible content in the anchor so the capture includes the whole click target.
+Screen IDs identify pages. Within a page, add an optional element key when the owner is likely to refer to
+the same item after a layout change. For example, key a nominee card with `data-sketch-key="nominee-arrival"`
+so feedback follows it when the ballot is reordered. Its ordinary Vote button is already selectable on services
+that support element selectors. Keep the card key while its meaning stays the same. Use visible text for its
+label, or supply `data-sketch-label` if the owner needs a more recognizable name.
 When a screen displays a scalar from the Plan, bind its text with `data-plan-pointer` and the JSON Pointer to
 that value in the submitted document. Supply readable fallback text for locally opened HTML. Capture takes its value from the same Plan the Data tab displays.
 For records and subjects the screen represents, include their `subject_uuid` values in the screen's
 `sample_keys` and `plan_subjects` arrays. Those IDs travel in the reference the owner pastes into chat.
 
 - **Empty planning folder.** Author each screen as a directly viewable HTML page with ordinary semantic markup
-  and Basecoat Vega components. Open the files directly for a local walkthrough. Put the app's own color, font, spacing, and
-  component overrides in a shared stylesheet. The HTML inside each screen and that CSS are source you can use
-  in Rails. Use browser-native controls and local sample values to show what changes after an action. A local
+  and Basecoat Vega components. Open the files directly for a local walkthrough. Put layout and component styles
+  in a shared stylesheet that uses the app's theme variables. The HTML and CSS can be reused in Rails. Use browser-native controls and local sample values to show what changes after an action. A local
   preview can link to the resulting state or present it alongside the original.
 - **Style the actual components.** A standalone Basecoat stylesheet works without Rails or a Tailwind build.
   For the target using Basecoat 1.0.2, copy the published `basecoat-css@1.0.2/dist/basecoat-vega.cdn.min.css`
@@ -69,17 +73,29 @@ to the owner, and obtain approval for that revision. If this host lacks Chrome, 
 planning folder, including its private state, to an owner-controlled host that can capture.
 
 After a capture error, repair the local source. For rejected inputs and storage limits, follow
-[hosted Sketches recovery](diagnostics-and-recovery.md#hosted-sketches-recovery). After an interrupted publication,
+[hosted screen review recovery](diagnostics-and-recovery.md#hosted-screen-review-recovery). After an interrupted publication,
 rerun the same command to recover its outcome. On `sketch_review_conflict`, open the current review and reconcile
 the owner's correction with the intervening changes. Publish the reconciled candidate with
 `--after <current-review> --head <current-plan-sha256>` using the identities returned by the service. Use `none` for a missing identity.
 
 ## Revise in conversation
 
-The owner can copy a screen or element reference into chat. Read its screen ID, device, revision and element
-key to find the reviewed source. If the reference predates an edit, check what the owner saw before changing
-the current design. A screenshot works too. Make the edit in the app-owned source. When the user changes a
-shared color or font, update the shared stylesheet.
+The owner can copy a screen or element reference into chat. Use `screen_id` to find the source file in `board.json`
+and compare its SHA-256 with `source_sha256`. On matching source, resolve `element.selector` in the rendered document,
+or use `element.id` as a `data-sketch-key` for an older review. The match should be unique.
+If the source changed, use the revision, device, authored key or ancestor key, tag, role, and label to recover
+what the owner saw. If several targets fit, report the stale reference and ask which element they mean.
+A screenshot works too. Make the edit in the app-owned source. Use CSS variables in the markup and shared
+stylesheet, such as `var(--primary)` and `var(--primary-foreground)` for a button's background and text and
+`var(--font-heading)` for headings. A hard-coded style can hide the owner's theme change.
+
+On the current **Screens** tab the owner can try colors, type, prose styles and layout settings in the theme
+specimen, even before the first capture. They can compare drafts and choose **Use for next publish**. Run
+`firstdraft_cli sketches publish` to apply that selection to `application.appearance.web_theme.overrides` in
+the working Plan and capture the screens at both widths. The selection replaces the local overrides.
+If an interrupted publish is pending, its retry replays the saved revision. Publish again to include later choices.
+If the working Plan changed during publication, reconcile the returned `published_web_theme` with that draft
+before publishing again. Share the pinned review URL, check the screens with the owner and use the approved review ID for Compile.
 
 Call out what looks like a standard generated list, detail, or form, and which visible actions will need app
 code. For example, a Category detail can show its nominees. A ballot that saves predictions across categories,
@@ -96,16 +112,15 @@ in the Plan. [Retaining implementation requirements](modeling-guide.md#retain-im
 
 Use the Plan's development examples to populate the walkthrough once they exist. If fixtures and the Plan disagree
 about who picked the winner, reconcile the records and re-render the affected screens. A change to the number of
-allowed picks can alter the ballot, a Validation, the examples, and a user story. A font change can live entirely
-in the selected CSS. Web theme values live in app-owned styles; the requested theme mode has a Plan home in
-[Appearance](plan/appearance.md).
+allowed picks can alter the ballot, a Validation, the examples, and a user story. A selected web theme and the requested light/dark mode belong in
+[Appearance](plan/appearance.md). Screen layout stays in the reviewed HTML and CSS.
 
-Keep the selected screen and theme paths and any unresolved assumptions in `implementation-notes.md`. Identify
+Keep the selected screen and stylesheet paths and any unresolved assumptions in `implementation-notes.md`. Identify
 the selected files by a local Git revision when available or a SHA-256 digest per file. Include shared partials
 and assets the design uses. Record the published `review.id`, its Plan digest, and the matching analysis. On a revision,
 work from the current selection, update all affected representations, and present the revised set together.
 For hosted reviews, publish each complete correction with `firstdraft_cli sketches publish`, including layout edits.
-After a recovered publication, compare its `review.id` with **Sketch revision** in the current Project’s Details.
+After a recovered publication, compare its `review.id` with **Screen revision** in the current Project’s Details.
 Use the Project URL with `?review=<id>` to show that exact layout. A matching Plan digest can belong to several layouts.
 If another layout has become current, reconcile the changes before asking for Compile approval.
 Until the service analysis matches a changed Plan, show the review as updating. On resume, recheck the selected
@@ -119,10 +134,12 @@ Root adoption retains the planning folder under `.firstdraft/design/`. For a sep
 followed by ordinary Plan Compile, copy the selected files into `.firstdraft/design/sketches/` in the separate
 output. In either mode, include selected ERB partials and license notices outside the board’s file list, verify
 the handoff against the recorded fingerprints, and carry the [implementation notes](diagnostics-and-recovery.md#implementation-notes-handoff).
-After the generated baseline's setup, specs, and listed unwritten behavior, integrate the selected screen markup
-or ERB and app-owned theme. Keep the chosen structure while replacing fixture values with authorized records,
-real routes, form bindings, and validation feedback. Use the app's installed components and assets. Keep preview
-wrappers and example-only actions in the design folder.
+After the generated baseline's setup, specs, and listed unwritten behavior, integrate the selected HTML or ERB
+and its layout and component styles. Compile has already written the Plan’s approved theme into
+`app/assets/stylesheets/theme.css`. Use those variables in the screen styles. Leave any preview-only token
+definitions in the design folder so they cannot override the approved settings. Keep the chosen structure while
+replacing fixture values with authorized records, real routes, form bindings, and validation feedback. Use the
+app's installed components and assets. Keep preview wrappers and example-only actions in the design folder.
 
 Walk through the same roles, examples, and device widths in the running application before inviting the owner to
 the first working preview. Check both an allowed action and a meaningful denial or error when the journey has

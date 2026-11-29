@@ -112,18 +112,19 @@ try {
     ...canonicalPluginSkillPaths,
   ].sort();
   const packagedFiles = first.manifest.files.map(({path: file}) => file).sort();
+  const isBundledDependency = (file) => packageTemplate.bundleDependencies.some((name) => file.startsWith(`node_modules/${name}/`));
   assert.deepEqual(
-    packagedFiles.filter((file) => !file.startsWith("vendor/cli/") && !file.startsWith("node_modules/playwright-core/")),
+    packagedFiles.filter((file) => !file.startsWith("vendor/cli/") && !isBundledDependency(file)),
     expectedFiles,
   );
   assert(packagedFiles.includes("vendor/cli/package.json"));
   assert(packagedFiles.includes("vendor/cli/bin/firstdraft.js"));
-  assert.deepEqual(first.manifest.bundled, ["playwright-core"]);
+  assert.deepEqual(first.manifest.bundled.toSorted(), packageTemplate.bundleDependencies.toSorted());
   for (const file of first.manifest.files) {
     const executable =
       file.path === "bin/firstdraft" ||
       file.path === "vendor/cli/bin/firstdraft.js" ||
-      (file.path.startsWith("node_modules/playwright-core/") && (statSync(path.join(repository, file.path)).mode & 0o111));
+      (isBundledDependency(file.path) && (statSync(path.join(repository, file.path)).mode & 0o111));
     assert.equal(
       file.mode,
       executable ? 0o755 : 0o644,
@@ -144,12 +145,14 @@ try {
   const licenseSidecars = readdirSync(path.join(repository, dependencyPath, "lib"))
     .filter((file) => file.endsWith(".LICENSE"))
     .map((file) => `lib/${file}`);
-  for (const notice of ["LICENSE", "NOTICE", "ThirdPartyNotices.txt", ...licenseSidecars]) {
-    const file = `${dependencyPath}/${notice}`;
+  const notices = ["LICENSE", "NOTICE", "ThirdPartyNotices.txt", ...licenseSidecars].map((notice) => `${dependencyPath}/${notice}`);
+  for (const file of [...notices, "node_modules/jsonc-parser/LICENSE.md"]) {
     assert(packagedFiles.includes(file), `missing bundled notice: ${file}`);
     assert.deepEqual(readFileSync(path.join(installedRoot, file)), readFileSync(path.join(repository, file)));
   }
   const cliRequire = createRequire(path.join(installedRoot, "vendor", "cli", "package.json"));
+  assert.equal(cliRequire("jsonc-parser/package.json").version, packageTemplate.dependencies["jsonc-parser"]);
+  assert.equal(typeof cliRequire("jsonc-parser").modify, "function");
   assert.equal(cliRequire("playwright-core/package.json").version, packageTemplate.dependencies["playwright-core"]);
   assert.equal(typeof cliRequire("playwright-core").chromium.launch, "function");
   const installedClaude = readJson(path.join(installedRoot, ".claude-plugin", "plugin.json"));

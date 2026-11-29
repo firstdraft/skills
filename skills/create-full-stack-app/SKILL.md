@@ -6,8 +6,8 @@ license: "MIT"
 
 # Create a Full-Stack App with First Draft
 
-For a new app with screens, give the user their Project URL, then sketch the screens together. Publish the
-first sketches with a working Foundation Plan. Refine both in conversation until the user is ready to Compile.
+For a new hosted app with screens, share the Project URL. Sketch the screens together and publish them with a
+working Foundation Plan. Refine both until the owner is ready to Compile.
 Develop locally. A Codespace, GitHub repository, and native preview are optional outside the workshop.
 
 ## Preserve implementation requirements
@@ -28,10 +28,10 @@ explicit handoff. Follow [writing notes](references/modeling-guide.md#retain-imp
 
 ## Current boundary
 
-Targets plugin 0.12.0, CLI 0.12.0, API 0.10.0, Plan 0.24. Catalog selection is separate.
+Targets plugin 0.12.1, CLI 0.12.1, Plan 0.24 and API 0.10.x. Hosted web themes require API 0.10.1.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
-  clients. [Appearance](references/plan/appearance.md) controls theme and native colors.
+  clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
 - iPhone and Android apps mirror Web navigation, including protected lists and Account, and sign in on web pages.
 - Preserve unsupported requests and their gaps, including selected clients and access. Artifacts retain the Plan and GapSet.
 
@@ -81,7 +81,7 @@ People, access, and the app:
 
 - [Accounts](references/plan/accounts.md): `account`, sign-up, sign-in, reset, `/account`, demo logins.
 - [Policies](references/plan/policies.md): who may see, add, change, delete; gates; "or any admin"; before any authorization.
-- [Appearance](references/plan/appearance.md): `theme`, `tint_color`, icons; dark mode, brand colors, app icons.
+- [Appearance](references/plan/appearance.md): `theme`, `web_theme`, `tint_color`; dark mode, brand colors, icons.
 - [Native apps](references/plan/native-apps.md): `native.ios`, `native.android`, tabs, Revyl; iPhone and Android.
 - [Development data](references/plan/development-data.md): `development_data`, demo Accounts; preview samples.
 - [Reference data](references/plan/reference-data.md): `reference_data`; fixed records in every environment.
@@ -153,7 +153,7 @@ folder. Without Chrome, if the owner chooses a local walkthrough, use ordinary `
 Plan-only requests.
 
 When ready to author a Plan, establish or propose the application name. If the folder has no Plan file yet,
-initialize it (including in a Project just started for Sketches):
+initialize it (including in a Project just started for screen review):
 
 ```sh
 firstdraft_cli() { sh "<skill-dir>/scripts/firstdraft.sh" "$@"; }
@@ -217,7 +217,7 @@ firstdraft_cli plan push
 ```
 
 Plan push accepts incomplete or unchanged snapshots. Keep its `project.graph_version` and
-`foundation_plan.source_sha256`. Sketch publication returns `review.id` and `foundation_plan.source_sha256`.
+`foundation_plan.source_sha256`. Publishing screens returns `review.id` and `foundation_plan.source_sha256`.
 Read the analysis with `firstdraft_cli plan status --wait`. Its Project and analysis graph versions must agree
 and its analysis Head SHA must match the submitted digest. For Plan push, also match the returned graph version.
 Bound read-only polling while status catches up. Reconcile a replacement before proceeding. Branch on `analysis.status`:
@@ -358,7 +358,7 @@ until one says reports are off.
    that no generated page performs, such as sending a reminder. Also say what its "What you supply" section
    asks of them.
 3. Write every item and fill in its placeholder examples. If the interview selected screens, integrate their
-   [source and theme](references/sketch-review.md) with the app’s real records, forms and policies. Keep the
+   [markup and layout CSS](references/sketch-review.md#use-the-selected-source-in-the-working-app) with the app’s real records, forms and policies. Keep the
    generated guarantees, run the specs, and report completed items.
 4. [Verify the first working preview](references/diagnostics-and-recovery.md#verify-the-first-preview) against the
    selected screens and reviewed journeys before inviting the user to try it.

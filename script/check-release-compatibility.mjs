@@ -186,10 +186,8 @@ export function assertSkillsReleaseCompatibility({
   assert.deepEqual(installableManifest.skills, canonicalPluginSkillNames.map((name) => `./skills/${name}`));
 
   assert.equal(packageTemplate.name, compatibility.plugin_source.package);
-  assert.deepEqual(packageTemplate.dependencies, {
-    "playwright-core": packageDocument.dependencies["playwright-core"],
-  });
-  assert.deepEqual(packageTemplate.bundleDependencies, ["playwright-core"]);
+  assert.deepEqual(packageTemplate.dependencies, packageDocument.dependencies);
+  assert.deepEqual(packageTemplate.bundleDependencies, ["jsonc-parser", "playwright-core"]);
   assert.deepEqual(packageTemplate.publishConfig, {
     access: "public",
     provenance: true,

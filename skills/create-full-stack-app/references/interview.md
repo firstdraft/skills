@@ -112,7 +112,7 @@ same Plan. In the workshop, use the review ID from `sketches publish`:
 firstdraft_cli plan setup --revision <review-id> --workshop
 ```
 
-Use `plan setup --revision <review-id>` for a general sketch review and `plan setup` for a general Plan-only
+Use `plan setup --revision <review-id>` for a general screen review and `plan setup` for a general Plan-only
 Project. Match `review.plan_sha256` against the Plan digest from the matching publication or push. Share the
 returned `project.url`. If the list describes a different Plan, reconcile the current review before walking it
 through. Begin provider setup when the reply reports `"analysis": "valid"`. For a preliminary list or a failed
@@ -124,7 +124,7 @@ steps they can do now. Let them complete account steps at the provider. If the a
 such as an API key or a public booking link, have the owner enter it there when the integration is ready. Keep those
 values out of the requirement metadata. Leave later steps on the Project's list and return when they are needed.
 Keep credentials, private links, and implementation notes out of publication. If the Plan changes, revise it and
-publish it with its screens for Sketches, or push it for Plan-only work. Show the matching `valid` analysis before
+publish it with its screens, or push it for Plan-only work. Show the matching `valid` analysis before
 reopening Setup for that Plan.
 Keep delivery integration work in the implementation plan even when Setup lists its provider accounts. Leave
 store release identity and enrollment for the stage the list gives them.
