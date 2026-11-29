@@ -147,8 +147,11 @@ owner acts. Keep the feature itself in its usual Plan keys or implementation not
 | `provider` | Short provider name, up to 60 characters. |
 | `purpose` | Plain-language reason, up to 160 characters. Leave out URLs, credentials, and configuration values. |
 | `needed` | `before_feature_test`, `before_production_use`, or `later`. Choose the first point the feature needs the action. |
-| `destination` | `application_environment` for a private setting the app uses, or `provider_account` for work entirely at the provider. |
+| `destination` | `application_environment` for a value the app reads from its environment, or `provider_account` for work entirely at the provider. |
 | `environment_variable` | Optional name such as `OPENAI_API_KEY`, only for `application_environment` and only when the app's variable name is known. |
+
+An environment value can be an API key or a public booking link. The owner enters either value in the app's
+environment when the integration is ready. Keep the values out of the requirement metadata.
 
 An app for finding where things belong uses OpenAI for search by meaning and Anthropic for drafting items from
 photos. If photo drafting comes later, the two prerequisites could look like this under `application`:

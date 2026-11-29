@@ -120,10 +120,11 @@ read, follow [Project Setup recovery](diagnostics-and-recovery.md#read-project-s
 and discuss known prerequisites without calling the service.
 
 Use that one list to explain which provider the owner needs, why, when, and where they act. Take them through the
-steps they can do now. Let them enter credentials in the provider or the app's private environment and tell you
-when they are ready. Leave later steps on the Project's list and return to that view when they are needed. Keep
-credentials, private links, and implementation notes out of publication. If the Plan changes, revise it and publish
-it with its screens for Sketches, or push it for Plan-only work. Show the matching `valid` analysis before
+steps they can do now. Let them complete account steps at the provider. If the app reads a value from its environment,
+such as an API key or a public booking link, have the owner enter it there when the integration is ready. Keep those
+values out of the requirement metadata. Leave later steps on the Project's list and return when they are needed.
+Keep credentials, private links, and implementation notes out of publication. If the Plan changes, revise it and
+publish it with its screens for Sketches, or push it for Plan-only work. Show the matching `valid` analysis before
 reopening Setup for that Plan.
 Keep delivery integration work in the implementation plan even when Setup lists its provider accounts. Leave
 store release identity and enrollment for the stage the list gives them.
