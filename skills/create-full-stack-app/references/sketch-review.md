@@ -30,14 +30,14 @@ controls. Create `sketches/board.json` with the named screens in reading order a
 
 Use stable IDs and relative source paths inside `sketches/`. Link the shared CSS from the pages. Link between screens
 with ordinary anchors such as `<a href="desk.html">Host desk</a>` so the owner can follow them in Navigate.
-For a clickable card or image, wrap its visible content in the anchor so the capture includes the whole click target.
+For a clickable card or image, wrap its visible content in the anchor so the whole card follows the link in Navigate.
 Screen IDs identify pages. Within a page, add an optional element key when the owner is likely to refer to
 the same item after a layout change. For example, key a nominee card with `data-sketch-key="nominee-arrival"`
 so feedback follows it when the ballot is reordered. Its ordinary Vote button is already selectable on services
 that support element selectors. Keep the card key while its meaning stays the same. Use visible text for its
 label, or supply `data-sketch-label` if the owner needs a more recognizable name.
 When a screen displays a scalar from the Plan, bind its text with `data-plan-pointer` and the JSON Pointer to
-that value in the submitted document. Supply readable fallback text for locally opened HTML. Capture takes its value from the same Plan the Data tab displays.
+that value in the submitted document. Supply readable fallback text for locally opened HTML. The hosted screen takes its value from the published Plan shown in Data.
 For records and subjects the screen represents, include their `subject_uuid` values in the screen's
 `sample_keys` and `plan_subjects` arrays. Those IDs travel in the reference the owner pastes into chat.
 
@@ -51,33 +51,38 @@ For records and subjects the screen represents, include their `subject_uuid` val
   existing Tailwind license banner. List the CSS, local font files and images in `board.json` assets.
   Link the local files and load the app stylesheet last. Declare CSS, PNG, JPEG, WebP, SVG, and WOFF2 assets.
   Keep license notices alongside the files. Use script-free screens that fit at 1280 × 800 and 390 × 844
-  without horizontal overflow and stay within 8192 pixels in height. Match the target's version when it changes. Use classes
+  without horizontal overflow. Match the target's version when it changes. Use classes
   such as `card` and `btn` and write layout CSS for the preview. An enhanced control can show its relevant
   states until you have the target's shadcn component available. [Basecoat installation](https://basecoatui.com/installation/)
 - **Available Rails preview host.** Render app-owned ERB partials with fixture locals and the host's existing
   Basecoat and shadcn components. Keep the partials and app-owned styles in the planning folder. Render the
-  same files when the owner asks for a change. For hosted capture, render these to the declared HTML pages.
+  same files when the owner asks for a change. For hosted review, render these to the declared HTML pages.
   Keep the ERB partials and their fingerprints with the implementation notes for transfer after Compile.
 - **Imported designs.** Inspect the supplied screens and flows, then redraw them in the target components.
-  Map supplied brand colors and type to the shared theme variables and use those variables in the screen styles.
+  Record supplied brand colors and supported type choices in the working Plan’s [Appearance](plan/appearance.md).
+  Use those variables in screen styles. Record any custom font the catalog cannot express in the handoff.
   Keep original exports available for comparison. Use synthetic or permission-cleared values for the preview.
   For inspection-only originals already inside a planning folder, agree how to exclude them before root
   adoption archives that folder, or use a separate output and carry the selected files there. Preserve originals.
 
 When you can draw the screens, initialize a small working Plan in the reserved Project and populate both the
-screens and Data with its examples. Check the desktop and mobile layouts. Run `firstdraft_cli sketches publish`
-from the planning folder with Google Chrome installed or `FIRSTDRAFT_CHROME_PATH` set to its executable.
-On success, share the Project URL and point out where the owner can check the screens and examples while gaps
-are analyzing. At the first Screens review, point out **Edit theme**. The owner can try colors and fonts there
-or ask you to change them. The specimen previews edits immediately. Publishing refreshes the actual screens.
-If capture or publication fails, link the local HTML and Plan. The hosted Project still shows its
-last published review, if any. Before compiling a reserved Project, publish the corrected revision, show it
-to the owner, and obtain approval for that revision. If this host lacks Chrome, install it or move the
-planning folder, including its private state, to an owner-controlled host that can capture.
+screens and Data with its examples. For an imported design or a Plan with local theme overrides, publish
+the authored baseline before inviting the owner to edit the blank board. If the owner already saved a browser
+selection, keep a private copy of the authored `web_theme` before publishing. The CLI replaces the local
+override set with that selection on acceptance. Compare both sets, restore the authored choices the owner
+wants to keep, and resolve conflicting values with them. Publish the reconciled Plan and review that revision.
 
-After a capture error, repair the local source. For rejected inputs and storage limits, follow
-[hosted screen review recovery](diagnostics-and-recovery.md#hosted-screen-review-recovery). After an interrupted publication,
-rerun the same command to recover its outcome. On `sketch_review_conflict`, open the current review and reconcile
+Run `firstdraft_cli sketches publish` from the planning folder. The service
+stores the declared screen HTML, styles, images and fonts together with the reviewed Plan. Keep inspection-only
+exports and other private material out of the published board. Give the owner the Project URL and check desktop and mobile together.
+
+At the first walkthrough, show **Edit theme** on the current Project’s Screens tab. Colors, fonts and spacing
+update the actual screens as the owner edits. They can also ask you to make a change in chat. Use a pinned
+review URL to show what was published. Its files and theme belong to that revision.
+If publication fails, continue the walkthrough locally. Repair the indicated file for rejected input. For sign-in,
+service or storage failures, use the [reported recovery](diagnostics-and-recovery.md#hosted-screen-review-recovery). After an interrupted publication,
+rerun the same command to recover its outcome. If it replays a screenshot publication from an older CLI, publish again
+with the matching live-screen CLI and service to create a new revision from the declared files. On `sketch_review_conflict`, open the current review and reconcile
 the owner's correction with the intervening changes. Publish the reconciled candidate with
 `--after <current-review> --head <current-plan-sha256>` using the identities returned by the service. Use `none` for a missing identity.
 
@@ -92,13 +97,14 @@ A screenshot works too. Make the edit in the app-owned source. Use CSS variables
 stylesheet, such as `var(--primary)` and `var(--primary-foreground)` for a button's background and text and
 `var(--font-heading)` for headings. A hard-coded style can hide the owner's theme change.
 
-The theme specimen works even before the first capture. In the autosaving editor, each token edit or switch
-to another numbered theme saves the active theme for the next publish. Check that the editor shows it saved.
-Run `firstdraft_cli sketches publish` to apply the saved selection to `application.appearance.web_theme.overrides` in
-the working Plan and capture the screens at both widths. The selection replaces the local overrides.
-If an interrupted publish is pending, its retry replays the saved revision. Publish again to include later choices.
-If the working Plan changed during publication, reconcile the returned `published_web_theme` with that draft
-before publishing again. Share the pinned review URL, check the screens with the owner and use the approved review ID for Compile.
+The current Project also lets the owner choose a theme before the first screens arrive. If the owner has
+just edited or switched themes in the browser, let them see **Saved for next publish** before publishing.
+The next publish copies that selection to `application.appearance.web_theme.overrides` in the working Plan.
+If they then ask for a different theme in chat, first publish their pending selection, make the requested changes
+to that updated Plan, and publish the result. Check the final values in the Plan and the actual screens.
+An interrupted publish retries the saved revision. Publish again to include later choices.
+If the working Plan changed during publication, reconcile the returned `published_web_theme` with that draft and publish the reconciled Plan.
+Share the pinned review URL and use the revision the owner approves for Compile.
 
 Call out what looks like a standard generated list, detail, or form, and which visible actions will need app
 code. For example, a Category detail can show its nominees. A ballot that saves predictions across categories,

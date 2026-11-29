@@ -6,7 +6,6 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
-  readdirSync,
   statSync,
   rmSync,
   symlinkSync,
@@ -141,20 +140,12 @@ try {
     packages: [fakePlugin.tarball],
   });
   const installedRoot = path.dirname(path.dirname(pluginExecutable(fakeInstallation)));
-  const dependencyPath = "node_modules/playwright-core";
-  const licenseSidecars = readdirSync(path.join(repository, dependencyPath, "lib"))
-    .filter((file) => file.endsWith(".LICENSE"))
-    .map((file) => `lib/${file}`);
-  const notices = ["LICENSE", "NOTICE", "ThirdPartyNotices.txt", ...licenseSidecars].map((notice) => `${dependencyPath}/${notice}`);
-  for (const file of [...notices, "node_modules/jsonc-parser/LICENSE.md"]) {
-    assert(packagedFiles.includes(file), `missing bundled notice: ${file}`);
-    assert.deepEqual(readFileSync(path.join(installedRoot, file)), readFileSync(path.join(repository, file)));
-  }
+  const parserLicense = "node_modules/jsonc-parser/LICENSE.md";
+  assert(packagedFiles.includes(parserLicense), `missing bundled notice: ${parserLicense}`);
+  assert.deepEqual(readFileSync(path.join(installedRoot, parserLicense)), readFileSync(path.join(repository, parserLicense)));
   const cliRequire = createRequire(path.join(installedRoot, "vendor", "cli", "package.json"));
   assert.equal(cliRequire("jsonc-parser/package.json").version, packageTemplate.dependencies["jsonc-parser"]);
   assert.equal(typeof cliRequire("jsonc-parser").modify, "function");
-  assert.equal(cliRequire("playwright-core/package.json").version, packageTemplate.dependencies["playwright-core"]);
-  assert.equal(typeof cliRequire("playwright-core").chromium.launch, "function");
   const installedClaude = readJson(path.join(installedRoot, ".claude-plugin", "plugin.json"));
   const installedCodex = readJson(path.join(installedRoot, ".codex-plugin", "plugin.json"));
   const installedPortable = readJson(path.join(installedRoot, "plugin.json"));

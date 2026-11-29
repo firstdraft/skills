@@ -96,6 +96,18 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-11-29: Publish live screens and review theme edits
+
+**Skills — released in plugin 0.12.2.**
+
+- Existing apps: nothing to do. For a Project with screenshot reviews, publish again from the planning folder to create a live review.
+
+The bundled CLI publishes the working Foundation Plan and the HTML, styles, images and fonts declared in
+`sketches/board.json`. The Project displays those screens at the owner's chosen width. The owner can try colors,
+type and spacing directly on the screens. Share the current Project for editing and the pinned revision URL for
+approval. The next publication carries the saved theme into the working Plan. See the
+[live screen walkthrough](skills/create-full-stack-app/references/sketch-review.md).
+
 ## 2026-11-28: Review linked screens and choose a web theme
 
 **Skills — released in plugin 0.12.1.**

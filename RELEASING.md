@@ -55,8 +55,8 @@ packaged lines it lists.
 ## 2. Update the pin and digest
 
 `script/cli-contract/config.mjs` names the bundled CLI by `cliPackageVersion`, `cliRevision`, and
-`cliRuntimeSha256`. The plugin bundles the CLI’s runtime dependencies, `playwright-core` and `jsonc-parser`,
-with their licenses and Playwright’s third-party notices under `node_modules/`. To bundle a new CLI, edit the pins by hand, along with `requires.cli` in
+`cliRuntimeSha256`. The plugin bundles the CLI’s runtime dependency, `jsonc-parser`, with its MIT license
+under `node_modules/jsonc-parser/`. To bundle a new CLI, edit the pins by hand, along with `requires.cli` in
 [`release/compatibility.json`](release/compatibility.json). CI checks out `cliRevision` from CLI `main`, so land the
 CLI first. `sh script/check` then fails until the Skill's `@firstdraft.com/cli@` references name the new CLI.
 

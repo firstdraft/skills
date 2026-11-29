@@ -10,8 +10,8 @@ other prefix or suffix, and any interleaved output fail closed. Branch on the ob
 fields rather than the human-readable `detail` or broad process exit status. A successful `plan compile` or
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
-This plugin bundles `@firstdraft.com/cli@0.12.1`. Its exact reviewed revision and runtime digest are owned by
-[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.12.1/script/cli-contract/config.mjs)
+This plugin bundles `@firstdraft.com/cli@0.12.2`. Its exact reviewed revision and runtime digest are owned by
+[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.12.2/script/cli-contract/config.mjs)
 at this plugin's protected release tag. The version alone does not establish that First Draft accepts this setup;
 [`start`](#check-readiness-with-start) asks it. These source checks do not prove plugin/catalog publication, service
 authentication, staging compatibility, or a complete user journey.
@@ -246,11 +246,12 @@ For a Plan-only Project, use `plan push`. Its `plan compile` repeats that exact-
   wait for it. After a killed writer, check `.firstdraft-root-output/hosted-writer.pid` and verify that its
   process has exited before removing that file and the empty reservation directory. If the PID or reservation
   is empty, first verify that every writer, Compile and download using this folder has stopped. Preserve any
-  journal or artifact files and the pending publication. Then replay the publish.
+  journal or artifact files and the pending publication. Then replay the publish. A saved screenshot request replays
+  its original revision. Run a fresh publish afterward to create the live review and obtain approval for that ID.
 - For `409 sketch_review_conflict`,
   check the current theme selection as well as the review and Head. Reconcile them as [publishing a correction](sketch-review.md#make-the-first-walkthrough) describes.
-- If the service says it cannot render authored web theme overrides, preserve the working Plan. Share the local screens until the owner can publish to a service that supports hosted themes.
-- If the service rejects the working web theme (`422 invalid_review_theme`), check its preset and override values against [Appearance](plan/appearance.md) before publishing again.
+- If the CLI asks for a service update, preserve the working Plan and share the local HTML until a matching live-screen service is available.
+- An older screenshot publisher can receive `422 invalid_review_theme` while previewing the working Plan. Check its preset and overrides against [Appearance](plan/appearance.md).
 - With `422 invalid_sketch_review`, repair the input named in `response.detail`. With Plan diagnostics, repair the
   Plan and any affected screens. `413 payload_too_large` calls for a smaller review. `413 sketch_quota_reached`
   means the Project has reached its review storage limit. A smaller review may fit within the byte limit.

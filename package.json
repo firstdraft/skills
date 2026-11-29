@@ -1,6 +1,6 @@
 {
   "name": "@firstdraft/skills",
-  "version": "0.12.1",
+  "version": "0.12.2",
   "description": "Portable Agent Skills for First Draft",
   "license": "MIT",
   "private": true,
@@ -21,7 +21,6 @@
     "version": "node script/sync-plugin-version.mjs --apply"
   },
   "dependencies": {
-    "jsonc-parser": "3.3.1",
-    "playwright-core": "1.65.1"
+    "jsonc-parser": "3.3.1"
   }
 }
