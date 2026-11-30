@@ -297,10 +297,13 @@ an example record a real file, upload it through the app's edit form, or after C
 ### Setup after Compile
 
 Development and production store files on Cloudinary; tests use local disk. The person creates a Cloudinary account
-and sets its API environment variable (`cloudinary://…`) as `CLOUDINARY_URL` in `.env.development.local`, and in the
-Render service's environment for the deployed app. Without it the app boots, and the first upload raises a
-`KeyError` naming `CLOUDINARY_URL`. The generated README, `DEPLOY.md`, `.env.example`, and `render.yaml` say the
-same. Never ask for, print, or commit its value.
+and sets `CLOUDINARY_URL` in `.env.development.local`, and in the Render service's environment for the deployed app.
+Cloudinary's Settings → API Keys page shows the API environment variable only as a template: the person keeps the
+part that starts with `cloudinary://` and replaces `<your_api_key>` and `<your_api_secret>` with the API Key and API
+Secret from the same page. The API Secret stays hidden until they click the eye icon next to it, and Cloudinary may
+email them a code first. Without `CLOUDINARY_URL` the app boots, and the first upload raises a `KeyError` naming it.
+The generated README, `DEPLOY.md`, `.env.example`, and `render.yaml` cover this setup. Never ask for, print, or
+commit its value.
 
 ## Used elsewhere in the Plan
 
