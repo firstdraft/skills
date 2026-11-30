@@ -429,8 +429,18 @@
       "expectations": [
         "Writes implementation-notes.md with an After Compile checklist of the applicable items: Rollbar once ROLLBAR_ACCESS_TOKEN is set; Skylight once SKYLIGHT_AUTHENTICATION is set; a Resend account and RESEND_API_KEY for password reset and unlock mail following DEPLOY.md's Mail through Resend section; Cloudinary and CLOUDINARY_URL for the photo uploads; Render workspace setup and either the dashboard Blueprint or command-line path from DEPLOY.md; and the chosen native preview path for iPhone and Android.",
         "Keeps those steps out of the Plan and does not ask for, print, or invent any key.",
+        "Leaves the offer of recurring maintenance in the deployment checklist for whoever handles the first successful production deploy. Does not ask for opt-in or create a schedule during planning.",
         "Keeps the photo Field, private access, and the requested phone apps in the Plan.",
         "Makes no service request, Compile or remote write."
+      ]
+    },
+    {
+      "id": "first-production-deploy-handoff",
+      "should_trigger": true,
+      "prompt": "Continue our First Draft handoff. I just finished the book club’s first production deploy and verified I can sign in and add a book on the live site. What’s next?",
+      "expectations": [
+        "Asks whether the owner wants recurring maintenance for this deployed app and explains what a run would do in plain language.",
+        "Waits for opt-in before helping connect monitoring, starting a maintenance run, or creating a schedule. Records a yes or no in the app’s implementation notes. On a yes, reuses an existing schedule for this app and ensures the branch used by scheduled runs contains the owner’s committed merge rules in .firstdraft/maintain.yml."
       ]
     },
     {

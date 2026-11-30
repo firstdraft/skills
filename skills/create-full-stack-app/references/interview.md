@@ -331,6 +331,17 @@ covered by the hosted Project's Setup view, link to the reviewed list and carry 
       Deploy into an existing workspace instead, preferably the one with the fewest free web services, and tell
       the user the app shares that workspace's 750 free instance hours.
       Follow the dashboard Blueprint or command-line path in `DEPLOY.md`. The free plan sleeps when idle.
+- [ ] After the first successful production deploy, check the app’s implementation notes for the owner’s answer.
+      If they haven’t answered, ask, “Would you like me to check this app regularly for production problems and
+      propose fixes in pull requests?” Record their answer beside this item. Only if they opt in, complete these steps.
+
+  - Agree on a cadence and which fixes need the owner’s approval. Commit those merge rules in
+    `.firstdraft/maintain.yml` on the branch the scheduled task will use.
+  - Help the owner connect production monitoring. Use the app’s existing production `maintain-app` schedule,
+    or create one that runs the Skill from the app’s repository.
+  - Verify that a test run reads the production Environment with `firstdraft maintain` and that the scheduler
+    shows the next run. [Monitoring and scheduler setup](https://firstdraft.com/workshop/guide#maintenance)
+
 - [ ] Phone preview (apps with iPhone or Android): use the chosen
       [native preview path](plan/native-apps.md#previewing-after-compile). Workshop iPhone previews use Revyl.
 

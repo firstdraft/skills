@@ -1,7 +1,7 @@
 {
   "format": "firstdraft.release-compatibility/1",
   "component": "skills",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "plugin_source": {
     "package": "@firstdraft.com/claude-code",
     "tarball_sha256": "df85f79eff635e1701f008a8fa5d1e6431d58766c4de4d12ed1103f9682d7d3f"

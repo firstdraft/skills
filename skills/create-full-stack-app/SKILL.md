@@ -28,7 +28,7 @@ explicit handoff. Follow [writing notes](references/modeling-guide.md#retain-imp
 
 ## Current boundary
 
-Targets plugin 0.12.2, CLI 0.12.2, Plan 0.24 and API 0.10.x. Publishing live screens requires API 0.10.2 or a later patch on that line.
+Targets plugin 0.12.3, CLI 0.12.2, Plan 0.24 and API 0.10.x. Publishing live screens requires API 0.10.2 or a later patch on that line.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
@@ -368,3 +368,4 @@ delete, or loosen an example to pass. Then tell the user, in plain words:
 - how to open and restart the preview.
 
 Compilation does not deploy the app or make it ready for real users.
+After the first successful production deploy, follow the [maintenance opt-in in the deployment checklist](references/interview.md#after-compile-checklist).
