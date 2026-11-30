@@ -96,6 +96,16 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-11-30: Offer recurring maintenance after the first deploy
+
+**Skills — released in plugin 0.12.3.**
+
+- Existing apps: optional. If your app is already live, you can ask for recurring maintenance from its repository.
+
+After your first successful production deployment, First Draft asks whether you want your coding agent to check
+for production problems and propose fixes in pull requests. If you opt in, you choose how often it runs and which
+fixes need your approval. [Maintenance setup](https://firstdraft.com/workshop/guide#maintenance)
+
 ## 2026-11-29: Publish live screens and review theme edits
 
 **Skills — released in plugin 0.12.2.**
