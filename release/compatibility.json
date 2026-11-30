@@ -4,7 +4,7 @@
   "version": "0.12.3",
   "plugin_source": {
     "package": "@firstdraft.com/claude-code",
-    "tarball_sha256": "df85f79eff635e1701f008a8fa5d1e6431d58766c4de4d12ed1103f9682d7d3f"
+    "tarball_sha256": "5bad4c02cb4b65585b8a3978a2d3cfbb2d8860f5e08e42205202a84ad2489ae8"
   },
   "requires": {
     "api_contract": [
