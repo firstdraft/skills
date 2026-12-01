@@ -130,8 +130,9 @@ Then replace `JSON.parse(File.read(@manifest))` with `JSON.load_file(@manifest)`
 
 **Check.** With the locale unset, retry the step that failed:
 `env -u LANG -u LC_ALL -u LC_CTYPE bin/ios preview revyl --server https://YOUR-RAILS-ADDRESS`, or the same with
-`bin/android`. Confirm it gets past preparing the artifact in Revyl without an encoding error, then run
-`bin/ios preview revyl stop`. `doctor` alone does not read Revyl's build list, so it can pass without the fix.
+`bin/android`. Confirm it gets past preparing the artifact in Revyl without an encoding error, then stop the device
+with the same wrapper: `bin/ios preview revyl stop` or `bin/android preview revyl stop`. `doctor` alone does not read
+Revyl's build list, so it can pass without the fix.
 
 ## 2026-12-01: Fill in Cloudinary's URL template
 
