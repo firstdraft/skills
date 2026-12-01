@@ -63,6 +63,10 @@ missing from this list sorts by that date.
 
 | Release | In use from |
 | --- | --- |
+| `2026-11-30-cloudinary-url-template` | 2026-12-01 |
+| `2026-11-30-node-24-22-3` | 2026-12-01 |
+| `2026-11-28-reviewed-screens` | 2026-11-29 |
+| `2026-11-28-project-setup` | 2026-11-29 |
 | `2026-11-27-protected-record-sign-in` | 2026-11-27 |
 | `2026-11-27-ruby-4-0-10` | 2026-11-27 |
 | `2026-11-25-application-mail` | 2026-11-26 |
@@ -95,6 +99,22 @@ missing from this list sorts by that date.
 | `2026-10-03-accounts-without-verification` | 2026-10-04 |
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
+
+## 2026-12-01: Fill in Cloudinary's URL template
+
+**Skills — released in plugin 0.12.4.**
+
+- Existing apps: optional. An app with uploads compiled earlier tells the person to paste Cloudinary's API environment variable as shown. To correct its README, DEPLOY.md, `.env.example`, and `render.yaml` comment, use the steps below.
+- Compiler: release `2026-11-30-cloudinary-url-template`, in use on firstdraft.com from 2026-12-01.
+
+Cloudinary's Settings → API Keys page shows its API environment variable only as a template,
+`cloudinary://<your_api_key>:<your_api_secret>@` followed by your cloud name, which Cloudinary fills in. It also
+hides the API Secret until you click the eye icon next to it; Cloudinary may email you a code first. Pasted as shown,
+the value carries the placeholders instead of credentials. To set `CLOUDINARY_URL`, keep the part that starts with
+`cloudinary://`, leave the cloud name as Cloudinary filled it in, and replace both placeholders with the API Key and
+API Secret from the same page. Apps compiled from this release say so in their README, DEPLOY.md, and `.env.example`,
+and their `render.yaml` points to DEPLOY.md. When an app's files say only to copy or paste the value, the Skill gives
+the person these steps.
 
 ## 2026-11-30: Offer recurring maintenance after the first deploy
 
