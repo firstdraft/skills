@@ -105,7 +105,7 @@ missing from this list sorts by that date.
 
 **Rails Compiler — released.**
 
-- Existing apps: do this, for an app with `script/ios_preview.rb` or `script/android_preview.rb`. Port the change below; until then, run the helper with `LANG=en_US.UTF-8`.
+- Existing apps: do this, for an app with `script/ios_preview.rb` or `script/android_preview.rb`. Port the change below; until then, run the helper with `LC_ALL=en_US.UTF-8`.
 - Compiler: release `2026-12-01-preview-json-utf8`, in use on firstdraft.com from 2026-12-01.
 
 The generated iPhone and Android preview helpers crashed with `Encoding::InvalidByteSequenceError` when the shell
@@ -128,8 +128,10 @@ end
 Then replace `JSON.parse(File.read(@manifest))` with `JSON.load_file(@manifest)`, and
 `JSON.parse(File.read(@path))` with `JSON.load_file(@path)`.
 
-**Check.** Run `env -u LANG -u LC_ALL -u LC_CTYPE bin/ios preview revyl doctor`, or the same with `bin/android`, and
-confirm it finishes without an encoding error.
+**Check.** With the locale unset, retry the step that failed:
+`env -u LANG -u LC_ALL -u LC_CTYPE bin/ios preview revyl --server https://YOUR-RAILS-ADDRESS`, or the same with
+`bin/android`. Confirm it gets past preparing the artifact in Revyl without an encoding error, then run
+`bin/ios preview revyl stop`. `doctor` alone does not read Revyl's build list, so it can pass without the fix.
 
 ## 2026-12-01: Fill in Cloudinary's URL template
 
