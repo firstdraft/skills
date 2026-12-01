@@ -302,8 +302,8 @@ Cloudinary's Settings → API Keys page shows the API environment variable only 
 part that starts with `cloudinary://` and replaces `<your_api_key>` and `<your_api_secret>` with the API Key and API
 Secret from the same page. The API Secret stays hidden until they click the eye icon next to it, and Cloudinary may
 email them a code first. Without `CLOUDINARY_URL` the app boots, and the first upload raises a `KeyError` naming it.
-The generated README, `DEPLOY.md`, `.env.example`, and `render.yaml` cover this setup. Never ask for, print, or
-commit its value.
+The generated README, `DEPLOY.md`, `.env.example`, and `render.yaml` say where to set it. If they say only to copy or
+paste the API environment variable, give the person the steps above. Never ask for, print, or commit its value.
 
 ## Used elsewhere in the Plan
 
