@@ -11,7 +11,7 @@ fields rather than the human-readable `detail` or broad process exit status. A s
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
 This plugin bundles `@firstdraft.com/cli@0.12.2`. Its exact reviewed revision and runtime digest are owned by
-[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.12.3/script/cli-contract/config.mjs)
+[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.12.4/script/cli-contract/config.mjs)
 at this plugin's protected release tag. The version alone does not establish that First Draft accepts this setup;
 [`start`](#check-readiness-with-start) asks it. These source checks do not prove plugin/catalog publication, service
 authentication, staging compatibility, or a complete user journey.
