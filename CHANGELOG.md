@@ -63,6 +63,7 @@ missing from this list sorts by that date.
 
 | Release | In use from |
 | --- | --- |
+| `2026-12-01-preview-json-utf8` | 2026-12-01 |
 | `2026-11-30-cloudinary-url-template` | 2026-12-01 |
 | `2026-11-30-node-24-22-3` | 2026-12-01 |
 | `2026-11-28-reviewed-screens` | 2026-11-29 |
@@ -99,6 +100,39 @@ missing from this list sorts by that date.
 | `2026-10-03-accounts-without-verification` | 2026-10-04 |
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
+
+## 2026-12-01: Read preview helper JSON as UTF-8 in any locale
+
+**Rails Compiler — released.**
+
+- Existing apps: do this, for an app with `script/ios_preview.rb` or `script/android_preview.rb`. Port the change below; until then, run the helper with `LC_ALL=en_US.UTF-8`.
+- Compiler: release `2026-12-01-preview-json-utf8`, in use on firstdraft.com from 2026-12-01.
+
+The generated iPhone and Android preview helpers crashed with `Encoding::InvalidByteSequenceError` when the shell
+set no UTF-8 locale, as some Mac desktop apps' shells do, and Revyl's JSON, `gh`'s JSON, or the helper's config held
+a non-ASCII character. A commit message with a curly apostrophe in `revyl build list --json` is enough. The helpers
+now read command output as raw bytes labeled UTF-8, and read their JSON files with `JSON.load_file`. The emitted
+`IOS_PREVIEW.md` and `ANDROID_PREVIEW.md` also name Revyl CLI v0.2.116, the version the workshop setup installs.
+
+**Port.** In each helper, replace the `Open3.capture3` line in `Runner#capture!` so it captures in binary mode and
+labels the output:
+
+```ruby
+stdout, stderr, status = Open3.capture3(*command, chdir: @root, binmode: true)
+[stdout, stderr].each do |output|
+  output.force_encoding(Encoding::UTF_8)
+  output.force_encoding(Encoding.default_external) unless output.valid_encoding?
+end
+```
+
+Then replace `JSON.parse(File.read(@manifest))` with `JSON.load_file(@manifest)`, and
+`JSON.parse(File.read(@path))` with `JSON.load_file(@path)`.
+
+**Check.** With the locale unset, retry the step that failed:
+`env -u LANG -u LC_ALL -u LC_CTYPE bin/ios preview revyl --server https://YOUR-RAILS-ADDRESS`, or the same with
+`bin/android`. Confirm it gets past preparing the artifact in Revyl without an encoding error, then stop the device
+with the same wrapper: `bin/ios preview revyl stop` or `bin/android preview revyl stop`. `doctor` alone does not read
+Revyl's build list, so it can pass without the fix.
 
 ## 2026-12-01: Fill in Cloudinary's URL template
 
