@@ -108,12 +108,13 @@ missing from this list sorts by that date.
 - Compiler: release `2026-11-30-cloudinary-url-template`, in use on firstdraft.com from 2026-12-01.
 
 Cloudinary's Settings → API Keys page shows its API environment variable only as a template,
-`cloudinary://<your_api_key>:<your_api_secret>@<cloud_name>`, and hides the API Secret until you click the eye icon
-next to it; Cloudinary may email you a code first. Pasted as shown, the value carries the placeholders instead of
-credentials. To set `CLOUDINARY_URL`, keep the part that starts with `cloudinary://` and replace both placeholders
-with the API Key and API Secret from the same page. Apps compiled from this release say so in their README,
-DEPLOY.md, and `.env.example`, and their `render.yaml` points to DEPLOY.md. When an app's files say only to copy or
-paste the value, the Skill gives the person these steps.
+`cloudinary://<your_api_key>:<your_api_secret>@` followed by your cloud name, which Cloudinary fills in. It also
+hides the API Secret until you click the eye icon next to it; Cloudinary may email you a code first. Pasted as shown,
+the value carries the placeholders instead of credentials. To set `CLOUDINARY_URL`, keep the part that starts with
+`cloudinary://`, leave the cloud name as Cloudinary filled it in, and replace both placeholders with the API Key and
+API Secret from the same page. Apps compiled from this release say so in their README, DEPLOY.md, and `.env.example`,
+and their `render.yaml` points to DEPLOY.md. When an app's files say only to copy or paste the value, the Skill gives
+the person these steps.
 
 ## 2026-11-30: Offer recurring maintenance after the first deploy
 
