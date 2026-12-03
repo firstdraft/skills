@@ -95,6 +95,14 @@ item with `--reason host_change --cause configuration_or_host` once the running 
 `last_seen_at`, from `maintain show`, is earlier than the time it took effect. Applying the key can redeploy the same
 release, so compare those times rather than releases.
 
+An item titled `Dependabot alerts are off:` means GitHub is not checking the repository's dependencies against
+known vulnerabilities, so First Draft reads no new security alerts; alert items it recorded before can still be
+open. GitHub leaves alerts off in a new repository unless the owner's account turns them on by default. Ask the
+owner whether to turn them on; a repository admin or an organization owner can, in the security settings the item
+links. Resolve it with `--reason host_change --cause configuration_or_host` once they are on, or with
+`--reason not_a_bug --cause not_a_bug` when the owner wants them off. Resolved as not a bug, it does not reopen while
+alerts stay off, so resolve it rather than defer it.
+
 ## Fix with a failing test
 
 First look for an open pull request that already names the item or covers its root cause, including one from an
@@ -149,9 +157,10 @@ evidence points to, or `unknown` when it points nowhere. A `response.code` of `i
 run resolved it; read the index again.
 
 An item that is not an error still takes a cause. Its title says what it is: `Uptime check failed:`,
-`Heartbeat missed:`, `Security alert:`, `Dependabot pull request left open:`, `CI failing on the default branch:`,
-`Core behind the Compiler's pin:`, or a host's memory, disk, or slow queries. Every other item is an error, titled
-with its exception class, or `Message`, and where it happened, such as `NoMethodError in body (app/models/reply.rb)`.
+`Heartbeat missed:`, `Security alert:`, `Dependabot alerts are off:`, `Dependabot pull request left open:`,
+`CI failing on the default branch:`, `Core behind the Compiler's pin:`, or a host's memory, disk, or slow queries.
+Every other item is an error, titled with its exception class, or `Message`, and where it happened, such as
+`NoMethodError in body (app/models/reply.rb)`.
 A Core behind the pin is `generated_code`, because the Core is code First Draft generated: resolve it with
 `pull_request` once the release with the update is live, or with `not_a_bug` when none of the changes apply. A
 security alert or a Dependabot pull request is `dependency`. For a check, failing CI, or a host report, give what you
