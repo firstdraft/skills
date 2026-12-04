@@ -120,8 +120,14 @@ with, so a Project created under `rails-sketch/2026-11` cannot be analyzed or co
 For an in-progress Plan 0.24, start a new Project as
 [Retired target profile](skills/create-full-stack-app/references/diagnostics-and-recovery.md#retired-target-profile)
 describes: set the format to `firstdraft.foundation-plan/0.25` and keep every subject UUID. Publish the revised
-Plan with its sketches using `sketches publish`, or use `plan push` for a Plan-only Project. Review the new candidate
+Plan with its screens using `screens publish`, or use `plan push` for a Plan-only Project. Review the new candidate
 before compiling.
+
+The hosted review is called Screens throughout. `sketches publish` is now `screens publish`, screen sources live in
+`screens/` instead of `sketches/`, and the review's error codes begin with `screen_` instead of `sketch_`, such as
+`screen_review_conflict`. In an in-progress planning folder, rename `sketches/` to `screens/` before publishing,
+and rename `data-sketch-key` and `data-sketch-label` in its screen sources to `data-screen-key` and
+`data-screen-label`.
 
 ## 2026-12-01: Read preview helper JSON as UTF-8 in any locale
 
@@ -192,7 +198,7 @@ The bundled CLI publishes the working Foundation Plan and the HTML, styles, imag
 `sketches/board.json`. The Project displays those screens at the owner's chosen width. The owner can try colors,
 type and spacing directly on the screens. Share the current Project for editing and the pinned revision URL for
 approval. The next publication carries the saved theme into the working Plan. See the
-[live screen walkthrough](skills/create-full-stack-app/references/sketch-review.md).
+[live screen walkthrough](skills/create-full-stack-app/references/screen-review.md).
 
 ## 2026-11-28: Review linked screens and choose a web theme
 
@@ -203,7 +209,7 @@ approval. The next publication carries the saved theme into the working Plan. Se
 Owners can follow links between captured screens, copy a reference to an element for feedback, and choose a web
 theme for the next publication. Publishing the screens carries the theme choice into the reviewed Foundation Plan.
 The Rails app compiled from that revision uses the Plan’s web theme. See the
-[screen review guide](skills/create-full-stack-app/references/sketch-review.md) and
+[screen review guide](skills/create-full-stack-app/references/screen-review.md) and
 [Appearance](skills/create-full-stack-app/references/plan/appearance.md).
 
 ## 2026-11-27: Walk through setup in the reviewed Project

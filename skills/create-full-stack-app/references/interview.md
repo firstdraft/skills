@@ -56,48 +56,48 @@ Then continue with whichever applies; the interview below covers the First Draft
 For a local-only request, show the screen files and working Plan locally at each review or correction. The
 publication and hosted analysis steps below apply when the owner wants a hosted Project.
 
-Use this flow for a new app. Resume an existing Plan or sketch at its current step. A user who requests a specific
-Plan operation, skips sketching, or is modeling a system without screens can go directly to that work.
+Use this flow for a new app. Resume an existing Plan or screens at their current step. A user who requests a specific
+Plan operation, skips the screens, or is modeling a system without screens can go directly to that work.
 
-1. **Start the Project and invite materials.** For a new hosted sketch interview, share the Project URL
+1. **Start the Project and invite materials.** For a new hosted interview with screens, share the Project URL
    from `project start` on the first turn. For an explicit workshop, add `?context=workshop` to the first link and
    preserve that context when sharing review links. Invite design exports, screenshots, sample spreadsheets, forms or
    reports. Read what is already there, including an old Lovable, Claude Design or Figma prototype. If there are
    no materials, ask the user to describe the idea, or use the description already given. Restate the goal and
    propose a name. Ask at most two opening questions.
    [Learn from the materials](modeling-guide.md#learn-from-examples-and-artifacts).
-2. **Learn enough to sketch the whole app.** Find who uses it, what each person is trying to do, where they start,
-   what changes after an action, and what they still do outside the tools they brought. Ask one consequential
-   question per turn. For a watch-party ballot, a host still taking picks on paper might tell you that late guests
-   should be able to pick unannounced awards. Raise access or data-loss choices as soon as a journey makes them
-   concrete. Use [ask, tell, or decide](#ask-tell-or-decide).
-3. **Publish the first review.** Follow [sketch review](sketch-review.md). Draw the principal screens and
+2. **Learn enough to design screens for the whole app.** Find who uses it, what each person is trying to do, where
+   they start, what changes after an action, and what they still do outside the tools they brought. Ask one
+   consequential question per turn. For a watch-party ballot, a host still taking picks on paper might tell you that
+   late guests should be able to pick unannounced awards. Raise access or data-loss choices as soon as a journey makes
+   them concrete. Use [ask, tell, or decide](#ask-tell-or-decide).
+3. **Publish the first review.** Follow [screen review](screen-review.md). Design the principal screens and
    author a working Plan with the records, relationships and access choices that explain them. Use its examples
-   to populate the screens. Redraw an imported design with the components intended for the app. Publish once
+   to populate the screens. Rebuild an imported design with the components intended for the app. Publish once
    and invite the user to point at a screen or element in their Project. They can paste the reference into chat.
    On the first walkthrough, distinguish likely standard record pages from work you expect to write, such as a
    host's announcement or correction button. Qualify this estimate until the actual Plan analysis is available.
 4. **Refine the Plan.** Once the reviewed screens and remaining assumptions are clear, model what they
    imply. Choose routes and projections from what each person sees and does. Ask about expensive choices the
-   sketches leave open, including [access](#access), deletion, and requested clients. For a transition such as
+   screens leave open, including [access](#access), deletion, and requested clients. For a transition such as
    approval on a record’s page, ask who may take it and use that answer for its `authorization` so Compile can
    generate the button. Record [external requirements](plan/plan-structure.md#external-requirements) for any
    owner prerequisite the Plan cannot already account for. Make implementation choices as
    [meaning and implementation](#meaning-and-implementation) describes. Hosting is a supplied default:
    the app is set up for Render's free plan with a free Neon database, and a paid option is planned.
-5. **Review one candidate.** Publish the revised sketches and Plan and read their matching analysis and GapSet. Show how its
+5. **Review one candidate.** Publish the revised screens and Plan and read their matching analysis and GapSet. Show how its
    available diagram, data, decisions and access views relate to the chosen screens. Review custom action access
-   in the sketches and notes as well. Explain each actual gap in terms of the journey. Keep the user's requested meaning even
+   in the screens and notes as well. Explain each actual gap in terms of the journey. Keep the user's requested meaning even
    when the deployed Compiler leaves work to do. Each push replaces the Project's current Plan, so push only
    the user's candidate. Apply revisions from any view to all affected artifacts before presenting the updated
-   review. See [sketch review](sketch-review.md) for keeping a design selection and Plan analysis together.
+   review. See [screen review](screen-review.md) for keeping a design selection and Plan analysis together.
 6. **Read back and Compile on the user's go-ahead.** Walk the [coverage checklist](#coverage-checklist) silently
    and write the [after-Compile checklist](#after-compile-checklist) into the notes. During work that takes more
    than about two minutes, give the user a line of progress. Link the hosted Project for a published review or Plan, or the
-   local sketch and Plan for a local-only walkthrough. For a planning-only request, give the read-back and stop.
+   local screens and Plan for a local-only walkthrough. For a planning-only request, give the read-back and stop.
 
 At any point the user may say “make the rest of the decisions for me.” End the questions and choose for them.
-If screens are in scope, produce or complete the sketch and include the selected version with the read-back.
+If screens are in scope, produce or complete them and include the selected version with the read-back.
 Name delegated choices. Lead with at most three yes-or-no confirmations for choices that would cost most if
 wrong, such as deleting records or widening access. These are the only questions after delegation. Follow the
 [existing go-ahead rule](../SKILL.md#read-back-and-approve-the-candidate-before-compile) for Compile.
@@ -106,7 +106,7 @@ wrong, such as deleting records or widening access. These are the only questions
 
 At the end of a hosted interview, publish the candidate and wait for matching `valid` analysis. Show the
 participant the result and the relevant gaps before they open any provider accounts. Then open Setup for that
-same Plan. In the workshop, use the review ID from `sketches publish`:
+same Plan. In the workshop, use the review ID from `screens publish`:
 
 ```sh
 firstdraft_cli plan setup --revision <review-id> --workshop
@@ -187,8 +187,8 @@ Ask who can see and change each kind of record in one turn, as one grid filled i
 
 Ask what is wrong in it. A filled-in grid is easy to accept unread, so also ask two or three concrete cases where
 the answer is not obvious, about named people and records, and leave them for the user to answer: "Can Maya delete
-Sam's comment on her own post?" Reuse the Plan's sample records or suitable sketch examples. Before either
-exists, invent named people and records for the cases. Carry synthetic or explicitly cleared sketch examples into
+Sam's comment on her own post?" Reuse the Plan's sample records or suitable screen examples. Before either
+exists, invent named people and records for the cases. Carry synthetic or explicitly cleared screen examples into
 the Plan. Make one case about someone other than the owner removing a record, such as an organizer removing spam.
 Change the grid where an answer disagrees with it.
 
