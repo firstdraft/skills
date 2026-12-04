@@ -6,12 +6,12 @@
   "analysis": {
     "id": "01900000-0000-7000-8000-000000000907",
     "graph_version": 1,
-    "head_source_sha256": "5d9b4c301fe1ab72515ebdadbff4aaaa321e565b85d14449203af6def3127a55",
+    "head_source_sha256": "f04b9b4dad46df269fdcbd43dba969f0972eff2183abe23c44d112f7df3fdc7e",
     "analyzer_release": "foundation-plan-rails/application-2026-12-04-email-and-slug-fields",
     "compiler_release": "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields",
     "target": {
       "id": "rails",
-      "profile": "rails-sketch/2026-11"
+      "profile": "rails/2026-12-04"
     },
     "status": "issues_found",
     "diagnostics": [

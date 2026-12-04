@@ -45,7 +45,7 @@ export const compilerRelease =
   "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields";
 export const compilationTarget = {
   id: "rails",
-  profile: "rails-sketch/2026-11",
+  profile: "rails/2026-12-04",
 };
 export const artifactMediaType =
   "application/vnd.firstdraft.compilation-artifact+json";

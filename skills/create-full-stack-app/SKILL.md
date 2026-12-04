@@ -170,7 +170,7 @@ firstdraft_cli generate application-key --name "<name>"
 If initialization fails, follow its stable error and preserve any partial `.firstdraft/` directory. If
 the Plan already exists, read it, resume its Project and subject identities, and do not reinitialize.
 Inspect private state only for a check the reference names, such as `api_url` for `start`. A Plan whose
-`target.profile` is not `rails-sketch/2026-11` belongs to a retired profile; follow
+`target.profile` is not `rails/2026-12-04` belongs to a retired profile; follow
 [retired target profile](references/diagnostics-and-recovery.md#retired-target-profile) instead of pushing it.
 
 ## Interview and author incrementally
