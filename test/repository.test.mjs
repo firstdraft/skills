@@ -155,6 +155,16 @@ test("Claude Code imports the shared agent instructions", async () => {
 const promotionRetirement = "npm promotion was retired on 2026-09-22; releases publish directly to latest";
 const retiredTerms = [
   {
+    pattern: /\bsketches publish\b|\b(?:invalid_)?sketch_(?:review_\w+|review|quota_reached)\b|(?<![\w.-])sketches\//g,
+    successor: "screens publish, the screen_* error codes, and screens/",
+    reason: "the hosted review's CLI command, error codes and source folder became Screens with Plan 0.25",
+  },
+  {
+    pattern: /\bdata-sketch-(?:key|label)\b/g,
+    successor: "data-screen-key and data-screen-label",
+    reason: "element keys and labels are named for the screens they mark",
+  },
+  {
     pattern: /\bunpromoted\b/gi,
     successor: "unpublished",
     reason: promotionRetirement,
@@ -2846,11 +2856,11 @@ async function checkSkill(skillName) {
   if (skillName === "create-full-stack-app") {
     assert.equal(
       shortDescription,
-      "Sketch the app, review its Plan, and compile",
+      "Design the app’s screens, review its Plan, and compile",
     );
     assert.equal(
       defaultPrompt,
-      `Use $${skillName} to sketch my app with me, keep the screens and Foundation Plan in sync as we revise them, and show me what to review before Compile.`,
+      `Use $${skillName} to design my app’s screens with me, keep the screens and Foundation Plan in sync as we revise them, and show me what to review before Compile.`,
     );
   }
 }
