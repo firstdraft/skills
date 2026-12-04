@@ -28,7 +28,7 @@ explicit handoff. Follow [writing notes](references/modeling-guide.md#retain-imp
 
 ## Current boundary
 
-Targets plugin 0.12.4, CLI 0.12.2, Plan 0.24 and API 0.10.x. Publishing live screens requires API 0.10.2 or a later patch on that line.
+Targets plugin 0.13.0, CLI 0.13.0, API 0.11.x, and Plan 0.25.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
@@ -48,7 +48,7 @@ Plan and records:
 - [Plan structure](references/plan/plan-structure.md): root and Application keys, `mail`, external requirements,
   names, paths, omission. Open first.
 - [Entities](references/plan/entities.md): `key`, `name`, `primary_descriptor`, `icon`; adding or naming a record type.
-- [Fields](references/plan/fields.md): shared Field keys; text, number, date, URL, and zone types; any stored value.
+- [Fields](references/plan/fields.md): shared Field keys; text, numbers, dates, contact email, link names, URLs, and time zones.
 - [Defaults](references/plan/defaults.md): `default` on a Field or Reference; a value a new record starts with.
 - [Validations](references/plan/validations.md): length, format, ranges, uniqueness, `owner`; rules a record must pass.
 
@@ -100,7 +100,7 @@ For CLI work:
   read [ambiguous mutations](references/diagnostics-and-recovery.md#ambiguous-mutations) only when the named error
   requires it.
 
-The bundled [JSON Schema](references/foundation-plan-0.24.schema.json) is reference data, not prose: never read it
+The bundled [JSON Schema](references/foundation-plan-0.25.schema.json) is reference data, not prose: never read it
 end to end; for a question the pages leave open, read only the definition of the exact property or `$defs` name.
 `plan push` validates the Plan, so install nothing and add no local validation.
 

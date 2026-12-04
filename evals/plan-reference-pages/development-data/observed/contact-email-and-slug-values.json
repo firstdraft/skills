@@ -1,0 +1,37 @@
+{
+  "analyzer_release": "foundation-plan-rails/application-2026-11-28-themed-fields",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-themed-fields",
+  "status": "valid",
+  "diagnostics": [],
+  "gaps": [
+    {
+      "code": "foundation_plan.gap.development_data.field_assignment.not_generated",
+      "pointer": "/application/development_data/1/fields/1/value",
+      "readable_path": "merchant.invalid_values",
+      "reason": "The authored literal is not a target-compatible value for the emitted Field.",
+      "consequence": "The generated development seed omits this Field value."
+    },
+    {
+      "code": "foundation_plan.gap.development_data.field_assignment.not_generated",
+      "pointer": "/application/development_data/1/fields/2/value",
+      "readable_path": "merchant.invalid_values",
+      "reason": "The authored literal is not a target-compatible value for the emitted Field.",
+      "consequence": "The generated development seed omits this Field value."
+    }
+  ],
+  "compile": "succeeded",
+  "readme": [
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`merchant.invalid_values`",
+      "file": "db/seeds/development.rb"
+    },
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`merchant.invalid_values`",
+      "file": "db/seeds/development.rb"
+    }
+  ]
+}

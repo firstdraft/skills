@@ -5,7 +5,7 @@ export const canonicalClaudePluginSkillFiles = Object.freeze([
   "SKILL.md",
   "agents/openai.yaml",
   "references/diagnostics-and-recovery.md",
-  "references/foundation-plan-0.24.schema.json",
+  "references/foundation-plan-0.25.schema.json",
   "references/groups-and-memberships.md",
   "references/interview.md",
   "references/modeling-guide.md",

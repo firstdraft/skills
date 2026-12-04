@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 
-export const cliRevision = "3fc1e6b30157869f904520ff3792b5e90bd592ea";
+export const cliRevision = "13f10e13689e7fbc6878532a2262d3671f65db26";
 export const cliRuntimeSha256 =
-  "bad860174333913e454c10d83ce128cbbcad175996a45383a7acda480c989bcf";
+  "57442ecd903dbd5e8eea2eda49e46dd6dddb63a63c87a1c97a8e115922999c6a";
 export const cliPackageName = "@firstdraft.com/cli";
-export const cliPackageVersion = "0.12.2";
+export const cliPackageVersion = "0.13.0";
 
 // What `firstdraft start` prints for production with no saved login and no token: it makes no request. The lines
 // come from the pinned CLI's src/agent-sentences.js, and the diagnostics reference quotes them.
@@ -40,9 +40,9 @@ export const [foundationPlanFormat] = JSON.parse(
   readFileSync(new URL("../../release/compatibility.json", import.meta.url), "utf8"),
 ).requires.foundation_plan_formats;
 export const analyzerRelease =
-  "foundation-plan-rails/application-2026-11-25-application-mail";
+  "foundation-plan-rails/application-2026-12-04-email-and-slug-fields";
 export const compilerRelease =
-  "foundation-plan-rails/compiler-application-2026-11-28-reviewed-screens";
+  "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields";
 export const compilationTarget = {
   id: "rails",
   profile: "rails-sketch/2026-11",

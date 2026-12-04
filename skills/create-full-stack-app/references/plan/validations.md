@@ -118,8 +118,9 @@ Kinds a Field allows, by type. Analysis rejects any other pairing at import (`fo
 
 | Field type | Kinds the Plan accepts | Kinds that generate |
 | --- | --- | --- |
-| `short_text` | `presence`, `absence`, `length`, `format`, `comparison` (`equals`, `not_equals` only), `exclusion` | `presence`, `absence`, `length`, `format` |
+| `email`, `short_text` | `presence`, `absence`, `length`, `format`, `comparison` (`equals`, `not_equals` only), `exclusion` | `presence`, `absence`, `length`, `format` |
 | `long_text` | same as `short_text` | `presence`, `absence`, `length` |
+| `slug` | `presence`, `absence`, `length` | all three. The Field type supplies its format check. |
 | `integer`, `decimal`, `money`, `date` | `presence`, `absence`, `comparison`, `exclusion` | `presence`, `absence`, `comparison` |
 | `datetime` | `presence`, `absence`, `comparison`, `exclusion` | `presence`, `absence`; `comparison` only with another datetime Field |
 | `boolean`, `enum` | `presence`, `absence`, `comparison`, `exclusion` | none |
@@ -137,7 +138,7 @@ Settings for each kind:
 | Kind | Settings | Generates |
 | --- | --- | --- |
 | `presence`, `absence` | `when`, required | `validates :dress_code, presence: true, if: :vip?`. Text counts as absent when blank. No model spec. A form's request and browser examples that would break the rule are listed for you to write, and a conditional `presence` on a Field or Reference that a form leaves out is a gap on that form (see [Analysis does not catch](#analysis-does-not-catch)). |
-| `length` | at least one of `minimum`, `maximum` (whole numbers), or `exact_length` alone | `length: {minimum: 3, maximum: 8, allow_nil: true}` or `{is: 6, allow_nil: true}`. An unconditional `maximum` or `exact_length` on `short_text` also sets the column `limit` and the input `maxlength`. Analysis rejects `minimum` above `maximum` (`foundation_plan.validation.length_bounds_inconsistent`) and `exact_length` with a bound (import). |
+| `length` | at least one of `minimum`, `maximum` (whole numbers), or `exact_length` alone | `length: {minimum: 3, maximum: 8, allow_nil: true}` or `{is: 6, allow_nil: true}`. An unconditional `maximum` or `exact_length` on `email`, `short_text`, or `slug` also sets the input `maxlength` and, for a string column, its `limit`. Analysis rejects `minimum` above `maximum` (`foundation_plan.validation.length_bounds_inconsistent`) and `exact_length` with a bound (import). |
 | `format` | exactly one of `matches` or `does_not_match`, each `{"source": "<Ruby regexp>"}` with optional `"case_insensitive"` (default `false`) | `format: {with: Regexp.new("\\A[A-Z0-9]+\\z", 0, timeout: 1.0), allow_nil: true}`; `case_insensitive: true` gives option `1`. No model spec. Only `matches` in the narrow grammar below generates. |
 | `comparison` on a Field | `comparisons`: one or more `{"operator": …, "right": …}` | See [Comparisons](#comparisons). |
 | `exclusion` | `forbidden_values`: one or more literals, `[{"kind": "literal", "value": "ADMIN"}]` | Never; left out. |
@@ -195,7 +196,7 @@ An Entity rule. `targets` lists one or more Fields and References; together they
 | `"nulls": "not_distinct"` | Adds `nulls_not_distinct: true` to the index. |
 | `when` that is one enum or State Machine test, one null test, or an `and` of these (no `or`, no `not`) | `validates :venue, uniqueness: {scope: :starts_on, conditions: -> { where(kind: "vip") }}, if: :vip?` and a partial unique index named `<table>_<key>`, `where: "((kind)::text = 'vip'::text)"`. A single required Reference alone is allowed here. No spec. |
 
-Members must be required and stored: `short_text`, `integer`, `decimal`, `money`, `date`, `datetime`, a non-ordinal
+Members must be required and stored: `email`, `short_text`, `slug`, `integer`, `decimal`, `money`, `date`, `datetime`, a non-ordinal
 `enum`, `url`, `language_code`, `time_zone`, `secure_token`, or a single-target Reference. A `case_insensitive`
 Field becomes `citext`, so its uniqueness ignores case without an option.
 
@@ -368,7 +369,7 @@ event.dress_code.blank_for_standard and its condition" (see [Analysis does not c
 | Where | What happens |
 | --- | --- |
 | [Development data](development-data.md) | A record that breaks a Validation, generated or left out, is not seeded (`foundation_plan.gap.development_data.record.not_generated`). Most get the warning `foundation_plan.development_data.validation_violated` naming the rule; a record that breaks a conditional presence rule gets only the gap. |
-| [Scaffold forms](scaffold-forms.md) | Unconditional `maximum` or `exact_length` on `short_text` gives `maxlength`; unconditional date bounds give `min`/`max`. Numeric bounds give no `min`/`max`. Errors display as described above. |
+| [Scaffold forms](scaffold-forms.md) | Unconditional `maximum` or `exact_length` on `email`, `short_text`, or `slug` gives `maxlength`; unconditional date bounds give `min`/`max`. Numeric bounds give no `min`/`max`. Errors display as described above. |
 | [Orderings](orderings.md) | An Ordering of two or more Field terms that exactly match an unconditional uniqueness rule's members generates without the trailing `id` term: `scope :by_title_day, -> { order(title: :asc, day: :asc) }`. |
 | Field `normalizations` ([Fields](fields.md)) | Run before validation. `["trim", "blank_to_null"]` turns an empty form input into `nil`, so `is_null`, `length`, and `format` see `nil`. |
 | [Associations](associations.md) | A count limit, such as "at most 20 tasks per project", is an `owner` Validation on the child Entity; see [Not generated](#not-generated). |

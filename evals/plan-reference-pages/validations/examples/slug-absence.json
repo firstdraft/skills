@@ -1,0 +1,64 @@
+{
+  "format": "firstdraft.foundation-plan.sketch/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails-sketch/2026-11"
+  },
+  "application": {
+    "key": "merchant_directory",
+    "name": "Merchant Directory",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a22579-5aab-78e0-b41f-3b1ddb14ce07",
+        "key": "merchant",
+        "name": "Merchant",
+        "primary_descriptor": {
+          "field": "merchant.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22579-5aab-77da-bfad-2912b58dacce",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22579-5aab-79ba-962c-6b95b21e4c1e",
+            "key": "published_on",
+            "name": "Published on",
+            "type": "date",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22579-5aab-765d-ad18-738b333c543f",
+            "key": "link_name",
+            "name": "Link name",
+            "type": "slug",
+            "required": false,
+            "normalizations": [
+              "blank_to_null"
+            ],
+            "validations": [
+              {
+                "subject_uuid": "01a22579-5aab-7255-9d80-e978856a1e9b",
+                "key": "blank_when_unpublished",
+                "kind": "absence",
+                "when": {
+                  "kind": "is_null",
+                  "operand": {
+                    "target": {
+                      "field": "merchant.published_on"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

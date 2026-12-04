@@ -13,7 +13,7 @@ and the person must not choose it, such as the signed-in Account as a record's o
 token Fields fill themselves; none of those four takes a `default`.
 
 - **First Draft generates:** a column default for a literal on a `boolean`, `integer`, `decimal`, `money`,
-  `short_text`, `long_text`, or `enum` Field; `attribute … default: -> { Date.current }` or `Time.current` for the
+  `short_text`, `long_text`, `email`, `slug`, or `enum` Field; `attribute … default: -> { Date.current }` or `Time.current` for the
   current date or time on a required `date` or `datetime` Field. The new form, factories, and example records start
   from it, and a required Field with a generated default may stay out of the create form and the sign-up form.
 - **You write after Compile:** every other default, including every Reference default, a literal on a date,
@@ -71,7 +71,7 @@ What each Field type gets:
 
 | Field type | `literal` | `current_date` / `current_time` |
 | --- | --- | --- |
-| `boolean`, `integer`, `decimal`, `money`, `short_text`, `long_text` | Column default in the migration and `db/schema.rb`; the model reads it from the column. Required or optional. | Gap. |
+| `boolean`, `integer`, `decimal`, `money`, `short_text`, `long_text`, `email`, `slug` | Column default in the migration and `db/schema.rb`; the model reads it from the column. Required or optional. | Gap. |
 | `enum` | `default: "<key>"` on the column and on the model's `enum`. See [Enum Fields](enum-fields.md). | Gap. |
 | `date` | Gap. | `current_date` on a required Field: `attribute :<field>, default: -> { Date.current }`, `null: false`, no column default. Gap when optional or with `current_time`. |
 | `datetime` | Gap. | `current_time` on a required Field: `attribute :<field>, default: -> { Time.current }`, `null: false`, no column default. Gap when optional or with `current_date`. |
@@ -92,6 +92,8 @@ outside the Field's values is rejected instead.
 | `decimal` | a string with no trailing fractional zero: `"2.5"`, `"10"`, `"-0.5"`, `"8.25"` | `2.5`, `"2.50"`, `"+1"`, `"1e3"`, `"07"` |
 | `money` | the same string form, at most two decimal places: `"25"`, `"0.7"`, `"10.5"` | `"25.00"`, `"10.50"`, `10`, `"10.999"` |
 | `short_text`, `long_text` | a string the Field's `normalizations` leave unchanged: `"Draft"`, `"Line one\nLine two"` | `5`; `" Draft "` with `trim` |
+| `email` | an address the Field's `normalizations` leave unchanged, such as `"team@example.test"` | `"Team <team@example.test>"` |
+| `slug` | a link name already in the slug format, such as `"larkfield-goods"` | `"Larkfield Goods"` |
 | `enum` | a value `key`: `"medium"` | Rejected: `"Medium"` (the name), or any key not in the list |
 | any | | `null`: an optional Field already starts empty, so leave `default` out |
 

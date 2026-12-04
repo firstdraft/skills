@@ -110,6 +110,8 @@ in one Entity (`foundation_plan.identity.readable_path_duplicate`), a `record` t
 | Field type | Seeded | Dropped |
 | --- | --- | --- |
 | `short_text`, `long_text`, `rich_text` | a string; rich text as HTML, `"<p>Hello</p>"` | |
+| `email` | one address, such as `"Editor@Example.test"` | `"Editor <Editor@Example.test>"` |
+| `slug` | one link name, such as `"larkfield-goods"` | `"Larkfield Goods"` |
 | `url` | `"https://example.com"` | `"example.com"` |
 | `integer` | a JSON number, `412` | `"412"` |
 | `decimal` | a string with no trailing zeros: `"2.5"`, `"3"`, `"-0.5"` → `BigDecimal("2.5")` | `2.5` as a number, `"2.50"`, `"+2"`, `".5"` |

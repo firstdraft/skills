@@ -172,6 +172,21 @@ type and spacing directly on the screens. Share the current Project for editing 
 approval. The next publication carries the saved theme into the working Plan. See the
 [live screen walkthrough](skills/create-full-stack-app/references/sketch-review.md).
 
+## 2026-11-28: Model contact email and stored link names
+
+**Skills — released in plugin 0.13.0.**
+- Existing apps: Optional. For a contact address or link name you already store, decide which syntax, blank
+  handling, and uniqueness rules are right, then apply them in your model, forms, tests, and any database migration.
+
+The Skill and bundled CLI use Plan 0.25. Choose an `email` Field for a contact address with an email input and
+syntax validation, or a `slug` Field for a stored link name such as `larkfield-goods`. Ask whether the value is
+required, how it should be normalized, and whether it must be unique. A stored slug leaves the generated
+Scaffold's record UUID links in place. See [Fields](skills/create-full-stack-app/references/plan/fields.md).
+
+For an in-progress Plan 0.24, set its format to 0.25 and keep its Project and subject UUIDs. Publish the revised
+Plan with its sketches using `sketches publish`, or use `plan push` for a Plan-only Project. Review the new candidate
+before compiling.
+
 ## 2026-11-28: Review linked screens and choose a web theme
 
 **Skills — released in plugin 0.12.1.**

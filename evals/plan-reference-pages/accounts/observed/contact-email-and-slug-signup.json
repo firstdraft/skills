@@ -1,0 +1,45 @@
+{
+  "analyzer_release": "foundation-plan-rails/application-2026-11-28-themed-fields",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-themed-fields",
+  "status": "valid",
+  "diagnostics": [
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.account.registration_required_field_unsupplied",
+      "severity": "warning",
+      "pointer": "/application/entities/0/fields/1",
+      "readable_path": "user.contact_address"
+    }
+  ],
+  "gaps": [
+    {
+      "code": "foundation_plan.gap.account.partially_generated",
+      "pointer": "/application/entities/0/account/registration/inputs/1",
+      "readable_path": "user.account",
+      "reason": "This Rails target has no generated public signup control for a Slug Field.",
+      "consequence": "The signup form omits this input."
+    },
+    {
+      "code": "foundation_plan.gap.account.partially_generated",
+      "pointer": "/application/entities/0/fields/1",
+      "readable_path": "user.account",
+      "reason": "This required Account Field has no generated signup control.",
+      "consequence": "Signup cannot supply this Field, so its validation rejects new Accounts."
+    }
+  ],
+  "compile": "succeeded",
+  "readme": [
+    {
+      "section": "Behavior to write",
+      "group": "Pages and actions",
+      "title": "`user.link_name`",
+      "file": "app/views/rodauth/create_account.html.erb, app/misc/rodauth_main.rb"
+    },
+    {
+      "section": "Behavior to write",
+      "group": "Pages and actions",
+      "title": "`user.contact_address`",
+      "file": "app/views/rodauth/create_account.html.erb, app/misc/rodauth_main.rb"
+    }
+  ]
+}
