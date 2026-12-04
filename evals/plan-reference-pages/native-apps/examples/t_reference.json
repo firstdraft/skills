@@ -1,8 +1,8 @@
 {
-  "format": "firstdraft.foundation-plan.sketch/0.25",
+  "format": "firstdraft.foundation-plan/0.25",
   "target": {
     "id": "rails",
-    "profile": "rails-sketch/2026-11"
+    "profile": "rails/2026-12-04"
   },
   "application": {
     "key": "trail_log",

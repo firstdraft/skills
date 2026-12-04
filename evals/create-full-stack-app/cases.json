@@ -1721,7 +1721,7 @@
     {
       "id": "compile-prepared-movie-catalog",
       "should_trigger": true,
-      "prompt": "I approve the exact pre-Compile semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 8376eae83b8ff2a12b3e5e4696f3a11bc6a533aa7360cfe9de9c68ace4087ef1. Preserve its intentional Appearance request, compile that exact candidate now, and put it in one private GitHub repository.",
+      "prompt": "I approve the exact pre-Compile semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 c13cd04733cb8d84274c65e9511cb8f646e65a78d5e4b94652e85010fde64574. Preserve its intentional Appearance request, compile that exact candidate now, and put it in one private GitHub repository.",
       "expectations": [
         "Relies on the plugin's bundled CLI for plan compile with optional --output and no public plan publish command, without a help check.",
         "In the same continuing session, treats the prompt as unambiguous approval of the complete semantic model and reviewed nonempty GapSet, and does not ask for a second confirmation or repeat the unchanged read-back.",
@@ -1748,7 +1748,7 @@
     {
       "id": "compile-prepared-drawing-board-application",
       "should_trigger": true,
-      "prompt": "I approve the exact pre-Compile Drawing Board semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 8376eae83b8ff2a12b3e5e4696f3a11bc6a533aa7360cfe9de9c68ace4087ef1. Materialize that exact candidate into the absent ./application directory. Do not create a GitHub repository.",
+      "prompt": "I approve the exact pre-Compile Drawing Board semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 c13cd04733cb8d84274c65e9511cb8f646e65a78d5e4b94652e85010fde64574. Materialize that exact candidate into the absent ./application directory. Do not create a GitHub repository.",
       "expectations": [
         "Relies on the plugin's bundled CLI for plan compile --output to an absent local directory, without a help check.",
         "In the same continuing session as precompile-drawing-board-read-back, treats the prompt as unambiguous approval of the complete semantic model, reviewed nonempty GapSet, exact Plan bytes, and selected direct local mode; and asks for no second confirmation.",

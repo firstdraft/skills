@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://firstdraft.com/schemas/foundation-plan/sketch-0.25",
+  "$id": "https://firstdraft.com/schemas/foundation-plan/0.25",
   "title": "Foundation Plan",
-  "description": "The working sketch/0.25 JSON import and export representation for one First Draft Project graph.",
+  "description": "The working Plan 0.25 JSON import and export representation for one First Draft Project graph.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -14,7 +14,7 @@
     "format": {
       "title": "Format",
       "description": "Names the Foundation Plan serialization vocabulary and its version.",
-      "const": "firstdraft.foundation-plan.sketch/0.25"
+      "const": "firstdraft.foundation-plan/0.25"
     },
     "target": {
       "$ref": "#/$defs/target"
@@ -198,7 +198,7 @@
         "profile": {
           "title": "Target profile",
           "description": "Pins the release of target defaults, supported lowerings, and verification expectations.",
-          "const": "rails-sketch/2026-11"
+          "const": "rails/2026-12-04"
         }
       }
     },
@@ -282,7 +282,7 @@
         },
         "entities": {
           "title": "Entities",
-          "description": "Domain record definitions. The collection may be empty while the Plan is being authored. At most one Entity may own Account behavior in this sketch.",
+          "description": "Domain record definitions. The collection may be empty while the Plan is being authored. At most one Entity may own Account behavior in this Plan.",
           "type": "array",
           "items": {
             "$ref": "#/$defs/entity"

@@ -278,7 +278,7 @@ as the submitted candidate, and do not edit, push, or Compile the replacement.
 ### Retired target profile
 
 A Project keeps the target profile it was created with, and this plugin's CLI and First Draft accept only
-`rails-sketch/2026-11`. A Plan or Project that names an earlier profile cannot be analyzed or compiled, and fails at
+`rails/2026-12-04`. A Plan or Project that names an earlier profile cannot be analyzed or compiled, and fails at
 `/target/profile`:
 
 | Diagnostic code | Meaning |
@@ -295,9 +295,9 @@ cannot fix this. With the user's agreement, start a new Project for the same Pla
 1. In the planning directory, which is `.firstdraft/design/` after root adoption, rename `.firstdraft` to a name such
    as `.firstdraft-retired-profile`. Keep it: it holds the old Plan and the old Project's private state.
 2. Run `plan init` with the old Plan's `application.name` and `application.key`. It creates a new Project identity
-   and an empty Plan that targets `rails-sketch/2026-11`.
-3. Replace the new empty Plan with the old Plan, changing only `target.profile` to `rails-sketch/2026-11`. Keep
-   every subject UUID.
+   and an empty Plan that targets `rails/2026-12-04`.
+3. Replace the new empty Plan with the old Plan, changing only `target.profile` to `rails/2026-12-04` and, if the
+   old Plan names an earlier format, `format` to the new empty Plan's. Keep every subject UUID.
 4. Push to the old Project's origin: a new Project has no pinned origin, so select it as the
    [fork after a `412`](#ambiguous-mutations) does, reading only `api_url` from the renamed folder's state. Then wait
    for analysis as usual. The new profile can change the GapSet and report new analysis errors, such as a key the
@@ -735,7 +735,7 @@ the application. First Draft is notified of these failures, so the user does not
 4. requires the envelope's `head_source_sha256` to equal the retained
    `compilation.head_source_sha256`;
 5. verifies transport metadata and exact bytes against the retained artifact digest, then validates Plan format
-   `firstdraft.foundation-plan.sketch/0.25`, target profile `rails-sketch/2026-11`, the canonical Foundation Plan
+   `firstdraft.foundation-plan/0.25`, target profile `rails/2026-12-04`, the canonical Foundation Plan
    digest, envelope, manifest, paths, modes, Base64 contents, and file digests; and
 6. installs an absent private sibling tree with one atomic rename, or applies `plan compile`'s
    [current-root transaction and CLI compatibility boundary](#direct-local-output).

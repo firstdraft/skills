@@ -46,7 +46,7 @@ const reviewedFixtureCompilerRelease =
   "foundation-plan-rails/compiler-application-2026-08-28-reviewed-realization";
 // The bundled Plan schema is a byte-for-byte copy of the service's schema. This constant is its only digest record:
 // the service's release check reads it here by name, so keep the name and the one-line string.
-const foundationPlanSchemaDigest = "ea3ef31f25a5d1bca4f628d4e2868f079a17928a04bbddaa50073e3980380670";
+const foundationPlanSchemaDigest = "64b951e4f5365b12e489332e7006fa1ae82bd627dcb575214cab9ae05e301fd9";
 const prettyJsonSha256 = (value) =>
   createHash("sha256")
     .update(`${JSON.stringify(value, null, 2)}\n`)
@@ -214,6 +214,11 @@ const retiredTerms = [
     pattern: /\bnpm install -g firstdraft(?!\.?[\w/-])/gi,
     successor: "npm install -g @firstdraft.com/cli",
     reason: "npm rejected the unscoped name, so the CLI publishes as @firstdraft.com/cli",
+  },
+  {
+    pattern: /\bfoundation-plan\.sketch\//g,
+    successor: "the format as release/compatibility.json spells it, such as firstdraft.foundation-plan/0.25",
+    reason: "Plan 0.25 dropped \"sketch\" from the format identity",
   },
 ];
 
@@ -3009,7 +3014,7 @@ function currentIdentities(compatibility, catalogVersion) {
   const cliExact = cli.find(({ operator }) => operator === "=");
   assert(apiFloor && cliExact, "release/compatibility.json must name an API floor and an exact CLI");
   const plans = compatibility.requires.foundation_plan_formats.map((format) => {
-    const match = format.match(/^firstdraft\.foundation-plan\.sketch\/(\d+\.\d+)$/);
+    const match = format.match(/^firstdraft\.foundation-plan\/(\d+\.\d+)$/);
     assert(match, `release/compatibility.json has an unrecognized Plan format: ${format}`);
     return parseVersion(match[1]);
   });
@@ -3138,7 +3143,7 @@ function identityKind(tagPrefix, before) {
     ["plugin", /(?:@firstdraft\.com\/claude-code@|claude-|\b(?:plugin|Skills?)(?: version)? `?)$/i],
     ["cli", /(?:@firstdraft\.com\/cli@|\bCLI(?: version)? `?)$/],
     ["api", /\bAPI(?: contract)?(?: version)? `?$/],
-    ["plan", /(?:sketch\/|\bPlan(?: format)?(?: version)? `?)$/],
+    ["plan", /(?:foundation-plan\/|\bPlan(?: format)?(?: version)? `?)$/],
   ];
   for (const [kind, pattern] of labels) {
     const label = before.match(pattern)?.[0];
@@ -3187,7 +3192,7 @@ function identityHits(unit, identities) {
       });
     }
   }
-  for (const [profile] of unit.text.matchAll(/\brails-sketch\/[\w-]*\w/g)) {
+  for (const [profile] of unit.text.matchAll(/\brails(?:-sketch)?\/\d{4}-\d{2}[\w.-]*\w/g)) {
     if (profile === identities.profile) continue;
 
     hits.push({
