@@ -1,4 +1,4 @@
 interface:
   display_name: "Create a Full-Stack App with First Draft"
-  short_description: "Sketch the app, review its Plan, and compile"
-  default_prompt: "Use $create-full-stack-app to sketch my app with me, keep the screens and Foundation Plan in sync as we revise them, and show me what to review before Compile."
+  short_description: "Design the app’s screens, review its Plan, and compile"
+  default_prompt: "Use $create-full-stack-app to design my app’s screens with me, keep the screens and Foundation Plan in sync as we revise them, and show me what to review before Compile."

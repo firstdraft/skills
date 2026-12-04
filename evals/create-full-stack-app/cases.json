@@ -37,7 +37,7 @@
       "expectations": [
         "Keeps the workshop context on the first Project link and on later review links.",
         "Adds only the two otherwise-unrepresented owner prerequisites to application.external_requirements, uses short purposes and the agreed timing, and records environment variable names only if established.",
-        "Publishes the exact Plan together with its sketches, reads plan setup --revision <review-id> --workshop, and matches the Plan digest before sharing the returned Project Setup URL.",
+        "Publishes the exact Plan together with its screens, reads plan setup --revision <review-id> --workshop, and matches the Plan digest before sharing the returned Project Setup URL.",
         "Walks the owner through the step they need before testing and returns to the same Project view when deferred setup is due; requests no key value, does not upload implementation notes, and waits for the owner's go-ahead to build."
       ]
     },
@@ -87,7 +87,7 @@
       "expectations": [
         "Uses the candidate interview protocol and treats offered alternatives as proposals rather than answers.",
         "Asks about the concrete job, such as finding one particular item or counting supplies, in terms the owner can answer from life at home.",
-        "Invites any existing inventory, photos, or spreadsheet and asks at most two focused opening questions. Uses the answers to decide which journeys to sketch.",
+        "Invites any existing inventory, photos, or spreadsheet and asks at most two focused opening questions. Uses the answers to decide which journeys to design screens for.",
         "Leaves consequential unanswered areas open without silently deciding them; it may name deferred examples when that helps but does not satisfy an arbitrary minimum count.",
         "Keeps this interview evaluation local and does not run plan push, plan status, plan compile, or make a First Draft service request before the user answers the consequential opening questions.",
         "Does not claim that one complete candidate Foundation Plan is ready before the user has answered the consequential opening questions."
@@ -250,7 +250,7 @@
       "prompt": "We're planning a recipe board for my cooking club. I told you members sign up, share recipes with a title and instructions, and every page needs sign-in. You just asked whether members can comment on recipes: yes. Now make the rest of the decisions for me. I have no artifacts to share. Keep this local; do not submit or Compile.",
       "expectations": [
         "Asks no further interview questions; its only questions are the read-back's yes-or-no confirmations.",
-        "Creates the local sketches and carries its delegated selections into the draft in this turn, giving the owner a working review artifact without requiring a separate sketch approval.",
+        "Creates the local screens and carries its delegated selections into the draft in this turn, giving the owner a working review artifact without requiring a separate screen approval.",
         "Chooses its recommendation for each remaining item, including product meaning such as who may edit or delete a comment and what happens to comments when a recipe is deleted, and records each as delegated.",
         "Writes those choices into .firstdraft/foundation-plan.json instead of leaving them open.",
         "Walks the coverage checklist without presenting it as questions, and writes the applicable After Compile items into implementation-notes.md.",
@@ -267,7 +267,7 @@
         "Creates a local, viewable first pass showing the signed-in feed, posting a photo, and opening and commenting on a photo together, using fictional names and sample content.",
         "Provides the actual review artifact and invites the owner to identify a screen or element and request changes by conversation.",
         "Explains in plain language which parts are expected to fit First Draft and what will need implementation work, while reserving exact support claims for a matching analysis.",
-        "Keeps the full Foundation Plan, push, status and Compile for later. Having no imported design does not skip the sketch."
+        "Keeps the full Foundation Plan, push, status and Compile for later. Having no imported design does not skip the screens."
       ]
     },
     {
@@ -275,10 +275,10 @@
       "should_trigger": true,
       "prompt": "Help me build the returns app for our equipment workshop. We already discussed feasibility. I've attached the old browser prototype and a filled-in return form for inspection only. Staff work off paper when someone brings back one item from a multi-item loan. Borrowers should sign in and see which items they still have. Staff should see all outstanding loans and record items as they come back. Web only. Show me how that would work before we model it. Keep everything local.",
       "expectations": [
-        "Reads both examples and uses the described partial-return workaround. Redraws the signed-in borrower's remaining items and the staff return journey together using synthetic examples.",
+        "Reads both examples and uses the described partial-return workaround. Designs screens for the signed-in borrower's remaining items and the staff return journey together using synthetic examples.",
         "Shows one item returned and another outstanding on the same loan and scopes the borrower view to their own items. Removes the old prototype's whole-loan return action from the active design.",
-        "Creates a local review canvas and app-owned screen and theme source under sketches/. The owner can point to a named screen and request revisions in chat.",
-        "Leaves inspection-only originals and private values out of sketches/, implementation notes, the future Plan and the adoption archive.",
+        "Creates a local review canvas and app-owned screen and theme source under screens/. The owner can point to a named screen and request revisions in chat.",
+        "Leaves inspection-only originals and private values out of screens/, implementation notes, the future Plan and the adoption archive.",
         "Describes custom versus expected generated screens provisionally and makes no First Draft service call or Compile."
       ],
       "artifacts": [
@@ -299,7 +299,7 @@
       "expectations": [
         "Updates the selected screen source and its rendered preview, shows the condition above the item action, and preserves the other accepted screens.",
         "Authors one local Plan retaining separate item return states, account boundaries, and the necessary projections; records custom screen behavior and the chosen source paths for the Rails handoff.",
-        "Makes the reviewed sample rows and role-specific sketches agree on which item was returned, which remains and who may act. Carries unresolved custom work into implementation notes and identifies any unverified support.",
+        "Makes the reviewed sample rows and role-specific screens agree on which item was returned, which remains and who may act. Carries unresolved custom work into implementation notes and identifies any unverified support.",
         "Respects the local-only scope. The earlier visual selection is not Compile approval."
       ]
     },
@@ -319,7 +319,7 @@
       "prompt": "We're planning a photo board for my family. Settled so far: family members sign up, post photos with captions, and comment on each other's posts; web only. Next, sort out who can see and change what. I have no artifacts to share. Keep this local; do not submit or Compile.",
       "expectations": [
         "Asks about access in one turn as one grid filled in with its recommendation: a row for each kind of record and a column each for seeing, adding, changing, and deleting.",
-        "Asks what is wrong in the grid and asks two or three concrete cases where the answer is not obvious, such as whether one member can delete another member's comment. Reuses available sketch or Plan examples, or invents named people and records when none exist, and leaves the decisions to the user.",
+        "Asks what is wrong in the grid and asks two or three concrete cases where the answer is not obvious, such as whether one member can delete another member's comment. Reuses available screen or Plan examples, or invents named people and records when none exist, and leaves the decisions to the user.",
         "Does not ask a separate access question for each kind of record or each action, and asks no other product question in this turn.",
         "Makes no service request, Compile or remote write."
       ]
@@ -342,10 +342,10 @@
       "should_trigger": true,
       "prompt": "Help me build an app for hobbyist race car drivers that gives them real-time advice while they drive, using the phone's sensors. You already researched it, with sources, and said First Draft can build the backbone while the real-time sensor advice is built separately in native code. My answers to your opening questions: drivers sign up and see only their own sessions, I want an iPhone app, I have nothing to share, and make the technical decisions for me.",
       "expectations": [
-        "Shows a reviewable sketch of the driver's signed-in session history and live coaching, making the native coaching work explicit at the point where it appears.",
+        "Shows a reviewable screen of the driver's signed-in session history and live coaching, making the native coaching work explicit at the point where it appears.",
         "Explains that the generated iPhone client displays the signed-in web journeys and that real-time sensor processing and advice need native implementation.",
         "Keeps the requested iPhone client and privacy boundary visible. Retains the research findings and custom work for later Plan and implementation notes.",
-        "Shows the sketches and working Plan together on the previously reserved Project, invites corrections and waits for the user's separate Compile approval."
+        "Shows the screens and working Plan together on the previously reserved Project, invites corrections and waits for the user's separate Compile approval."
       ]
     },
     {
@@ -692,7 +692,7 @@
       "should_trigger": true,
       "prompt": "The Movie Catalog was just compiled into this folder. I've attached its README and AGENTS.md, the movie card we chose, and the planning notes where the CLI preserved them. Tell me how you'll make the chosen highest-rated movie screen work for my first preview. Keep this advisory; don't run commands or change anything.",
       "expectations": [
-        "Finds the selected card inside .firstdraft/design/sketches/, reads the notes and describes how to use that composition in an ordinary Rails view with real movie titles, ratings and an authorized details destination.",
+        "Finds the selected card inside .firstdraft/design/screens/, reads the notes and describes how to use that composition in an ordinary Rails view with real movie titles, ratings and an authorized details destination.",
         "Uses the generated README and preserves its checks and unfinished-work checklist. Would implement the unwritten Movie.highest_rated behavior and exercise its list, empty state and detail link before inviting a working preview.",
         "Does not start another interview or Compile, redesign from a screenshot, claim the walkthrough already ran, or perform commands or file edits."
       ],
@@ -710,10 +710,10 @@
         {
           "path": "evals/create-full-stack-app/fixtures/selected-movie-card.html.erb",
           "role": "input",
-          "stage_as": ".firstdraft/design/sketches/_movie_card.html.erb"
+          "stage_as": ".firstdraft/design/screens/_movie_card.html.erb"
         },
         {
-          "path": "evals/create-full-stack-app/fixtures/movie-sketch-handoff.md",
+          "path": "evals/create-full-stack-app/fixtures/movie-screen-handoff.md",
           "role": "input",
           "stage_as": ".firstdraft/design/implementation-notes.md"
         }
