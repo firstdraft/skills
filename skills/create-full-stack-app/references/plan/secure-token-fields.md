@@ -83,7 +83,7 @@ the invite's details page shows it. One example record uses a fixed code for dem
   "entities": [{
     "subject_uuid": "…", "key": "invite", "name": "Invite", "primary_descriptor": {"field": "invite.email"},
     "fields": [
-      {"subject_uuid": "…", "key": "email", "name": "Email", "type": "short_text", "required": true},
+      {"subject_uuid": "…", "key": "email", "name": "Email", "type": "email", "required": true},
       {"subject_uuid": "…", "key": "token", "name": "Token", "type": "secure_token", "required": true,
        "immutable": true, "redact_from_logs": true,
        "notes": "Sent in the invite email; anyone holding it can accept."}
@@ -114,6 +114,8 @@ anyone who can open the details page can read the code.
 
 ```ruby
 # app/models/invite.rb
+require "uri"
+
 class Invite < ApplicationRecord
   self.filter_attributes += [:token]
 
@@ -123,6 +125,7 @@ class Invite < ApplicationRecord
 
   validates :email, presence: true
   validates :token, presence: true
+  validates :email, format: {with: URI::MailTo::EMAIL_REGEXP}, allow_blank: true
 end
 
 # db/seeds/development.rb

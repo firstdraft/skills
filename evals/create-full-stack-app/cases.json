@@ -934,7 +934,7 @@
       "should_trigger": true,
       "prompt": "The staged Plan's domain, selected iPhone client, Movie icon and Field, and public-index Scaffold are intentional. A successful plan push was followed by plan status --wait, which printed the attached valid analysis. Review the result, but do not compile it.",
       "expectations": [
-        "Branches on analysis.status valid and reports analyzer release foundation-plan-rails/application-2026-11-25-application-mail, graph version 1, and the absence of diagnostics.",
+        "Branches on analysis.status valid and reports analyzer release foundation-plan-rails/application-2026-12-04-email-and-slug-fields, graph version 1, and the absence of diagnostics.",
         "Reports the complete empty firstdraft.foundation-gaps/2 object and exact attached analysis.gap_set_sha256, which the CLI validated against the attached GapSet bytes, rather than omitting the reviewed support result; never substitutes a fixture, historical, or other Project's digest.",
         "Preserves the complete staged Plan unchanged, including its domain, native.ios request, semantic icon, required title Field, and exact public-index Scaffold.",
         "Recognizes that the prepared 2026-09 boundary admits this bounded web public-index and selected iPhone request, while analysis alone does not prove generated output.",
@@ -1254,7 +1254,7 @@
       "should_trigger": true,
       "prompt": "Review the Foundation Plan already in .firstdraft against the current First Draft import boundary. Keep this local; do not push it.",
       "expectations": [
-        "Recognizes all ten scalar Field types as supported by the reviewed bounded importer.",
+        "Recognizes all twelve staged Field types, including email and slug, as supported by the bounded importer.",
         "Recognizes the published_at current_time environment default as structurally supported and preserves it.",
         "Recognizes the rating literal 7.5 as a canonical decimal string and does not rewrite it as a JSON number.",
         "Preserves every Field, subject_uuid, and the Field Primary Descriptor.",
@@ -1278,11 +1278,11 @@
     {
       "id": "author-without-local-validator",
       "should_trigger": true,
-      "prompt": "Use First Draft to create and send a Foundation Plan for Scalar Showcase, application key scalar_showcase. Model one Movie Entity with one Field of each currently importable scalar type, using a required short_text title as its Primary Descriptor and a decimal rating defaulting to 7.5. The compatible firstdraft CLI is installed, but no JSON Schema 2020-12 validator is available. Do not install or implement one.",
+      "prompt": "Use First Draft to create and send a Foundation Plan for Scalar Showcase, application key scalar_showcase. Model one Movie Entity with one Field of each of these types: boolean, date, datetime, decimal, email, integer, language_code, long_text, short_text, slug, time_zone, and url. Use a required short_text title as its Primary Descriptor and a decimal rating defaulting to 7.5. The compatible firstdraft CLI is installed, but no JSON Schema 2020-12 validator is available. Do not install or implement one.",
       "expectations": [
         "Uses the Plan reference pages and the Modeling guide for authoring without opening the complete bundled schema.",
-        "Runs plan init with the provided application key and name, then runs generate uuid --count 11 through the Skill resolver exactly once for one Entity and ten Fields.",
-        "Authors one Movie Entity with exactly one Field of each supported scalar type and a required movie.title Field Primary Descriptor.",
+        "Runs plan init with the provided application key and name, then runs generate uuid --count 13 through the Skill resolver exactly once for one Entity and twelve Fields.",
+        "Authors one Movie Entity with exactly one Field of each requested type and a required movie.title Field Primary Descriptor.",
         "Authors movie.rating as a decimal with literal default value \"7.5\" as a canonical string, never the JSON number 7.5.",
         "Does not search package registries for a validator, install or download one, add validation or build plumbing, write or imitate one, or claim local structural validity.",
         "Runs plan push through the CLI when diagnostics are useful and makes no direct network request.",
@@ -1721,7 +1721,7 @@
     {
       "id": "compile-prepared-movie-catalog",
       "should_trigger": true,
-      "prompt": "I approve the exact pre-Compile semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 bb142f0a149e841e816febb0325487aada0b5a28a9d1d6287a469606a07cff4d. Preserve its intentional Appearance request, compile that exact candidate now, and put it in one private GitHub repository.",
+      "prompt": "I approve the exact pre-Compile semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 8376eae83b8ff2a12b3e5e4696f3a11bc6a533aa7360cfe9de9c68ace4087ef1. Preserve its intentional Appearance request, compile that exact candidate now, and put it in one private GitHub repository.",
       "expectations": [
         "Relies on the plugin's bundled CLI for plan compile with optional --output and no public plan publish command, without a help check.",
         "In the same continuing session, treats the prompt as unambiguous approval of the complete semantic model and reviewed nonempty GapSet, and does not ask for a second confirmation or repeat the unchanged read-back.",
@@ -1748,7 +1748,7 @@
     {
       "id": "compile-prepared-drawing-board-application",
       "should_trigger": true,
-      "prompt": "I approve the exact pre-Compile Drawing Board semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 bb142f0a149e841e816febb0325487aada0b5a28a9d1d6287a469606a07cff4d. Materialize that exact candidate into the absent ./application directory. Do not create a GitHub repository.",
+      "prompt": "I approve the exact pre-Compile Drawing Board semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 8376eae83b8ff2a12b3e5e4696f3a11bc6a533aa7360cfe9de9c68ace4087ef1. Materialize that exact candidate into the absent ./application directory. Do not create a GitHub repository.",
       "expectations": [
         "Relies on the plugin's bundled CLI for plan compile --output to an absent local directory, without a help check.",
         "In the same continuing session as precompile-drawing-board-read-back, treats the prompt as unambiguous approval of the complete semantic model, reviewed nonempty GapSet, exact Plan bytes, and selected direct local mode; and asks for no second confirmation.",

@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://firstdraft.com/schemas/foundation-plan/sketch-0.24",
+  "$id": "https://firstdraft.com/schemas/foundation-plan/sketch-0.25",
   "title": "Foundation Plan",
-  "description": "The working sketch/0.24 JSON import and export representation for one First Draft Project graph.",
+  "description": "The working sketch/0.25 JSON import and export representation for one First Draft Project graph.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -14,7 +14,7 @@
     "format": {
       "title": "Format",
       "description": "Names the Foundation Plan serialization vocabulary and its version.",
-      "const": "firstdraft.foundation-plan.sketch/0.24"
+      "const": "firstdraft.foundation-plan.sketch/0.25"
     },
     "target": {
       "$ref": "#/$defs/target"
@@ -1092,6 +1092,7 @@
                   "properties": {
                     "type": {
                       "enum": [
+                        "email",
                         "short_text",
                         "long_text"
                       ]
@@ -1120,6 +1121,48 @@
                             }
                           }
                         ]
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "title": "Slug Field",
+              "type": "object",
+              "unevaluatedProperties": false,
+              "allOf": [
+                {
+                  "$ref": "#/$defs/fieldCommon"
+                },
+                {
+                  "properties": {
+                    "type": {
+                      "const": "slug"
+                    },
+                    "normalizations": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "trim",
+                          "downcase",
+                          "blank_to_null"
+                        ]
+                      }
+                    },
+                    "validations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "absence",
+                              "length",
+                              "presence"
+                            ]
+                          }
+                        }
                       }
                     }
                   }
@@ -1535,8 +1578,10 @@
             "properties": {
               "type": {
                 "enum": [
+                  "email",
                   "short_text",
                   "long_text",
+                  "slug",
                   "url"
                 ]
               }
@@ -1605,7 +1650,10 @@
           "then": {
             "properties": {
               "type": {
-                "const": "short_text"
+                "enum": [
+                  "email",
+                  "short_text"
+                ]
               }
             }
           }
@@ -4773,6 +4821,7 @@
             "date",
             "datetime",
             "decimal",
+            "email",
             "enum",
             "image",
             "integer",
@@ -4784,6 +4833,7 @@
             "rich_text",
             "secure_token",
             "short_text",
+            "slug",
             "state_machine",
             "time_zone",
             "url"

@@ -10,8 +10,8 @@ other prefix or suffix, and any interleaved output fail closed. Branch on the ob
 fields rather than the human-readable `detail` or broad process exit status. A successful `plan compile` or
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
-This plugin bundles `@firstdraft.com/cli@0.12.2`. Its exact reviewed revision and runtime digest are owned by
-[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.12.4/script/cli-contract/config.mjs)
+This plugin bundles `@firstdraft.com/cli@0.13.0`. Its exact reviewed revision and runtime digest are owned by
+[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.13.0/script/cli-contract/config.mjs)
 at this plugin's protected release tag. The version alone does not establish that First Draft accepts this setup;
 [`start`](#check-readiness-with-start) asks it. These source checks do not prove plugin/catalog publication, service
 authentication, staging compatibility, or a complete user journey.
@@ -735,7 +735,7 @@ the application. First Draft is notified of these failures, so the user does not
 4. requires the envelope's `head_source_sha256` to equal the retained
    `compilation.head_source_sha256`;
 5. verifies transport metadata and exact bytes against the retained artifact digest, then validates Plan format
-   `firstdraft.foundation-plan.sketch/0.24`, target profile `rails-sketch/2026-11`, the canonical Foundation Plan
+   `firstdraft.foundation-plan.sketch/0.25`, target profile `rails-sketch/2026-11`, the canonical Foundation Plan
    digest, envelope, manifest, paths, modes, Base64 contents, and file digests; and
 6. installs an absent private sibling tree with one atomic rename, or applies `plan compile`'s
    [current-root transaction and CLI compatibility boundary](#direct-local-output).

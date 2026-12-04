@@ -6,9 +6,9 @@
   "analysis": {
     "id": "01900000-0000-7000-8000-000000000901",
     "graph_version": 1,
-    "head_source_sha256": "e3db607fcedcc88422f288f332fe1070f0a7663194330542460493ee6fd8887e",
-    "analyzer_release": "foundation-plan-rails/application-2026-11-25-application-mail",
-    "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-reviewed-screens",
+    "head_source_sha256": "5d64137f4968c1e56516368df495e67f029a3ff164be17d244c151d0f465711b",
+    "analyzer_release": "foundation-plan-rails/application-2026-12-04-email-and-slug-fields",
+    "compiler_release": "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields",
     "target": {
       "id": "rails",
       "profile": "rails-sketch/2026-11"

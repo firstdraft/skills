@@ -1,0 +1,263 @@
+{
+  "format": "firstdraft.foundation-plan.sketch/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails-sketch/2026-11"
+  },
+  "application": {
+    "key": "email_fields",
+    "name": "Email fields",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a2a000-0000-7000-8000-000000000001",
+        "key": "directory_contact",
+        "name": "Directory contact",
+        "primary_descriptor": {
+          "field": "directory_contact.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a2a000-0000-7000-8000-000000000002",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a2a000-0000-7000-8000-000000000003",
+            "key": "address",
+            "name": "Address",
+            "type": "email",
+            "required": false,
+            "normalizations": [
+              "trim",
+              "blank_to_null"
+            ]
+          },
+          {
+            "subject_uuid": "01a2a000-0000-7000-8000-000000000004",
+            "key": "backup_address",
+            "name": "Backup address",
+            "type": "email",
+            "required": false,
+            "default": {
+              "kind": "literal",
+              "value": "Backup@Example.test"
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index",
+            "show",
+            "new",
+            "create",
+            "edit",
+            "update"
+          ],
+          "index": {
+            "authorization": "public"
+          },
+          "show": {
+            "authorization": "public",
+            "projection": [
+              {
+                "field": "directory_contact.name"
+              },
+              {
+                "field": "directory_contact.address"
+              },
+              {
+                "field": "directory_contact.backup_address"
+              }
+            ]
+          },
+          "create": {
+            "authorization": "public",
+            "inputs": [
+              {
+                "field": "directory_contact.name"
+              },
+              {
+                "field": "directory_contact.address"
+              },
+              {
+                "field": "directory_contact.backup_address"
+              }
+            ]
+          },
+          "update": {
+            "authorization": "public",
+            "inputs": [
+              {
+                "field": "directory_contact.name"
+              },
+              {
+                "field": "directory_contact.address"
+              },
+              {
+                "field": "directory_contact.backup_address"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a2a000-0000-7000-8000-000000000005",
+        "key": "invitation",
+        "name": "Invitation",
+        "primary_descriptor": {
+          "field": "invitation.recipient"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a2a000-0000-7000-8000-000000000007",
+            "key": "recipient",
+            "name": "Recipient",
+            "type": "email",
+            "required": true,
+            "normalizations": [
+              "trim",
+              "blank_to_null"
+            ],
+            "comparison": "case_insensitive"
+          },
+          {
+            "subject_uuid": "01a2a000-0000-7000-8000-000000000006",
+            "key": "list_name",
+            "name": "List name",
+            "type": "short_text",
+            "required": true
+          }
+        ],
+        "validations": [
+          {
+            "subject_uuid": "01a2a000-0000-7000-8000-000000000008",
+            "key": "once_per_list",
+            "kind": "uniqueness",
+            "targets": [
+              {
+                "field": "invitation.list_name"
+              },
+              {
+                "field": "invitation.recipient"
+              }
+            ],
+            "error_target": {
+              "field": "invitation.recipient"
+            },
+            "nulls": "distinct"
+          }
+        ],
+        "orderings": [
+          {
+            "subject_uuid": "01a2a000-0000-7000-8000-000000000009",
+            "key": "by_recipient",
+            "terms": [
+              {
+                "field": "invitation.recipient",
+                "direction": "ascending"
+              },
+              {
+                "system_field": "id",
+                "direction": "ascending"
+              }
+            ]
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index",
+            "show",
+            "new",
+            "create",
+            "edit",
+            "update"
+          ],
+          "index": {
+            "authorization": "public"
+          },
+          "show": {
+            "authorization": "public",
+            "projection": [
+              {
+                "field": "invitation.list_name"
+              },
+              {
+                "field": "invitation.recipient"
+              }
+            ]
+          },
+          "create": {
+            "authorization": "public",
+            "inputs": [
+              {
+                "field": "invitation.list_name"
+              },
+              {
+                "field": "invitation.recipient"
+              }
+            ]
+          },
+          "update": {
+            "authorization": "public",
+            "inputs": [
+              {
+                "field": "invitation.list_name"
+              },
+              {
+                "field": "invitation.recipient"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "development_data": [
+      {
+        "subject_uuid": "01a2a000-0000-7000-8000-000000000010",
+        "key": "sample_contact",
+        "entity": "directory_contact",
+        "fields": [
+          {
+            "field": "directory_contact.name",
+            "value": {
+              "kind": "literal",
+              "value": "Sample contact"
+            }
+          },
+          {
+            "field": "directory_contact.address",
+            "value": {
+              "kind": "literal",
+              "value": "Editor+Seed@Example.test"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a2a000-0000-7000-8000-000000000012",
+        "key": "sample_invitation",
+        "entity": "invitation",
+        "fields": [
+          {
+            "field": "invitation.list_name",
+            "value": {
+              "kind": "literal",
+              "value": "Seed"
+            }
+          },
+          {
+            "field": "invitation.recipient",
+            "value": {
+              "kind": "literal",
+              "value": "Invite@Example.test"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -26,7 +26,7 @@ The smallest Plan that compiles. `entities` may be empty while you work out the 
 
 ```json
 {
-  "format": "firstdraft.foundation-plan.sketch/0.24",
+  "format": "firstdraft.foundation-plan.sketch/0.25",
   "target": {"id": "rails", "profile": "rails-sketch/2026-11"},
   "application": {
     "key": "reading_club",
@@ -90,7 +90,7 @@ PNG icons are a monogram of the name's first character.
 
 | Key | Required | Values | Default | Generates |
 | --- | --- | --- | --- | --- |
-| `format` | yes | `"firstdraft.foundation-plan.sketch/0.24"` | | Nothing. Any other version is rejected (`foundation_plan.unsupported_format`). |
+| `format` | yes | `"firstdraft.foundation-plan.sketch/0.25"` | | Nothing. Any other version is rejected (`foundation_plan.unsupported_format`). |
 | `target.id` | yes | `"rails"` | | Nothing; the only target. |
 | `target.profile` | yes | `"rails-sketch/2026-11"` | | Nothing; the only profile. Other values are rejected. |
 | `application` | yes | object | | Everything below. |
@@ -365,7 +365,7 @@ with a list and detail page.
 
 ```json
 {
-  "format": "firstdraft.foundation-plan.sketch/0.24",
+  "format": "firstdraft.foundation-plan.sketch/0.25",
   "target": {"id": "rails", "profile": "rails-sketch/2026-11"},
   "application": {
     "key": "reading_club",

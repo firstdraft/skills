@@ -507,7 +507,7 @@ one stack, up to five tabs, or four tabs plus More for every overflow destinatio
 [selected native preview path](plan/native-apps.md#previewing-after-compile). Ordinary Rails iteration uses the local web app.
 Nonempty delivery, broader Account shapes, the Policy leaves that the
 [Policies page](plan/policies.md#not-generated) lists as gaps, and broader clients remain unsupported
-or incomplete. Requirements without a v0.24 shape, including notification trigger/template definitions, deployment,
+or incomplete. Requirements without a v0.25 shape, including notification trigger/template definitions, deployment,
 and iPad, remain in [implementation notes](#retain-implementation-requirements) and the semantic read-back as
 currently unplannable rather than being invented as Plan JSON or promised a GapSet record.
 The authored `delivery` channel block itself remains in the Plan and receives its expected service-support gap.

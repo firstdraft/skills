@@ -101,6 +101,22 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-04: Model contact email and stored link names
+
+**Skills — released in plugin 0.13.0.**
+
+- Existing apps: optional. For a contact address or link name you already store, decide which syntax, blank
+  handling, and uniqueness rules are right, then apply them in your model, forms, tests, and any database migration.
+
+The Skill and bundled CLI use Plan 0.25. Choose an `email` Field for a contact address with an email input and
+syntax validation, or a `slug` Field for a stored link name such as `larkfield-goods`. Ask whether the value is
+required, how it should be normalized, and whether it must be unique. A stored slug leaves the generated
+Scaffold's record UUID links in place. See [Fields](skills/create-full-stack-app/references/plan/fields.md).
+
+For an in-progress Plan 0.24, set its format to 0.25 and keep its Project and subject UUIDs. Publish the revised
+Plan with its sketches using `sketches publish`, or use `plan push` for a Plan-only Project. Review the new candidate
+before compiling.
+
 ## 2026-12-01: Read preview helper JSON as UTF-8 in any locale
 
 **Rails Compiler — released.**

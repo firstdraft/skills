@@ -46,7 +46,7 @@ const reviewedFixtureCompilerRelease =
   "foundation-plan-rails/compiler-application-2026-08-28-reviewed-realization";
 // The bundled Plan schema is a byte-for-byte copy of the service's schema. This constant is its only digest record:
 // the service's release check reads it here by name, so keep the name and the one-line string.
-const foundationPlanSchemaDigest = "64ab996f933e90254edc9d697d6a090a8cfa1109976b62824260e08c1bfb8072";
+const foundationPlanSchemaDigest = "ea3ef31f25a5d1bca4f628d4e2868f079a17928a04bbddaa50073e3980380670";
 const prettyJsonSha256 = (value) =>
   createHash("sha256")
     .update(`${JSON.stringify(value, null, 2)}\n`)
@@ -56,10 +56,12 @@ const supportedScalarFieldTypes = [
   "date",
   "datetime",
   "decimal",
+  "email",
   "integer",
   "language_code",
   "long_text",
   "short_text",
+  "slug",
   "time_zone",
   "url",
 ];
@@ -1117,7 +1119,7 @@ test("the no-validator eval relies on plan push for validation", async () => {
   assertExpectation(withoutValidator, "without opening the complete bundled schema");
   assertExpectation(
     withoutValidator,
-    "generate uuid --count 11",
+    "generate uuid --count 13",
     "Skill resolver",
     "exactly once",
   );
@@ -1135,7 +1137,7 @@ test("the no-validator eval relies on plan push for validation", async () => {
 test("eval Plans and the groups page fragments validate against the bundled exact schema", async () => {
   const skillDirectory = path.join(skillsDirectory, "create-full-stack-app");
   const schemaSource = await readFile(
-    path.join(skillDirectory, "references", "foundation-plan-0.24.schema.json"),
+    path.join(skillDirectory, "references", "foundation-plan-0.25.schema.json"),
     "utf8",
   );
   assert.equal(
@@ -2012,6 +2014,12 @@ test("analysis evals preserve fixture identity and recovery expectations", async
     ),
   );
   assert.equal(applicationIntentValid.analysis.status, "valid");
+  assert(
+    applicationIntent.expectations.some((expectation) =>
+      expectation.includes(applicationIntentValid.analysis.analyzer_release),
+    ),
+    "application-intent eval must expect its attached analyzer release",
+  );
   assert.deepEqual(applicationIntentValid.analysis.diagnostics, []);
   assert.equal(
     applicationIntentValid.analysis.gap_set_sha256,
