@@ -113,7 +113,13 @@ syntax validation, or a `slug` Field for a stored link name such as `larkfield-g
 required, how it should be normalized, and whether it must be unique. A stored slug leaves the generated
 Scaffold's record UUID links in place. See [Fields](skills/create-full-stack-app/references/plan/fields.md).
 
-For an in-progress Plan 0.24, set its format to 0.25 and keep its Project and subject UUIDs. Publish the revised
+Plan 0.25 drops "sketch" from the Plan's identities. The format is `firstdraft.foundation-plan/0.25`, and the Rails
+target profile is `rails/2026-12-04`, named for the day it was defined. A Project keeps the profile it was created
+with, so a Project created under `rails-sketch/2026-11` cannot be analyzed or compiled.
+
+For an in-progress Plan 0.24, start a new Project as
+[Retired target profile](skills/create-full-stack-app/references/diagnostics-and-recovery.md#retired-target-profile)
+describes: set the format to `firstdraft.foundation-plan/0.25` and keep every subject UUID. Publish the revised
 Plan with its sketches using `sketches publish`, or use `plan push` for a Plan-only Project. Review the new candidate
 before compiling.
 

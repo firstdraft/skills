@@ -6,19 +6,19 @@
   "analysis": {
     "id": "01900000-0000-7000-8000-000000000909",
     "graph_version": 1,
-    "head_source_sha256": "be66a8846725d1f00a5c237629dcb473264c04f5e6301bd8b3bdf6d010b0d8af",
+    "head_source_sha256": "96f2848fae5965b38e4d8dc883d69088a7288e19b35fdf31645c039ca01414a9",
     "analyzer_release": "foundation-plan-rails/application-2026-12-04-email-and-slug-fields",
     "compiler_release": "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields",
     "target": {
       "id": "rails",
-      "profile": "rails-sketch/2026-11"
+      "profile": "rails/2026-12-04"
     },
     "status": "valid",
     "diagnostics": [],
     "gap_set": {
       "format": "firstdraft.foundation-gaps/2",
       "source": {
-        "sha256": "be66a8846725d1f00a5c237629dcb473264c04f5e6301bd8b3bdf6d010b0d8af"
+        "sha256": "96f2848fae5965b38e4d8dc883d69088a7288e19b35fdf31645c039ca01414a9"
       },
       "project": {
         "id": "01900000-0000-7000-8000-000000000024",
@@ -30,7 +30,7 @@
       "compiler_release": "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields",
       "target": {
         "id": "rails",
-        "profile": "rails-sketch/2026-11"
+        "profile": "rails/2026-12-04"
       },
       "gaps": [
         {
@@ -55,7 +55,7 @@
         }
       ]
     },
-    "gap_set_sha256": "c78afbac99f1e414b4886cb382067e66020460c2ff999205b2780a873f527ee5",
+    "gap_set_sha256": "4026d78538467abb5c2ba1bbe18ec025d8c86c1da847e91adde8badf812ecdb5",
     "started_at": "2026-07-30T12:03:00.000Z",
     "completed_at": "2026-07-30T12:03:01.000Z"
   }
