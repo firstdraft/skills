@@ -1,8 +1,8 @@
-# Sketch the app before modeling it
+# Design the screens before the data model
 
 After `firstdraft_cli start` reports readiness in a new hosted interview, run `firstdraft_cli project start`
 in the planning folder and give the owner its URL. The **Screens** tab opens immediately. Read the supplied
-materials or ask for the idea. Draw enough screens to show who acts and what changes for the next person.
+materials or ask for the idea. Design enough screens to show who acts and what changes for the next person.
 A small app may need only one screen. A local-only request applies to revisions as well as new apps. Keep the
 Plan, screen sources and browser preview local while it applies, even in a previously hosted Project. Resume
 hosted commands when the owner asks to share again.
@@ -13,10 +13,10 @@ With an old prototype, ask what still happens outside it. In a film pool, the ho
 on paper tells you something the old “Ballots closed” banner missed. Show a guest arriving after one award
 and the host announcing the next winner. Give the owner named examples they can point to. A spreadsheet can show
 the shapes of records and their relationships. Use synthetic values unless the owner has cleared specific values
-for the sketch, Plan, seeds, and generated repository. Inspection-only names and notes stay in the original.
+for the screens, Plan, seeds, and generated repository. Inspection-only names and notes stay in the original.
 
-Build the app's screens in the planning folder's `sketches/`. First Draft supplies the shared canvas and device
-controls. Create `sketches/board.json` with the named screens in reading order and their shared assets. For example:
+Build the app's screens in the planning folder's `screens/`. First Draft supplies the shared canvas and device
+controls. Create `screens/board.json` with the named screens in reading order and their shared assets. For example:
 
 ```json
 {
@@ -28,14 +28,14 @@ controls. Create `sketches/board.json` with the named screens in reading order a
 }
 ```
 
-Use stable IDs and relative source paths inside `sketches/`. Link the shared CSS from the pages. Link between screens
+Use stable IDs and relative source paths inside `screens/`. Link the shared CSS from the pages. Link between screens
 with ordinary anchors such as `<a href="desk.html">Host desk</a>` so the owner can follow them in Navigate.
 For a clickable card or image, wrap its visible content in the anchor so the whole card follows the link in Navigate.
 Screen IDs identify pages. Within a page, add an optional element key when the owner is likely to refer to
-the same item after a layout change. For example, key a nominee card with `data-sketch-key="nominee-arrival"`
+the same item after a layout change. For example, key a nominee card with `data-screen-key="nominee-arrival"`
 so feedback follows it when the ballot is reordered. Its ordinary Vote button is already selectable on services
 that support element selectors. Keep the card key while its meaning stays the same. Use visible text for its
-label, or supply `data-sketch-label` if the owner needs a more recognizable name.
+label, or supply `data-screen-label` if the owner needs a more recognizable name.
 When a screen displays a scalar from the Plan, bind its text with `data-plan-pointer` and the JSON Pointer to
 that value in the submitted document. Supply readable fallback text for locally opened HTML. The hosted screen takes its value from the published Plan shown in Data.
 For records and subjects the screen represents, include their `subject_uuid` values in the screen's
@@ -47,7 +47,7 @@ For records and subjects the screen represents, include their `subject_uuid` val
   preview can link to the resulting state or present it alongside the original.
 - **Style the actual components.** A standalone Basecoat stylesheet works without Rails or a Tailwind build.
   For the target using Basecoat 1.0.2, copy the published `basecoat-css@1.0.2/dist/basecoat-vega.cdn.min.css`
-  into `sketches/`. Prepend the full MIT notice from the package’s `LICENSE.md` as a CSS comment and keep the
+  into `screens/`. Prepend the full MIT notice from the package’s `LICENSE.md` as a CSS comment and keep the
   existing Tailwind license banner. List the CSS, local font files and images in `board.json` assets.
   Link the local files and load the app stylesheet last. Declare CSS, PNG, JPEG, WebP, SVG, and WOFF2 assets.
   Keep license notices alongside the files. Use script-free screens that fit at 1280 × 800 and 390 × 844
@@ -58,21 +58,21 @@ For records and subjects the screen represents, include their `subject_uuid` val
   Basecoat and shadcn components. Keep the partials and app-owned styles in the planning folder. Render the
   same files when the owner asks for a change. For hosted review, render these to the declared HTML pages.
   Keep the ERB partials and their fingerprints with the implementation notes for transfer after Compile.
-- **Imported designs.** Inspect the supplied screens and flows, then redraw them in the target components.
+- **Imported designs.** Inspect the supplied screens and flows, then rebuild them with the target components.
   Record supplied brand colors and supported type choices in the working Plan’s [Appearance](plan/appearance.md).
   Use those variables in screen styles. Record any custom font the catalog cannot express in the handoff.
   Keep original exports available for comparison. Use synthetic or permission-cleared values for the preview.
   For inspection-only originals already inside a planning folder, agree how to exclude them before root
   adoption archives that folder, or use a separate output and carry the selected files there. Preserve originals.
 
-When you can draw the screens, initialize a small working Plan in the reserved Project and populate both the
+When you can design the screens, initialize a small working Plan in the reserved Project and populate both the
 screens and Data with its examples. For an imported design or a Plan with local theme overrides, publish
 the authored baseline before inviting the owner to edit the blank board. If the owner already saved a browser
 selection, keep a private copy of the authored `web_theme` before publishing. The CLI replaces the local
 override set with that selection on acceptance. Compare both sets, restore the authored choices the owner
 wants to keep, and resolve conflicting values with them. Publish the reconciled Plan and review that revision.
 
-Run `firstdraft_cli sketches publish` from the planning folder. The service
+Run `firstdraft_cli screens publish` from the planning folder. The service
 stores the declared screen HTML, styles, images and fonts together with the reviewed Plan. Keep inspection-only
 exports and other private material out of the published board. Give the owner the Project URL and check desktop and mobile together.
 
@@ -82,7 +82,7 @@ review URL to show what was published. Its files and theme belong to that revisi
 If publication fails, continue the walkthrough locally. Repair the indicated file for rejected input. For sign-in,
 service or storage failures, use the [reported recovery](diagnostics-and-recovery.md#hosted-screen-review-recovery). After an interrupted publication,
 rerun the same command to recover its outcome. If it replays a screenshot publication from an older CLI, publish again
-with the matching live-screen CLI and service to create a new revision from the declared files. On `sketch_review_conflict`, open the current review and reconcile
+with the matching live-screen CLI and service to create a new revision from the declared files. On `screen_review_conflict`, open the current review and reconcile
 the owner's correction with the intervening changes. Publish the reconciled candidate with
 `--after <current-review> --head <current-plan-sha256>` using the identities returned by the service. Use `none` for a missing identity.
 
@@ -90,7 +90,7 @@ the owner's correction with the intervening changes. Publish the reconciled cand
 
 The owner can copy a screen or element reference into chat. Use `screen_id` to find the source file in `board.json`
 and compare its SHA-256 with `source_sha256`. On matching source, resolve `element.selector` in the rendered document,
-or use `element.id` as a `data-sketch-key` for an older review. The match should be unique.
+or use `element.id` as a `data-screen-key` for an older review. The match should be unique.
 If the source changed, use the revision, device, authored key or ancestor key, tag, role, and label to recover
 what the owner saw. If several targets fit, report the stale reference and ask which element they mean.
 A screenshot works too. Make the edit in the app-owned source. Use CSS variables in the markup and shared
@@ -128,7 +128,7 @@ Keep the selected screen and stylesheet paths and any unresolved assumptions in 
 the selected files by a local Git revision when available or a SHA-256 digest per file. Include shared partials
 and assets the design uses. Record the published `review.id`, its Plan digest, and the matching analysis. On a revision,
 work from the current selection, update all affected representations, and present the revised set together.
-For hosted reviews, publish each complete correction with `firstdraft_cli sketches publish`, including layout edits.
+For hosted reviews, publish each complete correction with `firstdraft_cli screens publish`, including layout edits.
 After a recovered publication, compare its `review.id` with **Screen revision** in the current Project’s Details.
 Use the Project URL with `?review=<id>` to show that exact layout. A matching Plan digest can belong to several layouts.
 If another layout has become current, reconcile the changes before asking for Compile approval.
@@ -140,7 +140,7 @@ layout. Show the current selection with the read-back, invite corrections, and w
 
 Root adoption retains the planning folder under `.firstdraft/design/`. For a separate output compiled with
 `--revision`, the CLI carries the published board’s declared sources and assets there. For a local walkthrough
-followed by ordinary Plan Compile, copy the selected files into `.firstdraft/design/sketches/` in the separate
+followed by ordinary Plan Compile, copy the selected files into `.firstdraft/design/screens/` in the separate
 output. In either mode, include selected ERB partials and license notices outside the board’s file list, verify
 the handoff against the recorded fingerprints, and carry the [implementation notes](diagnostics-and-recovery.md#implementation-notes-handoff).
 After the generated baseline's setup, specs, and listed unwritten behavior, integrate the selected HTML or ERB
