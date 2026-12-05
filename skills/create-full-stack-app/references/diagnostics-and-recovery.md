@@ -294,14 +294,16 @@ cannot fix this. With the user's agreement, start a new Project for the same Pla
 
 1. In the planning directory, which is `.firstdraft/design/` after root adoption, rename `.firstdraft` to a name such
    as `.firstdraft-retired-profile`. Keep it: it holds the old Plan and the old Project's private state.
-2. Run `plan init` with the old Plan's `application.name` and `application.key`. It creates a new Project identity
-   and an empty Plan that targets `rails/2026-12-04`.
+2. Use the old Project's origin, reading only `api_url` from the renamed folder's state as the
+   [fork after a `412`](#ambiguous-mutations) does. For hosted Screens, run `project start` with that origin and
+   share its new Project URL. Run `plan init` with the old Plan's `application.name` and `application.key`.
+   The new Project's empty Plan targets `rails/2026-12-04`.
 3. Replace the new empty Plan with the old Plan, changing only `target.profile` to `rails/2026-12-04` and, if the
    old Plan names an earlier format, `format` to the new empty Plan's. Keep every subject UUID.
-4. Push to the old Project's origin: a new Project has no pinned origin, so select it as the
-   [fork after a `412`](#ambiguous-mutations) does, reading only `api_url` from the renamed folder's state. Then wait
-   for analysis as usual. The new profile can change the GapSet and report new analysis errors, such as a key the
-   app already uses; fix each as its message says, and read the GapSet back again before Compile.
+4. For hosted Screens, bring the screen files into `screens/`, use `data-screen-key` and `data-screen-label`,
+   and run `screens publish`. For a Plan-only Project, run `plan push` with the origin selected above. Read the matching
+   analysis and GapSet, address any diagnostics, and obtain approval before Compile. For Screens, use the new
+   revision ID.
 
 A Compile in the new Project does not upgrade an application generated under the earlier profile. From
 `.firstdraft/design/`, select an absent `--output` path, then bring what the user wants into the existing
@@ -834,7 +836,7 @@ write the field it names again in plain words, or give a page or code in its sha
 | `plan compile` | `plan_not_valid` | The accepted graph did not reach `valid`; inspect `current`. |
 | `plan compile` | `local_plan_changed` | Local bytes or their accepted ETag changed before the Compilation start. |
 | `plan compile` | `compilation_start_rejected`, `compilation_status_unavailable`, `invalid_compilation_status` | The Compilation start or status did not complete its validated contract. For `compilation_active`, follow [stuck Compilation recovery](#stuck-compilation-recovery). For `screen_review_changed`, follow [hosted screen review recovery](#hosted-screen-review-recovery). |
-| `plan compile` | `compilation_start_rejected` with `422 unsupported_plan_format` | Update the Plan to the current format in the same Project. Publish it with its screens, or push it for a Plan-only Project. Read matching analysis and use the newly reviewed revision when compiling the screens. |
+| `plan compile` | `compilation_start_rejected` with `422 unsupported_plan_format` | The response names the required Plan format. If the Project's profile has been retired, follow [Retired target profile](#retired-target-profile) to start a new Project and approve its Plan. |
 | `plan compile` | `compilation_changed`, `compilation_wait_timed_out`, `compilation_failed`, `compilation_cancelled` | The pinned Compilation changed, remained nonterminal, or reached a non-success terminal state. For `compilation_failed`, follow [Failed Compilation](#failed-compilation). |
 | `plan compile` | `invalid_output_path` | Preflight makes no request; an absent-path post-analysis recheck may follow an accepted push and reads, but no Compilation starts. Preserve owner material and correct only the reported root precondition or choose an absent path. |
 | `plan compile`, `compilation download` | `artifact_unavailable`, `invalid_artifact`, `materialization_failed` | No verified local tree was installed. |
