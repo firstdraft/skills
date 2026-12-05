@@ -5716,234 +5716,16 @@
         }
       }
     },
-    "webThemeProseColors": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "body": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "headings": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "lead": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "links": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "bold": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "counters": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "bullets": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "hr": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "quotes": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "quote-borders": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "captions": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "kbd": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "kbd-shadows": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "code": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "pre-code": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "pre-bg": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "th-borders": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        },
-        "td-borders": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/hexColor"
-            },
-            {
-              "const": ""
-            }
-          ]
-        }
-      }
-    },
-    "webThemeProseModifiers": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "Family": {
-          "type": "string",
-          "enum": [
-            "",
-            "font-sans",
-            "font-serif",
-            "font-mono"
-          ]
-        },
-        "Weight": {
-          "type": "string",
-          "enum": [
-            "",
-            "font-normal",
-            "font-medium",
-            "font-semibold",
-            "font-bold"
-          ]
-        },
-        "Style": {
-          "type": "string",
-          "enum": [
-            "",
-            "italic",
-            "not-italic"
-          ]
-        },
-        "Decoration": {
-          "type": "string",
-          "enum": [
-            "",
-            "underline",
-            "no-underline"
-          ]
-        }
-      }
+    "webThemeReadingFont": {
+      "type": "string",
+      "enum": [
+        "var(--font-sans)",
+        "var(--font-serif)",
+        "var(--font-mono)"
+      ]
     },
     "webThemeProse": {
+      "description": "Reading content: the size, measure, and fonts of text in Core's typeset stylesheet. Its colors come from the theme's tokens.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -5957,134 +5739,23 @@
             "2xl"
           ]
         },
-        "palette": {
+        "measure": {
           "type": "string",
           "enum": [
-            "theme",
-            "gray",
-            "slate",
-            "zinc",
-            "neutral",
-            "stone"
+            "55ch",
+            "65ch",
+            "75ch"
           ]
         },
-        "wide": {
-          "type": "boolean"
-        },
-        "colors": {
+        "fonts": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "light": {
-              "$ref": "#/$defs/webThemeProseColors"
+            "body": {
+              "$ref": "#/$defs/webThemeReadingFont"
             },
-            "dark": {
-              "$ref": "#/$defs/webThemeProseColors"
-            }
-          }
-        },
-        "modifiers": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
             "headings": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "h1": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "h2": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "h3": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "h4": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "h5": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "h6": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "p": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "lead": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "a": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "blockquote": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "figure": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "figcaption": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "strong": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "em": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "kbd": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "code": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "pre": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "ol": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "ul": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "li": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "dl": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "dt": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "dd": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "table": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "thead": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "tr": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "th": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "td": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "img": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "picture": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "video": {
-              "$ref": "#/$defs/webThemeProseModifiers"
-            },
-            "hr": {
-              "$ref": "#/$defs/webThemeProseModifiers"
+              "$ref": "#/$defs/webThemeReadingFont"
             }
           }
         }
