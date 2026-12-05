@@ -1,0 +1,161 @@
+{
+  "format": "firstdraft.foundation-plan/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails/2026-12-04"
+  },
+  "application": {
+    "key": "merchant_slug",
+    "name": "Merchant Link Name",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a233a0-0000-7000-8000-000000000001",
+        "key": "merchant",
+        "name": "Merchant",
+        "primary_descriptor": {
+          "field": "merchant.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a233a0-0000-7000-8000-000000000002",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a233a0-0000-7000-8000-000000000003",
+            "key": "link_name",
+            "name": "Link name",
+            "type": "slug",
+            "required": true,
+            "immutable": true,
+            "normalizations": [
+              "trim",
+              "downcase",
+              "blank_to_null"
+            ],
+            "validations": [
+              {
+                "subject_uuid": "01a233a0-0000-7000-8000-000000000004",
+                "key": "at_most_30",
+                "kind": "length",
+                "maximum": 30
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a233a0-0000-7000-8000-000000000005",
+            "key": "catalog_alias",
+            "name": "Catalog alias",
+            "type": "slug",
+            "required": false,
+            "normalizations": [
+              "trim",
+              "downcase",
+              "blank_to_null"
+            ],
+            "validations": [
+              {
+                "subject_uuid": "01a233a0-0000-7000-8000-000000000006",
+                "key": "at_most_30",
+                "kind": "length",
+                "maximum": 30
+              }
+            ]
+          }
+        ],
+        "validations": [
+          {
+            "subject_uuid": "01a233a0-0000-7000-8000-000000000007",
+            "key": "unique_link_name",
+            "kind": "uniqueness",
+            "targets": [
+              {
+                "field": "merchant.link_name"
+              }
+            ],
+            "error_target": {
+              "field": "merchant.link_name"
+            },
+            "nulls": "distinct"
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index",
+            "show",
+            "new",
+            "create",
+            "edit",
+            "update"
+          ],
+          "index": {
+            "authorization": "public"
+          },
+          "show": {
+            "authorization": "public",
+            "projection": [
+              {
+                "field": "merchant.link_name"
+              },
+              {
+                "field": "merchant.catalog_alias"
+              }
+            ]
+          },
+          "create": {
+            "authorization": "public",
+            "inputs": [
+              {
+                "field": "merchant.name"
+              },
+              {
+                "field": "merchant.link_name"
+              },
+              {
+                "field": "merchant.catalog_alias"
+              }
+            ]
+          },
+          "update": {
+            "authorization": "public",
+            "inputs": [
+              {
+                "field": "merchant.name"
+              },
+              {
+                "field": "merchant.catalog_alias"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "development_data": [
+      {
+        "subject_uuid": "01a233a0-0000-7000-8000-000000000008",
+        "key": "larkfield",
+        "entity": "merchant",
+        "fields": [
+          {
+            "field": "merchant.name",
+            "value": {
+              "kind": "literal",
+              "value": "Larkfield Goods"
+            }
+          },
+          {
+            "field": "merchant.link_name",
+            "value": {
+              "kind": "literal",
+              "value": "larkfield-goods"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

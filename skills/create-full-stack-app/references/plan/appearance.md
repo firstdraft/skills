@@ -94,14 +94,19 @@ choice lives in the browser's `localStorage`; no Account column stores it.
 | `tint_color` | no | a color, below | iOS: the system accent; Android: `#1565C0` light, `#90CAF9` dark | Native only: iOS `AccentColor` asset, set as the window's tint (native bars, tabs, and buttons); Android `foundation_accent`, used as Material `colorPrimary`. Links and buttons inside the web pages keep the website's colors. |
 | `background_color` | no | a color, below | white light, black dark | Native only: iOS `FoundationBackground` asset; Android `foundation_background`, used as `colorSurface` and window background. It fills the launch screen, the window, and the web view behind the page. Each web page paints its own `--background` over it, so it shows while a page loads, at overscroll, and on native screens. |
 
-For primary buttons, this complete `web_theme` value changes one color in each mode:
+This `web_theme` sets the primary button colors and gives reading content a wider measure and serif headings.
 
 ```json
 {
   "overrides": {
     "light": { "--primary": "#165949" },
     "dark": { "--primary": "#9bd6b7" },
-    "shared": {}
+    "shared": {},
+    "prose": {
+      "size": "lg",
+      "measure": "75ch",
+      "fonts": { "body": "var(--font-sans)", "headings": "var(--font-serif)" }
+    }
   }
 }
 ```
@@ -109,8 +114,9 @@ For primary buttons, this complete `web_theme` value changes one color in each m
 Compile writes the light and dark values into `app/assets/stylesheets/theme.css`. Each color override is a
 six-digit hexadecimal value. Ordinary generated `.text-link` anchors inherit their
 surrounding text color and use a muted hover color. To give those links their own brand color, update the
-`.text-link` rule in `app/assets/stylesheets/application.tailwind.css` after Compile. A prose link can use the
-separate prose color settings.
+`.text-link` rule in `app/assets/stylesheets/application.tailwind.css` after Compile. Reading text and links use the
+theme's color tokens. Use `web_theme.overrides.prose` to set the reading size, width (`55ch`, `65ch`, or `75ch`),
+and body or heading fonts.
 
 A native color is one of:
 
@@ -300,7 +306,7 @@ These pass analysis as `valid` with no gap:
   Recommend `"auto"` when the person mentions dark mode without asking for a switch, and `"toggle"` only when they
   ask for a control. Leave `theme` out for always light.
 - **Tell, when the person gives a brand color:** use `web_theme.overrides.light` and `.dark` for website colors.
-  For hosted screens, let the owner choose the theme in the [screen review](../sketch-review.md).
+  For hosted screens, let the owner choose the theme in the [screen review](../screen-review.md).
   The CLI carries that choice into the published Plan and live Screens. Compile the approved revision.
 - **Tell, for `"toggle"` with a native client:** the phone apps follow the system setting, and First Draft gives
   them no in-app switch. Recommend keeping `"toggle"`. When the person asked for the switch in the apps, say that

@@ -78,7 +78,7 @@ async function verifyIntegrityAndProvenance(context, cwd) {
       {
         provenanceTarget: {
           id: "rails",
-          profile: "rails-sketch/other",
+          profile: "rails/other",
         },
       },
     ],

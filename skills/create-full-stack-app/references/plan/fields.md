@@ -1,14 +1,14 @@
 ---
 name: fields
-description: Fields, the keys every Field shares and the eleven plain types, from text and numbers to dates, URLs, and time zones. Open it when adding or changing a value an Entity stores.
+description: Fields, the keys every Field shares and the plain types, from text and numbers to contact emails and link names. Open it when adding or changing a value an Entity stores.
 ---
 
 # Fields
 
 A Field is one named value that an Entity stores: one database column, one form control, and one way to show the
 value on list and details pages. This page covers the keys every Field shares and the plain types: `short_text`,
-`long_text`, `rich_text`, `integer`, `decimal`, `boolean`, `date`, `datetime`, `url`, `language_code`, and
-`time_zone`. Use an [enum Field](enum-fields.md) for a fixed list of choices, a
+`long_text`, `rich_text`, `integer`, `decimal`, `boolean`, `date`, `datetime`, `email`, `slug`, `url`,
+`language_code`, and `time_zone`. Use an [enum Field](enum-fields.md) for a fixed list of choices, a
 [State Machine Field](state-machine-fields.md) for a status that changes through named actions, a
 [Reference](references.md) for a link to another record, and the [Money](money-fields.md),
 [Counter](counter-fields.md), [Position](position-fields.md), [Secure token](secure-token-fields.md),
@@ -77,8 +77,8 @@ as with an `immutable` Field, the views are `_new_form.html.erb` and `_edit_form
 | `type` | yes | one of the types below | | The column, control, and display in the next table. |
 | `required` | yes | `true`, `false` | | `true`: `null: false`, a model check (below), and a spec "requires …". `false`: a nullable column and a spec "allows … to be absent". Always write it. |
 | `immutable` | no | `true`, `false` | `false` | `attr_readonly :<key>`. List the Field in `create.inputs` and not in `update.inputs`; the edit form then has no input for it, with no gap. If you list it in `update.inputs`, that input is dropped and reported (`foundation_plan.gap.scaffold.input.not_generated`). Projections still show it. |
-| `normalizations` | no | ordered list from `trim`, `collapse_whitespace`, `blank_to_null`, `downcase` | none | `normalizes :<key>, with: …`; see [Text cleanup](#text-cleanup-and-case-insensitive-text). Only on `short_text`, `long_text`, and `url`. |
-| `comparison` | no | `"case_insensitive"` | none | A `t.citext` column and `enable_extension "citext"`. Only on `short_text`. |
+| `normalizations` | no | ordered list from `trim`, `collapse_whitespace`, `blank_to_null`, `downcase` | none | `normalizes :<key>, with: …`; see [Text cleanup](#text-cleanup-and-case-insensitive-text). Only on `email`, `short_text`, `long_text`, `slug`, and `url`. |
+| `comparison` | no | `"case_insensitive"` | none | A `t.citext` column and `enable_extension "citext"`. Only on `email` and `short_text`. |
 | `redact_from_logs` | no | `true`, `false` | `false` | `self.filter_attributes += [:<key>]`, which hides the value when a record is inspected. Request parameter logs still show it. |
 | `encrypted_at_rest` | no | `true`, `false` | `false` | Nothing yet; the column stores plain text (`foundation_plan.gap.field_modifier.encrypted_at_rest`). See [Not generated](#not-generated). |
 | `notes` | no | text | none | Nothing in the app; kept in `.firstdraft/submitted-foundation-plan.json` for reviewers. |
@@ -93,6 +93,8 @@ A plain Field takes no `settings`; analysis rejects one (`foundation_plan.schema
 | Type | Column | Form control | Shown as | Required check |
 | --- | --- | --- | --- | --- |
 | `short_text` | `string` | `text_field` | the text | `presence: true` |
+| `email` | `string` or `citext` | `email_field`, `autocomplete: "email"` | the address as text | `presence: true` when required, plus email syntax validation |
+| `slug` | `string` | `text_field` | the link name | `presence: true` when required, plus slug format validation |
 | `long_text` | `text` | `text_area`, 6 rows | the text, line breaks kept | `presence: true` |
 | `rich_text` | `text` | `text_area`, 6 rows | plain text, HTML escaped | `presence: true` |
 | `integer` | `integer` | `number_field`, `step: 1` | the number | `numericality` with `only_integer` and the 32-bit range, also on an optional Field |
@@ -112,8 +114,67 @@ Form controls fix some values that an optional Field could otherwise hold:
 
 - **An optional `boolean`** is a check box, so a submitted form stores `false`, never `nil`.
 - **An optional `time_zone`** select has no blank option, so a submitted form always stores a zone.
-- **An optional text Field without `blank_to_null`** stores `""` when the input is left empty, not `nil`. An
-  `is_null` Predicate does not match those records. Add `["trim", "blank_to_null"]` to optional text and URLs.
+- **An optional `short_text`, `long_text`, `email`, or `url` Field** stores `""` for an empty input without
+  `blank_to_null`. An `is_null` Predicate misses those records. Add `["trim", "blank_to_null"]` when a blank
+  should mean absence. The `rich_text` type takes no Plan normalization.
+
+### Contact email addresses
+
+Use `email` for one address, such as a directory contact's `address`. A Scaffold uses an email input, and
+Rails checks the address against the HTML email syntax after any authored normalization. Use
+`["trim", "blank_to_null"]` for an optional address that can be cleared to null. Use `case_insensitive`
+comparison when matching should ignore case, `downcase` when storage should be lowercase, and an Entity
+[uniqueness Validation](validations.md#uniqueness) when the address must be unique within a group or across
+all records.
+
+Define sign-in addresses under [Accounts](accounts.md). Public Account signup omits contact email Fields.
+Keep requirements for sending, invitations, or address ownership checks in the applicable Plan features
+or [implementation notes](../modeling-guide.md#retain-implementation-requirements) when the Plan has no words for them.
+The email format check only checks syntax.
+
+For an optional address with `["trim", "blank_to_null"]` in the form inputs:
+
+```ruby
+# app/models/directory_contact.rb
+validates :address, format: {with: URI::MailTo::EMAIL_REGEXP}, allow_nil: true
+```
+
+```erb
+<%# app/views/directory_contacts/_form.html.erb %>
+<%= form.email_field :address, autocomplete: "email", class: "input w-full", aria: %>
+```
+
+### Slug link names
+
+Use `slug` for a link name a person chooses, such as `larkfield-goods`. It accepts one or more groups of
+lowercase ASCII letters and digits separated by single hyphens. Scaffold text inputs turn off automatic
+capitalization, autocorrection, and spellchecking. Public Account signup omits the Field. Add `trim` and
+`downcase` when people can enter surrounding space or uppercase. Add `blank_to_null` when someone may leave
+the form input empty.
+An empty input submits `""` and fails the slug format check until `blank_to_null` turns it into `nil`.
+
+Ask whether the link name is required, whether it can change, and within which records it must be unique.
+Use `immutable` for a write-once name, and include it in create inputs. Add an Entity uniqueness Validation
+if the name identifies one record and a length Validation if the app has a length limit.
+
+For a required, immutable link name with a unique value and a maximum of 30 characters:
+
+```ruby
+# app/models/merchant.rb
+attr_readonly :link_name
+validates :link_name, presence: true
+validates :link_name, format: {with: /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/}, allow_nil: true
+validates :link_name, length: {maximum: 30, allow_nil: true}
+validates :link_name, uniqueness: true
+```
+
+```erb
+<%# app/views/merchants/_new_form.html.erb %>
+<%= form.text_field :link_name, autocapitalize: "none", autocorrect: "off", spellcheck: false, required: true, class: "input w-full", aria:, maxlength: 30 %>
+```
+
+Generated Scaffolds use record UUIDs in links. For a custom storefront at `/shops/larkfield-goods`,
+keep the route and page requirements in [implementation notes](../modeling-guide.md#retain-implementation-requirements).
 
 ### Text cleanup and case-insensitive text
 
@@ -121,7 +182,8 @@ Form controls fix some values that an optional Field could otherwise hold:
 
 - `trim` and `collapse_whitespace` cannot be combined (`foundation_plan.schema.not`).
 - `blank_to_null` comes after `trim` or `collapse_whitespace` (`foundation_plan.schema.not`).
-- `short_text` and `long_text` take all four. A `url` takes only `trim` and `blank_to_null`. Other types take none
+- `email`, `short_text`, and `long_text` take all four. A `slug` takes `trim`, `downcase`, and `blank_to_null`. A `url`
+  takes only `trim` and `blank_to_null`. Other types take none
   (`foundation_plan.schema.enum`).
 
 | Plan | Generates |
@@ -159,7 +221,9 @@ stub raises, so the whole page fails. For a rule no Expression can say, write an
 | Type | Predicate | Ordering | Field Validation | Example record value |
 | --- | --- | --- | --- | --- |
 | `short_text` | `equals`, `not_equals`, `in`; `contains`, `starts_with`, `ends_with` are stubs | required Field only | `length`; `format`; `comparison` and `exclusion` are stubs | a string |
+| `email` | as `short_text` | required Field only | `length`; `format`; `comparison` and `exclusion` are stubs | an email address |
 | `long_text` | as `short_text` | required Field only | `length`; `format`, `comparison`, and `exclusion` are stubs | a string |
+| `slug` | as `short_text` | required Field only | `length`, `presence`, `absence` | a link name in the slug format |
 | `rich_text` | rejected (`foundation_plan.expression.field_not_queryable`) | stub | `presence` or `absence` only | a string |
 | `integer` | `equals`, `not_equals`, `in`, `less_than` and the other ordered operators | required Field only | `comparison` with a literal; `exclusion` is a stub | a JSON integer from -2147483648 to 2147483647 |
 | `decimal` | as `integer`; literals are decimal strings | required Field only | `comparison` with a literal | a decimal string |
@@ -196,6 +260,8 @@ The same literal formats apply in Predicates, Validations, and example records.
 - **`datetime`** takes ISO 8601 with `Z` or an offset. `"2026-11-20"` and `"2026-11-20T09:30:00"` are dropped from
   example records.
 - **`boolean`** takes `true` or `false`; `"true"` is rejected.
+- **`email` and `slug`** example records take an address or link name in its accepted spelling, unchanged by
+  any authored normalizations.
 
 ## Full example
 
@@ -347,6 +413,10 @@ Member.find_or_create_by!(handle: "ada", joined_on: Date.iso8601("2026-03-01"), 
 | [Example record](development-data.md) | `{"field": "member.visits", "value": {"kind": "literal", "value": 12}}` | `find_or_create_by!(…, visits: 12)`; dates and times go through `Date.iso8601` and `Time.iso8601`, decimals through `BigDecimal`. An optional Field may be left out of a record. Example records sit in `application.development_data`, beside `entities`. |
 
 ## Not generated
+
+- **Custom slug behavior.** The app gets a stored link name with a format check. Keep requests to suggest a value,
+  derive it from another Field, route by it, or redirect an old link in implementation notes. Build these after
+  Compile along with the custom page and its access rules.
 
 - **Text search.** `contains`, `starts_with`, and `ends_with` compile to a scope that raises
   (`foundation_plan.gap.predicate.not_generated`). A fixed filter, such as "title mentions urgent", still goes in

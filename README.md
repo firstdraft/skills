@@ -1,7 +1,7 @@
 # First Draft Skills
 
 The First Draft plugin bundles the Skills and CLI for Claude Code and Codex. For a new app, the agent reads your
-idea and materials, sketches the main screens and revises them with you alongside a working
+idea and materials, designs the main screens and revises them with you alongside a working
 [Foundation Plan](https://firstdraft.github.io/firstdraft/). After Compile it uses the selected source in Rails.
 
 [Release compatibility](release/compatibility.json) names the CLI, Service API, and Foundation Plan format that this
@@ -27,7 +27,7 @@ app; for an earlier one worth keeping, give its agent the prompt under
 
 - the portable create-full-stack-app Skill and its task routing;
 - deferred UI extension and consistency-review Skill auditions;
-- beginner-to-machine-reference authoring guidance for Foundation Plan 0.24;
+- beginner-to-machine-reference authoring guidance for Foundation Plan 0.25;
 - the exact schema, one reference page per Plan capability, and review checklists packaged with the Skill;
 - behavioral evaluations for agent workflow changes;
 - shared Claude/Codex plugin assembly around the canonical Skills and reviewed CLI package; and
@@ -44,9 +44,9 @@ behavior. This repository teaches an agent how to use those contracts without cr
 | Understand the installed workflow | [Skill entrypoint](skills/create-full-stack-app/SKILL.md) |
 | Continue or review an app's UI | The app's `UI.md` and shared components; [UI Skill status](#ui-continuation) |
 | Review improvements for an existing app or workflow | [First Draft changelog](CHANGELOG.md) |
-| Change Plan authoring guidance | [Skill entrypoint](skills/create-full-stack-app/SKILL.md), then [interview guide](skills/create-full-stack-app/references/interview.md), [sketch review](skills/create-full-stack-app/references/sketch-review.md), or [modeling guide](skills/create-full-stack-app/references/modeling-guide.md) |
+| Change Plan authoring guidance | [Skill entrypoint](skills/create-full-stack-app/SKILL.md), then [interview guide](skills/create-full-stack-app/references/interview.md), [screen review](skills/create-full-stack-app/references/screen-review.md), or [modeling guide](skills/create-full-stack-app/references/modeling-guide.md) |
 | Check current Foundation Plan capability | The [index of Plan reference pages](skills/create-full-stack-app/SKILL.md#load-references-only-when-needed), one per capability |
-| Inspect exact Plan structure | [Bundled schema](skills/create-full-stack-app/references/foundation-plan-0.24.schema.json) |
+| Inspect exact Plan structure | [Bundled schema](skills/create-full-stack-app/references/foundation-plan-0.25.schema.json) |
 | Add or run behavioral evaluations | [Evaluation guide](evals/README.md) |
 | Prepare or publish a release | [Release runbook](RELEASING.md) |
 | Commit, review, or land a change | [Contributing guide](CONTRIBUTING.md) |

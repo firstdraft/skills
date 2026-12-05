@@ -1,0 +1,83 @@
+{
+  "format": "firstdraft.foundation-plan/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails/2026-12-04"
+  },
+  "application": {
+    "key": "member_registry",
+    "name": "Member Registry",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a1cb96-b9bf-715e-a7dc-ba74e66076d9",
+        "key": "user",
+        "name": "User",
+        "primary_descriptor": {
+          "field": "user.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a1cb96-b9bf-715e-a7dc-ba750f14b1d0",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22579-0eed-77a8-a469-3d521eaf87a0",
+            "key": "contact_address",
+            "name": "Contact address",
+            "type": "email",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22579-0eee-7066-a944-abb9de840c62",
+            "key": "link_name",
+            "name": "Link name",
+            "type": "slug",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22579-0eee-71c6-b80e-d93abfd3c2bd",
+            "key": "directory_key",
+            "name": "Directory key",
+            "type": "slug",
+            "required": true,
+            "default": {
+              "kind": "literal",
+              "value": "unlisted"
+            }
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "name": "Email"
+            }
+          ],
+          "sign_in_methods": [
+            {
+              "kind": "password"
+            }
+          ],
+          "registration": {
+            "mode": "self_service",
+            "inputs": [
+              {
+                "field": "user.name",
+                "required": true
+              },
+              {
+                "field": "user.link_name",
+                "required": true
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

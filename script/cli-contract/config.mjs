@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 
-export const cliRevision = "3fc1e6b30157869f904520ff3792b5e90bd592ea";
+export const cliRevision = "3230449122633a779a3437148b4c468f93a6d62b";
 export const cliRuntimeSha256 =
-  "bad860174333913e454c10d83ce128cbbcad175996a45383a7acda480c989bcf";
+  "5d0f1aa699fc393069b6010befdfa290943ff768119c122ecbc52ef21837edd4";
 export const cliPackageName = "@firstdraft.com/cli";
-export const cliPackageVersion = "0.12.2";
+export const cliPackageVersion = "0.13.0";
 
 // What `firstdraft start` prints for production with no saved login and no token: it makes no request. The lines
 // come from the pinned CLI's src/agent-sentences.js, and the diagnostics reference quotes them.
@@ -40,12 +40,12 @@ export const [foundationPlanFormat] = JSON.parse(
   readFileSync(new URL("../../release/compatibility.json", import.meta.url), "utf8"),
 ).requires.foundation_plan_formats;
 export const analyzerRelease =
-  "foundation-plan-rails/application-2026-11-25-application-mail";
+  "foundation-plan-rails/application-2026-12-05-plan-identity";
 export const compilerRelease =
-  "foundation-plan-rails/compiler-application-2026-11-28-reviewed-screens";
+  "foundation-plan-rails/compiler-application-2026-12-05-plan-identity";
 export const compilationTarget = {
   id: "rails",
-  profile: "rails-sketch/2026-11",
+  profile: "rails/2026-12-04",
 };
 export const artifactMediaType =
   "application/vnd.firstdraft.compilation-artifact+json";
@@ -76,7 +76,7 @@ export const packedFileAllowlist = [
   "src/commands/plan-setup.js",
   "src/commands/plan-status.js",
   "src/commands/report.js",
-  "src/commands/sketches.js",
+  "src/commands/screens.js",
   "src/commands/start.js",
   "src/compilation-artifact.js",
   "src/credentials.js",
@@ -86,8 +86,8 @@ export const packedFileAllowlist = [
   "src/plan-state.js",
   "src/review-theme.js",
   "src/root-output.js",
+  "src/screen-sources.js",
   "src/service-client.js",
-  "src/sketch-sources.js",
   "src/uuid-v7.js",
   "src/version.js",
 ];

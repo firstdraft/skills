@@ -1,12 +1,12 @@
 ---
 name: "create-full-stack-app"
-description: "Use when someone asks for help making or planning an app or game, even one First Draft may not fit. Experimental: researches whether the idea is possible and how similar things are built, sketches the screens with the user, then uses First Draft where it helps: Foundation Plans, analysis, and bounded Rails/iPhone/Android Compile for records, people, permissions, lists, and forms. Says early when First Draft won't cover the core, and what will."
+description: "Use when someone asks for help making or planning an app or game, even one First Draft may not fit. Experimental: researches whether the idea is possible and how similar things are built, designs the screens with the user, then uses First Draft where it helps: Foundation Plans, analysis, and bounded Rails/iPhone/Android Compile for records, people, permissions, lists, and forms. Says early when First Draft won't cover the core, and what will."
 license: "MIT"
 ---
 
 # Create a Full-Stack App with First Draft
 
-For a new hosted app with screens, share the Project URL. Sketch the screens together and publish them with a
+For a new hosted app with screens, share the Project URL. Design the screens together and publish them with a
 working Foundation Plan. Refine both until the owner is ready to Compile.
 Develop locally. A Codespace, GitHub repository, and native preview are optional outside the workshop.
 
@@ -28,7 +28,7 @@ explicit handoff. Follow [writing notes](references/modeling-guide.md#retain-imp
 
 ## Current boundary
 
-Targets plugin 0.12.4, CLI 0.12.2, Plan 0.24 and API 0.10.x. Publishing live screens requires API 0.10.2 or a later patch on that line.
+Targets plugin 0.13.0, CLI 0.13.0, API 0.11.x, and Plan 0.25.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
@@ -48,7 +48,7 @@ Plan and records:
 - [Plan structure](references/plan/plan-structure.md): root and Application keys, `mail`, external requirements,
   names, paths, omission. Open first.
 - [Entities](references/plan/entities.md): `key`, `name`, `primary_descriptor`, `icon`; adding or naming a record type.
-- [Fields](references/plan/fields.md): shared Field keys; text, number, date, URL, and zone types; any stored value.
+- [Fields](references/plan/fields.md): shared Field keys; text, numbers, dates, contact email, link names, URLs, and time zones.
 - [Defaults](references/plan/defaults.md): `default` on a Field or Reference; a value a new record starts with.
 - [Validations](references/plan/validations.md): length, format, ranges, uniqueness, `owner`; rules a record must pass.
 
@@ -86,7 +86,7 @@ People, access, and the app:
 - [Development data](references/plan/development-data.md): `development_data`, demo Accounts; preview samples.
 - [Reference data](references/plan/reference-data.md): `reference_data`; fixed records in every environment.
 
-For a new app, follow the [interview](references/interview.md) and use [sketch review](references/sketch-review.md)
+For a new app, follow the [interview](references/interview.md) and use [screen review](references/screen-review.md)
 to make and revise the screens. Use the [modeling guide](references/modeling-guide.md) when drafting the Plan and
 [reconciling the candidate](references/modeling-guide.md#prepare-the-pre-compile-semantic-read-back).
 
@@ -100,7 +100,7 @@ For CLI work:
   read [ambiguous mutations](references/diagnostics-and-recovery.md#ambiguous-mutations) only when the named error
   requires it.
 
-The bundled [JSON Schema](references/foundation-plan-0.24.schema.json) is reference data, not prose: never read it
+The bundled [JSON Schema](references/foundation-plan-0.25.schema.json) is reference data, not prose: never read it
 end to end; for a question the pages leave open, read only the definition of the exact property or `$defs` name.
 `plan push` validates the Plan, so install nothing and add no local validation.
 
@@ -130,7 +130,7 @@ It prints one fact per line. Run each command its lines name, as printed, throug
 - Anything else, such as `Not logged in: First Draft did not accept <variable>. ...`, `update_required`, or the
   helper's `First Draft CLI is unavailable:`: tell the user what it says.
 
-While login is pending, continue the interview and draw local screens. For a new hosted review, reserve the
+While login is pending, continue the interview and design local screens. For a new hosted review, reserve the
 Project after readiness and before running `plan init`. Never call First Draft's HTTP API yourself.
 
 You may start the [login](references/diagnostics-and-recovery.md#log-in-for-the-user): run
@@ -170,13 +170,13 @@ firstdraft_cli generate application-key --name "<name>"
 If initialization fails, follow its stable error and preserve any partial `.firstdraft/` directory. If
 the Plan already exists, read it, resume its Project and subject identities, and do not reinitialize.
 Inspect private state only for a check the reference names, such as `api_url` for `start`. A Plan whose
-`target.profile` is not `rails-sketch/2026-11` belongs to a retired profile; follow
+`target.profile` is not `rails/2026-12-04` belongs to a retired profile; follow
 [retired target profile](references/diagnostics-and-recovery.md#retired-target-profile) instead of pushing it.
 
 ## Interview and author incrementally
 
 Follow the [interview](references/interview.md#interview-flow). For a new app with a UI, publish
-[sketches](references/sketch-review.md) and a working Plan together, using the same examples. Refine both
+[screens](references/screen-review.md) and a working Plan together, using the same examples. Refine both
 in chat. Explain custom work from matching analysis.
 
 Resume existing work in the same planning folder. A Project started with `plan init` can add hosted Screens after
@@ -208,7 +208,7 @@ receive UUIDs.
 
 ## Submit snapshots and use diagnostics
 
-For hosted sketches, use `firstdraft_cli sketches publish`. For Plan-only work, follow
+For hosted screens, use `firstdraft_cli screens publish`. For Plan-only work, follow
 [Push and analysis](references/diagnostics-and-recovery.md#push-and-analysis):
 
 ```sh
@@ -256,7 +256,7 @@ without checking with me". Delegating decisions, as with "make the rest of the d
 End the read-back with the pinned URL of the published review the owner is approving. For a Plan-only Project, give
 `<service-origin>/projects/<project-id>` using the selected origin and the ID from `plan push`.
 Point out the diagram of records, fields and links, and the relevant available views of sample data, access,
-decisions and gaps. On a local-only walkthrough, link the selected local sketch. If the user already said not
+decisions and gaps. On a local-only walkthrough, link the selected local screens. If the user already said not
 to wait, Compile in the same turn. Otherwise ask what they would change and stop. Do not prompt for a go-ahead
 or require a digest echo or gap-acknowledgment field. When
 a go-ahead comes from a user who has not said they looked at the page, remind them once that it is there and what
@@ -353,7 +353,7 @@ until one says reports are off.
    that no generated page performs, such as sending a reminder. Also say what its "What you supply" section
    asks of them.
 3. Write every item and fill in its placeholder examples. If the interview selected screens, integrate their
-   [markup and layout CSS](references/sketch-review.md#use-the-selected-source-in-the-working-app) with the app’s real records, forms and policies. Keep the
+   [markup and layout CSS](references/screen-review.md#use-the-selected-source-in-the-working-app) with the app’s real records, forms and policies. Keep the
    generated guarantees, run the specs, and report completed items.
 4. [Verify the first working preview](references/diagnostics-and-recovery.md#verify-the-first-preview) against the
    selected screens and reviewed journeys before inviting the user to try it.

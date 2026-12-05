@@ -9,7 +9,7 @@ import { canonicalPluginSkillNames } from "../script/claude-plugin-boundaries.mj
 import { foundationPlanFormat } from "../script/cli-contract/config.mjs";
 
 const schema = JSON.parse(await readFile(
-  new URL("../skills/create-full-stack-app/references/foundation-plan-0.24.schema.json", import.meta.url),
+  new URL("../skills/create-full-stack-app/references/foundation-plan-0.25.schema.json", import.meta.url),
   "utf8",
 ));
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
@@ -98,12 +98,14 @@ test("the bundled Plan contract replaces the previous input identity", () => {
   const validatePlan = ajv.getSchema(schema.$id);
   const plan = {
     format: foundationPlanFormat,
-    target: { id: "rails", profile: "rails-sketch/2026-11" },
+    target: { id: "rails", profile: "rails/2026-12-04" },
     application: { key: "theme_app", name: "Theme App", native: {}, delivery: {}, entities: [], appearance: { theme: "toggle" } },
   };
   assert(validatePlan(plan));
-  assert(!validatePlan({ ...plan, format: "firstdraft.foundation-plan.sketch/0.22" }));
+  assert(!validatePlan({ ...plan, format: "firstdraft.foundation-plan.sketch/0.24" }));
+  assert(!validatePlan({ ...plan, format: "firstdraft.foundation-plan.sketch/0.25" }));
   assert(!validatePlan({ ...plan, target: { id: "rails", profile: "rails-sketch/2026-09" } }));
+  assert(!validatePlan({ ...plan, target: { id: "rails", profile: "rails-sketch/2026-11" } }));
 });
 
 test("bookmark assets need no Plan choice and the replaced PWA key is rejected", () => {

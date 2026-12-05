@@ -1,8 +1,8 @@
 {
-  "format": "firstdraft.foundation-plan.sketch/0.24",
+  "format": "firstdraft.foundation-plan/0.25",
   "target": {
     "id": "rails",
-    "profile": "rails-sketch/2026-11"
+    "profile": "rails/2026-12-04"
   },
   "application": {
     "key": "invites",
@@ -22,7 +22,7 @@
             "subject_uuid": "01a1cbb1-d6ec-7089-b0f0-3284a9608618",
             "key": "email",
             "name": "Email",
-            "type": "short_text",
+            "type": "email",
             "required": true
           },
           {

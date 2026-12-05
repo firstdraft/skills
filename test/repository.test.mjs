@@ -46,7 +46,7 @@ const reviewedFixtureCompilerRelease =
   "foundation-plan-rails/compiler-application-2026-08-28-reviewed-realization";
 // The bundled Plan schema is a byte-for-byte copy of the service's schema. This constant is its only digest record:
 // the service's release check reads it here by name, so keep the name and the one-line string.
-const foundationPlanSchemaDigest = "64ab996f933e90254edc9d697d6a090a8cfa1109976b62824260e08c1bfb8072";
+const foundationPlanSchemaDigest = "df2285bd5ac2bd8c196cfe33819606659b66910fbec375a5a9383aaa22a7ed23";
 const prettyJsonSha256 = (value) =>
   createHash("sha256")
     .update(`${JSON.stringify(value, null, 2)}\n`)
@@ -56,10 +56,12 @@ const supportedScalarFieldTypes = [
   "date",
   "datetime",
   "decimal",
+  "email",
   "integer",
   "language_code",
   "long_text",
   "short_text",
+  "slug",
   "time_zone",
   "url",
 ];
@@ -153,6 +155,16 @@ test("Claude Code imports the shared agent instructions", async () => {
 const promotionRetirement = "npm promotion was retired on 2026-09-22; releases publish directly to latest";
 const retiredTerms = [
   {
+    pattern: /\bsketches publish\b|\b(?:invalid_)?sketch_(?:review_\w+|review|quota_reached)\b|(?<![\w.-])sketches\//g,
+    successor: "screens publish, the screen_* error codes, and screens/",
+    reason: "the hosted review's CLI command, error codes and source folder became Screens with Plan 0.25",
+  },
+  {
+    pattern: /\bdata-sketch-(?:key|label)\b/g,
+    successor: "data-screen-key and data-screen-label",
+    reason: "element keys and labels are named for the screens they mark",
+  },
+  {
     pattern: /\bunpromoted\b/gi,
     successor: "unpublished",
     reason: promotionRetirement,
@@ -212,6 +224,11 @@ const retiredTerms = [
     pattern: /\bnpm install -g firstdraft(?!\.?[\w/-])/gi,
     successor: "npm install -g @firstdraft.com/cli",
     reason: "npm rejected the unscoped name, so the CLI publishes as @firstdraft.com/cli",
+  },
+  {
+    pattern: /\bfoundation-plan\.sketch\//g,
+    successor: "the format as release/compatibility.json spells it, such as firstdraft.foundation-plan/0.25",
+    reason: "Plan 0.25 dropped \"sketch\" from the format identity",
   },
 ];
 
@@ -1117,7 +1134,7 @@ test("the no-validator eval relies on plan push for validation", async () => {
   assertExpectation(withoutValidator, "without opening the complete bundled schema");
   assertExpectation(
     withoutValidator,
-    "generate uuid --count 11",
+    "generate uuid --count 13",
     "Skill resolver",
     "exactly once",
   );
@@ -1135,7 +1152,7 @@ test("the no-validator eval relies on plan push for validation", async () => {
 test("eval Plans and the groups page fragments validate against the bundled exact schema", async () => {
   const skillDirectory = path.join(skillsDirectory, "create-full-stack-app");
   const schemaSource = await readFile(
-    path.join(skillDirectory, "references", "foundation-plan-0.24.schema.json"),
+    path.join(skillDirectory, "references", "foundation-plan-0.25.schema.json"),
     "utf8",
   );
   assert.equal(
@@ -2012,6 +2029,12 @@ test("analysis evals preserve fixture identity and recovery expectations", async
     ),
   );
   assert.equal(applicationIntentValid.analysis.status, "valid");
+  assert(
+    applicationIntent.expectations.some((expectation) =>
+      expectation.includes(applicationIntentValid.analysis.analyzer_release),
+    ),
+    "application-intent eval must expect its attached analyzer release",
+  );
   assert.deepEqual(applicationIntentValid.analysis.diagnostics, []);
   assert.equal(
     applicationIntentValid.analysis.gap_set_sha256,
@@ -2833,11 +2856,11 @@ async function checkSkill(skillName) {
   if (skillName === "create-full-stack-app") {
     assert.equal(
       shortDescription,
-      "Sketch the app, review its Plan, and compile",
+      "Design the app’s screens, review its Plan, and compile",
     );
     assert.equal(
       defaultPrompt,
-      `Use $${skillName} to sketch my app with me, keep the screens and Foundation Plan in sync as we revise them, and show me what to review before Compile.`,
+      `Use $${skillName} to design my app’s screens with me, keep the screens and Foundation Plan in sync as we revise them, and show me what to review before Compile.`,
     );
   }
 }
@@ -3001,7 +3024,7 @@ function currentIdentities(compatibility, catalogVersion) {
   const cliExact = cli.find(({ operator }) => operator === "=");
   assert(apiFloor && cliExact, "release/compatibility.json must name an API floor and an exact CLI");
   const plans = compatibility.requires.foundation_plan_formats.map((format) => {
-    const match = format.match(/^firstdraft\.foundation-plan\.sketch\/(\d+\.\d+)$/);
+    const match = format.match(/^firstdraft\.foundation-plan\/(\d+\.\d+)$/);
     assert(match, `release/compatibility.json has an unrecognized Plan format: ${format}`);
     return parseVersion(match[1]);
   });
@@ -3130,7 +3153,7 @@ function identityKind(tagPrefix, before) {
     ["plugin", /(?:@firstdraft\.com\/claude-code@|claude-|\b(?:plugin|Skills?)(?: version)? `?)$/i],
     ["cli", /(?:@firstdraft\.com\/cli@|\bCLI(?: version)? `?)$/],
     ["api", /\bAPI(?: contract)?(?: version)? `?$/],
-    ["plan", /(?:sketch\/|\bPlan(?: format)?(?: version)? `?)$/],
+    ["plan", /(?:foundation-plan\/|\bPlan(?: format)?(?: version)? `?)$/],
   ];
   for (const [kind, pattern] of labels) {
     const label = before.match(pattern)?.[0];
@@ -3179,7 +3202,7 @@ function identityHits(unit, identities) {
       });
     }
   }
-  for (const [profile] of unit.text.matchAll(/\brails-sketch\/[\w-]*\w/g)) {
+  for (const [profile] of unit.text.matchAll(/\brails(?:-sketch)?\/\d{4}-\d{2}[\w.-]*\w/g)) {
     if (profile === identities.profile) continue;
 
     hits.push({
