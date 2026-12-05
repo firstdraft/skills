@@ -94,14 +94,19 @@ choice lives in the browser's `localStorage`; no Account column stores it.
 | `tint_color` | no | a color, below | iOS: the system accent; Android: `#1565C0` light, `#90CAF9` dark | Native only: iOS `AccentColor` asset, set as the window's tint (native bars, tabs, and buttons); Android `foundation_accent`, used as Material `colorPrimary`. Links and buttons inside the web pages keep the website's colors. |
 | `background_color` | no | a color, below | white light, black dark | Native only: iOS `FoundationBackground` asset; Android `foundation_background`, used as `colorSurface` and window background. It fills the launch screen, the window, and the web view behind the page. Each web page paints its own `--background` over it, so it shows while a page loads, at overscroll, and on native screens. |
 
-For primary buttons, this complete `web_theme` value changes one color in each mode:
+This `web_theme` sets the primary button colors and gives reading content a wider measure and serif headings.
 
 ```json
 {
   "overrides": {
     "light": { "--primary": "#165949" },
     "dark": { "--primary": "#9bd6b7" },
-    "shared": {}
+    "shared": {},
+    "prose": {
+      "size": "lg",
+      "measure": "75ch",
+      "fonts": { "body": "var(--font-sans)", "headings": "var(--font-serif)" }
+    }
   }
 }
 ```

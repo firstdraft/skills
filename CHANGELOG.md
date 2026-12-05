@@ -123,6 +123,11 @@ describes: set the format to `firstdraft.foundation-plan/0.25` and keep every su
 Plan with its screens using `screens publish`, or use `plan push` for a Plan-only Project. Review the new candidate
 before compiling.
 
+If the Plan used `web_theme.overrides.prose`, keep its `size` and remove `palette`, `wide`, `colors`, and
+`modifiers`. Reading text and links now take their colors from the web theme. Use `measure` for a reading width
+of `55ch`, `65ch`, or `75ch`, and `fonts.body` or `fonts.headings` for reading fonts. Review the result with
+the owner. See [Appearance](skills/create-full-stack-app/references/plan/appearance.md).
+
 The hosted review is called Screens throughout. `sketches publish` is now `screens publish`, screen sources live in
 `screens/` instead of `sketches/`, and the review's error codes begin with `screen_` instead of `sketch_`, such as
 `screen_review_conflict`. In an in-progress planning folder, rename `sketches/` to `screens/` before publishing,
