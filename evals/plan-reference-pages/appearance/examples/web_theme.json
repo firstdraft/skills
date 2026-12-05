@@ -66,6 +66,14 @@
           },
           "shared": {
             "--radius": "8px"
+          },
+          "prose": {
+            "size": "lg",
+            "measure": "75ch",
+            "fonts": {
+              "body": "var(--font-sans)",
+              "headings": "var(--font-serif)"
+            }
           }
         }
       }

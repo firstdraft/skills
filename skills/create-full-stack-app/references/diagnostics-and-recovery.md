@@ -298,8 +298,10 @@ cannot fix this. With the user's agreement, start a new Project for the same Pla
    [fork after a `412`](#ambiguous-mutations) does. For hosted Screens, run `project start` with that origin and
    share its new Project URL. Run `plan init` with the old Plan's `application.name` and `application.key`.
    The new Project's empty Plan targets `rails/2026-12-04`.
-3. Replace the new empty Plan with the old Plan, changing only `target.profile` to `rails/2026-12-04` and, if the
-   old Plan names an earlier format, `format` to the new empty Plan's. Keep every subject UUID.
+3. Copy the old Plan's content into the new Plan, keeping the new `target.profile` and `format` and every
+   existing subject UUID. If the Plan used `web_theme.overrides.prose`, keep its `size`, remove `palette`,
+   `wide`, `colors`, and `modifiers`, and review the desired width and fonts with the owner. Reading colors
+   come from the theme. [Appearance](plan/appearance.md) shows the current settings.
 4. For hosted Screens, bring the screen files into `screens/`, use `data-screen-key` and `data-screen-label`,
    and run `screens publish`. For a Plan-only Project, run `plan push` with the origin selected above. Read the matching
    analysis and GapSet, address any diagnostics, and obtain approval before Compile. For Screens, use the new
