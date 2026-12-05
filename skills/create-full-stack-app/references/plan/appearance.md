@@ -109,8 +109,9 @@ For primary buttons, this complete `web_theme` value changes one color in each m
 Compile writes the light and dark values into `app/assets/stylesheets/theme.css`. Each color override is a
 six-digit hexadecimal value. Ordinary generated `.text-link` anchors inherit their
 surrounding text color and use a muted hover color. To give those links their own brand color, update the
-`.text-link` rule in `app/assets/stylesheets/application.tailwind.css` after Compile. A prose link can use the
-separate prose color settings.
+`.text-link` rule in `app/assets/stylesheets/application.tailwind.css` after Compile. Reading text and links use the
+theme's color tokens. Use `web_theme.overrides.prose` to set the reading size, width (`55ch`, `65ch`, or `75ch`),
+and body or heading fonts.
 
 A native color is one of:
 

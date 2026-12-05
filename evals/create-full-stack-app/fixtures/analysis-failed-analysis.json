@@ -7,8 +7,8 @@
     "id": "01900000-0000-7000-8000-000000000902",
     "graph_version": 1,
     "head_source_sha256": "651bbcac0023d5714d12e53de74e452be481bd7caf93a31df017ace110f52035",
-    "analyzer_release": "foundation-plan-rails/application-2026-12-04-email-and-slug-fields",
-    "compiler_release": "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields",
+    "analyzer_release": "foundation-plan-rails/application-2026-12-05-plan-identity",
+    "compiler_release": "foundation-plan-rails/compiler-application-2026-12-05-plan-identity",
     "target": {
       "id": "rails",
       "profile": "rails/2026-12-04"
