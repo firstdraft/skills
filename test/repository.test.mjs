@@ -46,7 +46,7 @@ const reviewedFixtureCompilerRelease =
   "foundation-plan-rails/compiler-application-2026-08-28-reviewed-realization";
 // The bundled Plan schema is a byte-for-byte copy of the service's schema. This constant is its only digest record:
 // the service's release check reads it here by name, so keep the name and the one-line string.
-const foundationPlanSchemaDigest = "64b951e4f5365b12e489332e7006fa1ae82bd627dcb575214cab9ae05e301fd9";
+const foundationPlanSchemaDigest = "df2285bd5ac2bd8c196cfe33819606659b66910fbec375a5a9383aaa22a7ed23";
 const prettyJsonSha256 = (value) =>
   createHash("sha256")
     .update(`${JSON.stringify(value, null, 2)}\n`)

@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 
-export const cliRevision = "13f10e13689e7fbc6878532a2262d3671f65db26";
+export const cliRevision = "487744668a06e61b7c04112f523493d84b23e486";
 export const cliRuntimeSha256 =
-  "57442ecd903dbd5e8eea2eda49e46dd6dddb63a63c87a1c97a8e115922999c6a";
+  "5d0f1aa699fc393069b6010befdfa290943ff768119c122ecbc52ef21837edd4";
 export const cliPackageName = "@firstdraft.com/cli";
 export const cliPackageVersion = "0.13.0";
 
@@ -40,9 +40,9 @@ export const [foundationPlanFormat] = JSON.parse(
   readFileSync(new URL("../../release/compatibility.json", import.meta.url), "utf8"),
 ).requires.foundation_plan_formats;
 export const analyzerRelease =
-  "foundation-plan-rails/application-2026-12-04-email-and-slug-fields";
+  "foundation-plan-rails/application-2026-12-05-plan-identity";
 export const compilerRelease =
-  "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields";
+  "foundation-plan-rails/compiler-application-2026-12-05-plan-identity";
 export const compilationTarget = {
   id: "rails",
   profile: "rails/2026-12-04",
@@ -76,7 +76,7 @@ export const packedFileAllowlist = [
   "src/commands/plan-setup.js",
   "src/commands/plan-status.js",
   "src/commands/report.js",
-  "src/commands/sketches.js",
+  "src/commands/screens.js",
   "src/commands/start.js",
   "src/compilation-artifact.js",
   "src/credentials.js",
@@ -86,8 +86,8 @@ export const packedFileAllowlist = [
   "src/plan-state.js",
   "src/review-theme.js",
   "src/root-output.js",
+  "src/screen-sources.js",
   "src/service-client.js",
-  "src/sketch-sources.js",
   "src/uuid-v7.js",
   "src/version.js",
 ];
