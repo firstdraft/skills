@@ -301,13 +301,17 @@ does not request migration.
    ```
 
    Create the scratch directory first. Keep the working draft intact. Compare its edits since the base with edits
-   already published on another computer. For Screens, independently [fetch the base and latest reviews](screen-review.md#recover-published-sources).
+   already published on another computer. The command `plan migrate` returns this folder's bases in
+   `local_base`. For Screens, use its `review_id` to [fetch the base independently of the latest review](screen-review.md#recover-published-sources).
    A Plan push can advance the Plan base alone. Unknown bases, conflicting edits and removal of an explicit
    reading setting need the owner’s judgment before applying. A verified local copy can supply a missing base.
 3. When the requested continuation needs only a mechanical conversion, run
    `firstdraft_cli plan migrate --apply <preview-digest>` from that folder. After a lost response, repeat the
    same command with the saved digest. A stale preview or refusal needs a fresh read. Wait for active Analysis
-   or Compile to finish. Report a lasting refusal and preserve the original. Offer support if the owner wants
+   or Compile to finish. If a pending Screens publication blocks apply, verify its outcome first. For an older
+   CLI journal, fetch its named revision, compare the Plan and board with the current publication, and preserve the
+   journal until the outcome is known. See [CLI migration recovery](https://github.com/firstdraft/cli/blob/v0.13.2/docs/errors.md#plan-source-and-migration-recovery).
+   Report a lasting refusal and preserve the original. Offer support if the owner wants
    to keep the URL. A separate Project is their choice.
 4. When you have a conversion receipt, fetch its accepted bytes with
    `plan fetch --sha256 <converted-digest> --output <new-file>`. Fetch the current Head into another new file
@@ -324,8 +328,10 @@ does not request migration.
 
 If the owner chooses a new Project after a refused conversion, first reconcile the draft with the latest
 published Plan and all recoverable Screens. In the original folder, run `firstdraft_cli plan setup` without
-`--revision` to read the latest hosted `review.id`. Fetch that revision and the folder's own Screen base
-separately. Resolve missing files with the owner. Keep the original folder and Project available.
+`--revision` to read the latest hosted `review.id`. If the folder was reserved but never recorded a local
+publication, the signed-in Project’s Plan tab also names the revision in its **Download JSON** link.
+Fetch that revision and the folder's own verified Screen base separately. Resolve missing files with the owner.
+Keep the original folder and Project available.
 
 1. Keep the reconciled Plan and any Screen files in scratch. Open an empty directory for the new Project.
 2. Use the old Project's origin, reading only `api_url` from the original folder's state as the
@@ -343,9 +349,8 @@ separately. Resolve missing files with the owner. Keep the original folder and P
    analysis and GapSet, address any diagnostics, and obtain approval before Compile. For Screens, use the new
    revision ID.
 
-A Compile in the new Project does not upgrade an application generated under the earlier profile. From
-`.firstdraft/design/`, select an absent `--output` path, then bring what the user wants into the existing
-application through ordinary development.
+After the owner approves Compile, run it from the new Project’s planning folder with an absent `--output` path.
+Bring the changes the user wants into their existing application through ordinary development.
 
 ## Read Project Setup
 

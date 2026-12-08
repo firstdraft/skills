@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 
-export const cliRevision = "07f89fc149ca4723d8ebcf198532cd93cf6a972b";
+export const cliRevision = "8e6029dd878aa25737df54e7bbb4ca8d2ed8329c";
 export const cliRuntimeSha256 =
-  "645acbbd9c3c1d8f93c0b1785c86a043a847aa7b7b3d97c20e6bf1d84122bba9";
+  "168414f55f69eaf7366d2781c7e6d18b4a3ada2b76e2d596a903f9e086f96c03";
 export const cliPackageName = "@firstdraft.com/cli";
 export const cliPackageVersion = "0.13.2";
 

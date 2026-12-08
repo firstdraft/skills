@@ -96,9 +96,12 @@ The export contains the accepted `.firstdraft/foundation-plan.json` and the exac
 fonts and other assets sent with that revision. The CLI reconstructs `screens/board.json` from the published
 manifest. Compare its Screen entries and assets by value. The earlier board's JSON formatting was local.
 
-On `screen_review_conflict`, fetch the current review named in the response. Fetch the folder’s earlier review
-into a second new directory when it differs. The local Screen receipt can be named `sketch-review.json` in an
-older folder. The Plan has its own base, which can be newer than the Screens. Use
+On `screen_review_conflict`, fetch the current review named in the response. On API 0.11.2 or later in this line, run
+`firstdraft_cli plan migrate` and read `local_base.review_id` for this folder’s Screen base. This includes
+any reconciliation saved since its last publication. Fetch that ID into a second new directory when it differs.
+If the service refuses migration or predates the command, use the folder’s verified receipt for its last
+published Screens. If the base is unknown, preserve the draft and resolve it with the owner.
+The Plan has its own base, which can be newer than the Screens. Use
 [`plan fetch` for the current Head and Plan base](diagnostics-and-recovery.md#concurrent-replacement).
 Compare the snapshots with the working draft, including added or removed assets. Merge in scratch, check
 the saved theme selection, then bring the reconciled files into the original working folder. When publishing,
