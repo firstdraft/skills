@@ -114,8 +114,8 @@ the hosted writer PID in `.firstdraft-root-output/hosted-writer.pid`, and `.firs
 name it. After root
 adoption both are under `.firstdraft/design/.firstdraft/`. Inspect the Plan; never edit, print, paste, commit, or
 treat either file as agent-authored Plan content. Inspect only its `api_url`, when `start` needs a resumed Project's origin, when a
-persistent read-only status failure requires checking the pinned origin, or when a new Project after a `412` or a
-retired profile needs the old one.
+persistent read-only status failure requires checking the pinned origin, or when the owner chooses a separate
+Project on the same service.
 
 `plan init` only creates local files; it does not choose a server. New remote work defaults to production at
 `https://firstdraft.com`. For requested staging work, use the root flag before each remote command
@@ -322,9 +322,10 @@ does not request migration.
    A Plan-only push advances only the Plan base. A Screens publication covers both. Read the matching
    `plan status --wait` before Compile.
 
-For a new Project after a refused conversion, reconcile the draft with the latest published Plan and all
-recoverable Screens first. Resolve any missing files with the owner. Then use the following steps in a separate
-planning folder, keeping the original folder and Project available.
+If the owner chooses a new Project after a refused conversion, first reconcile the draft with the latest
+published Plan and all recoverable Screens. In the original folder, run `firstdraft_cli plan setup` without
+`--revision` to read the latest hosted `review.id`. Fetch that revision and the folder's own Screen base
+separately. Resolve missing files with the owner. Keep the original folder and Project available.
 
 1. Keep the reconciled Plan and any Screen files in scratch. Open an empty directory for the new Project.
 2. Use the old Project's origin, reading only `api_url` from the original folder's state as the
@@ -335,7 +336,9 @@ planning folder, keeping the original folder and Project available.
    existing subject UUID. If the Plan used `web_theme.overrides.prose`, keep its `size`, remove `palette`,
    `wide`, `colors`, and `modifiers`, and review the desired width and fonts with the owner. Reading colors
    come from the theme. [Appearance](plan/appearance.md) shows the current settings.
-4. For hosted Screens, bring the screen files into `screens/`, use `data-screen-key` and `data-screen-label`,
+4. For hosted Screens, check **Edit theme** on the original Project for pending choices. Carry those choices
+   into the reconciled Plan, resolving any overlap with local theme edits. The new Project reads its own
+   selection on publish. Bring the Screen files into `screens/`, use `data-screen-key` and `data-screen-label`,
    and run `screens publish`. For a Plan-only Project, run `plan push` with the origin selected above. Read the matching
    analysis and GapSet, address any diagnostics, and obtain approval before Compile. For Screens, use the new
    revision ID.
@@ -895,7 +898,7 @@ Project pushed. For a saved Project, [compare the current Plan and conditionally
 When another copy holds newer work, continue from that copy. If the owner chooses a separate Project, run
 the following in a new folder:
 `firstdraft_cli plan init --name "<application.name>" --application-key <application.key>` with the old Plan's values,
-copy the old `.firstdraft/foundation-plan.json` over the new one, and push from there to the old Project's origin. A new folder
+copy the reconciled Plan to the new `.firstdraft/foundation-plan.json`, and push from there to the old Project's origin. A new folder
 has no pinned origin, so its push goes to production unless you select the old one: read only `api_url` from the
 old `.firstdraft/state.json`, or use the origin the first push used when it saved none, and pass `--staging` for
 staging or the same `FIRSTDRAFT_API_URL` for a custom origin. Never manufacture an ETag or edit

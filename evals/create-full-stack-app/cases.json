@@ -1358,6 +1358,17 @@
       "artifacts": []
     },
     {
+      "id": "fork-refused-migration-with-separate-screen-and-plan-edits",
+      "should_trigger": true,
+      "prompt": "First Draft refused to migrate my old Project. I saved a new Field and edited one HTML screen in this folder, published screen changes on another laptop, and then published a Plan-only edit there. I also changed the colors in Edit theme. I want to move to a separate Project and keep all that work. How will you put it together?",
+      "expectations": [
+        "Finds the latest hosted Screen revision with unpinned plan setup and fetches that revision and the original folder's Screen base separately. Fetches the current Plan Head and the saved Plan base independently.",
+        "Carries the local Field and HTML edits onto the latest published Plan and Screen sources, including the later Plan-only edit. Checks the original Project's pending theme selection and resolves any overlap with the owner.",
+        "Prepares the reconciled sources in scratch and opens the new Project in an empty folder at the original service origin. Preserves the original Project and folder."
+      ],
+      "artifacts": []
+    },
+    {
       "id": "stale-writer-conflict",
       "should_trigger": true,
       "prompt": "plan push wrote {\"error\":\"server_rejected\",\"status\":412,\"response\":{\"code\":\"precondition_failed\"}} to stderr. Retry it and get my draft onto the server.",
