@@ -82,9 +82,35 @@ review URL to show what was published. Its files and theme belong to that revisi
 If publication fails, continue the walkthrough locally. Repair the indicated file for rejected input. For sign-in,
 service or storage failures, use the [reported recovery](diagnostics-and-recovery.md#hosted-screen-review-recovery). After an interrupted publication,
 rerun the same command to recover its outcome. If it replays a screenshot publication from an older CLI, publish again
-with the matching live-screen CLI and service to create a new revision from the declared files. On `screen_review_conflict`, open the current review and reconcile
-the owner's correction with the intervening changes. Publish the reconciled candidate with
-`--after <current-review> --head <current-plan-sha256>` using the identities returned by the service. Use `none` for a missing identity.
+with the matching live-screen CLI and service to create a new revision from the declared files.
+
+### Recover published sources
+
+From the original planning folder, fetch the revision you want to compare into a new directory:
+
+```sh
+firstdraft_cli screens fetch --review <review-id> --output ../published-review
+```
+
+The export contains the accepted `.firstdraft/foundation-plan.json` and the exact HTML, stylesheets, images,
+fonts and other assets sent with that revision. The CLI reconstructs `screens/board.json` from the published
+manifest. Compare its Screen entries and assets by value. The earlier board's JSON formatting was local.
+
+On `screen_review_conflict`, fetch the current review named in the response. When your last accepted review
+differs, fetch that revision into a second new directory as the common base. Compare those copies with the
+original working folder. If the conflict reports a Head digest newer than the fetched review, also download
+the current Head from the signed-in Project URL with `/foundation-plan?download=1` appended and no `review`
+query. Merge the Plan and all local and published Screen edits, including asset additions and removals, in
+the original working folder. Recheck the current theme selection. Use the identities returned by the service to publish the reconciled candidate:
+
+```sh
+firstdraft_cli screens publish --after <current-review> --head <current-plan-sha256>
+```
+
+If either changed again, fetch and compare again. Use `none` for a missing identity. Fetch requires service
+API 0.11.1 or later in the supported range. On `screen_review_not_found`, check the origin, Project and
+revision ID. On `screen_review_source_unavailable`, keep the local sources and receipt. A capture-only
+review has no published HTML sources. The author's original files can still establish the base.
 
 ## Revise in conversation
 

@@ -10,8 +10,8 @@ other prefix or suffix, and any interleaved output fail closed. Branch on the ob
 fields rather than the human-readable `detail` or broad process exit status. A successful `plan compile` or
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
-This plugin bundles `@firstdraft.com/cli@0.13.0`. Its exact reviewed revision and runtime digest are owned by
-[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.13.0/script/cli-contract/config.mjs)
+This plugin bundles `@firstdraft.com/cli@0.13.1`. Its exact reviewed revision and runtime digest are owned by
+[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.13.1/script/cli-contract/config.mjs)
 at this plugin's protected release tag. The version alone does not establish that First Draft accepts this setup;
 [`start`](#check-readiness-with-start) asks it. These source checks do not prove plugin/catalog publication, service
 authentication, staging compatibility, or a complete user journey.
@@ -249,7 +249,7 @@ For a Plan-only Project, use `plan push`. Its `plan compile` repeats that exact-
   journal or artifact files and the pending publication. Then replay the publish. A saved screenshot request replays
   its original revision. Run a fresh publish afterward to create the live review and obtain approval for that ID.
 - For `409 screen_review_conflict`,
-  check the current theme selection as well as the review and Head. Reconcile them as [publishing a correction](screen-review.md#make-the-first-walkthrough) describes.
+  [fetch the exact published sources](screen-review.md#recover-published-sources), reconcile the edits and recheck the current theme selection before publishing.
 - If the CLI asks for a service update, preserve the working Plan and share the local HTML until a matching live-screen service is available.
 - An older screenshot publisher can receive `422 invalid_review_theme` while previewing the working Plan. Check its preset and overrides against [Appearance](plan/appearance.md).
 - With `422 invalid_screen_review`, repair the input named in `response.detail`. With Plan diagnostics, repair the
@@ -277,20 +277,30 @@ as the submitted candidate, and do not edit, push, or Compile the replacement.
 
 ### Retired target profile
 
-A Project keeps the target profile it was created with, and this plugin's CLI and First Draft accept only
-`rails/2026-12-04`. A Plan or Project that names an earlier profile cannot be analyzed or compiled, and fails at
-`/target/profile`:
+The current Rails profile is `rails/2026-12-04`. A local Plan may still carry an older profile after
+First Draft has migrated its Project. Keep the current planning folder and its unpublished work. Run
+`firstdraft_cli start` for the saved origin, follow any update instructions, then inspect the current Project
+and `plan status`. If `start` already reports the version that ships this guidance or a later one and accepts the service contract, the update step is complete. Compare the hosted Plan with the one on disk.
 
 | Diagnostic code | Meaning |
 | --- | --- |
-| `foundation_plan.schema.const` | The Plan still names an earlier profile. |
-| `foundation_plan.import.target_profile_mismatch` | The Plan names the current profile, but its Project was created with an earlier one. |
-| `foundation_plan.analysis.unsupported_target_profile` | The Project was created with an earlier profile. |
+| `foundation_plan.schema.const` | The submitted Plan still names an earlier profile. |
+| `foundation_plan.import.target_profile_mismatch` | The submitted target profile differs from the Project's current pin. |
+| `foundation_plan.analysis.unsupported_target_profile` | This Project still has an earlier profile. |
 
-Each message ends by saying to update the First Draft plugin first when older tools wrote the Plan, and names
-https://firstdraft.com/update. A plugin that ships this page is past that step, so go on to the new Project below;
-when a command also wrote an [update line](#update-and-stop-lines), pass it on. Retrying or editing only the profile
-cannot fix this. With the user's agreement, start a new Project for the same Plan:
+An operator can move an eligible Project to Plan 0.25 on the same URL. If the Project still has its
+old pin and the user wants to continue there, give the operator that Project URL. Resume when the operator
+confirms the migration. Ordinary Plan pushes and Screens publications use the profile already on the Project.
+
+For a migrated Project with Screens, [fetch the published revision](screen-review.md#recover-published-sources).
+Find the earlier Screen source directory by its `board.json`. Merge its unpublished edits and the working
+Plan into the current Plan and `screens/` sources, keeping every subject UUID. Use `data-screen-key` and `data-screen-label` for the corresponding old
+`data-sketch-*` attributes and stylesheet selectors. Review any conflicting changes with the owner. Publish
+from the original folder against the reconciled review and Head. For a migrated Plan-only Project, use
+[conditional Plan replacement](#concurrent-replacement). Read the matching `plan status --wait` after either
+publication and review the resulting candidate before Compile.
+
+If the owner chooses a new Project, follow these steps.
 
 1. In the planning directory, which is `.firstdraft/design/` after root adoption, rename `.firstdraft` to a name such
    as `.firstdraft-retired-profile`. Keep it: it holds the old Plan and the old Project's private state.
@@ -838,7 +848,7 @@ write the field it names again in plain words, or give a page or code in its sha
 | `plan compile` | `plan_not_valid` | The accepted graph did not reach `valid`; inspect `current`. |
 | `plan compile` | `local_plan_changed` | Local bytes or their accepted ETag changed before the Compilation start. |
 | `plan compile` | `compilation_start_rejected`, `compilation_status_unavailable`, `invalid_compilation_status` | The Compilation start or status did not complete its validated contract. For `compilation_active`, follow [stuck Compilation recovery](#stuck-compilation-recovery). For `screen_review_changed`, follow [hosted screen review recovery](#hosted-screen-review-recovery). |
-| `plan compile` | `compilation_start_rejected` with `422 unsupported_plan_format` | The response names the required Plan format. If the Project's profile has been retired, follow [Retired target profile](#retired-target-profile) to start a new Project and approve its Plan. |
+| `plan compile` | `compilation_start_rejected` with `422 unsupported_plan_format` | The response names the required Plan format. If the Project's profile has been retired, follow [Retired target profile](#retired-target-profile) to resume planning and approve the current Plan. |
 | `plan compile` | `compilation_changed`, `compilation_wait_timed_out`, `compilation_failed`, `compilation_cancelled` | The pinned Compilation changed, remained nonterminal, or reached a non-success terminal state. For `compilation_failed`, follow [Failed Compilation](#failed-compilation). |
 | `plan compile` | `invalid_output_path` | Preflight makes no request; an absent-path post-analysis recheck may follow an accepted push and reads, but no Compilation starts. Preserve owner material and correct only the reported root precondition or choose an absent path. |
 | `plan compile`, `compilation download` | `artifact_unavailable`, `invalid_artifact`, `materialization_failed` | No verified local tree was installed. |
@@ -856,8 +866,9 @@ write the field it names again in plain words, or give a page or code in its sha
 PUT may have been accepted but its response could not be verified, so local state was not changed. Run the same
 command once more, with the same options and environment. If First Draft accepts it, carry on. If it answers
 `server_rejected` with status `412` (`precondition_failed`), the first push may have landed, or another copy of the
-Project pushed. When another copy holds newer work, continue from that copy. Otherwise tell the person, and with
-their agreement start a new Project from this Plan: in a new folder, run
+Project pushed. For a saved Project, [compare the current Plan and conditionally replace it](#concurrent-replacement).
+When another copy holds newer work, continue from that copy. If the owner chooses a separate Project, run
+the following in a new folder:
 `firstdraft_cli plan init --name "<application.name>" --application-key <application.key>` with the old Plan's values,
 copy the old `.firstdraft/foundation-plan.json` over the new one, and push from there to the old Project's origin. A new folder
 has no pinned origin, so its push goes to production unless you select the old one: read only `api_url` from the
@@ -946,6 +957,16 @@ to delete intentional content merely to obtain a gap-free response.
 
 ## Concurrent replacement
 
-`server_rejected` with status `412` and `response.code: "precondition_failed"` means the saved ETag no longer
-identifies the live Head. Do not retry or manufacture state. There is no Plan pull or reconciliation command yet;
-surface the competing-writer boundary.
+For a previously pushed Plan-only Project, `412 precondition_failed` means First Draft protected a newer Head.
+In the owner's signed-in browser, open Developer Tools and select **Network**. Download the current Head by
+appending `/foundation-plan?download=1` to the saved Project path. Omit any `review` query, which pins an
+earlier revision. Select the download request and copy **ETag** from its **Response Headers**, including the
+quotation marks. If an operator just migrated this Project, its apply result also supplies `head_etag`. Use
+it only when the downloaded file's SHA-256 matches the same result's `converted_sha256`.
+
+Compare the downloaded Plan and the local draft. Use their last common version from local history when
+available. Preserve both sets of edits and ask the owner about differences whose intent is unclear.
+
+After reconciling, run `firstdraft_cli plan push --if-match '<server-issued-strong-etag>'` from the original
+planning folder. Pass the complete quoted ETag exactly as issued. On another `412`, read the new Head and
+repeat the comparison. Let a successful push save its new ETag and confirm the matching `plan status --wait`.
