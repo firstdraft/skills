@@ -101,10 +101,22 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-08: Migrate a published Plan from its planning folder
+
+**Skills — released in plugin 0.13.2.**
+
+- Existing apps: optional. Use this when the owner wants to continue editing an older Plan.
+
+The signed-in owner’s agent can preview a migration, compare the exact published Plan with local edits, and
+move an eligible Project to the current format on its original URL. The draft can stay unpublished. If the
+conversion removes an explicit setting or two sessions made conflicting edits, the agent asks the owner to
+resolve the difference. [Resume an older Project](skills/create-full-stack-app/references/diagnostics-and-recovery.md#retired-target-profile).
+
 ## 2026-12-08: Resume planning on the same Project
 
 **Skills — released in plugin 0.13.1.**
 
+- Replaced: owners can now [preview and apply this migration from their own planning folder](#2026-12-08-migrate-a-published-plan-from-its-planning-folder).
 - Existing apps: optional. When resuming a planning folder with unpublished edits, compare it with the
   current Project before publishing.
 

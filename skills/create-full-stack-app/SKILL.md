@@ -28,7 +28,7 @@ explicit handoff. Follow [writing notes](references/modeling-guide.md#retain-imp
 
 ## Current boundary
 
-Targets plugin 0.13.1, CLI 0.13.1, API 0.11.x, and Plan 0.25.
+Targets plugin 0.13.2, CLI 0.13.2, API 0.11.x, and Plan 0.25.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
@@ -169,9 +169,8 @@ firstdraft_cli generate application-key --name "<name>"
 
 If initialization fails, follow its stable error and preserve any partial `.firstdraft/` directory. If
 the Plan already exists, read it, resume its Project and subject identities, and do not reinitialize.
-Inspect private state only for a check the reference names, such as `api_url` for `start`. A Plan whose
-`target.profile` is not `rails/2026-12-04` belongs to a retired profile; follow
-[retired target profile](references/diagnostics-and-recovery.md#retired-target-profile) instead of pushing it.
+Inspect private state only for a named check, such as `api_url` for `start`. For a profile older than
+`rails/2026-12-04`, [preview migration and preserve unpublished work](references/diagnostics-and-recovery.md#retired-target-profile).
 
 ## Interview and author incrementally
 
