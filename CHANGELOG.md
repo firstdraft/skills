@@ -101,10 +101,23 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-08: Resume planning on the same Project
+
+**Skills — released in plugin 0.13.1.**
+
+- Existing apps: optional. When resuming a planning folder with unpublished edits, compare it with the
+  current Project before publishing.
+
+An operator can move an eligible Plan 0.23 or 0.24 Project to Plan 0.25 on its original URL. The agent can
+fetch the [published Screen sources](skills/create-full-stack-app/references/screen-review.md#recover-published-sources)
+into a separate directory, merge changes from both copies, and publish using the review and Head it checked.
+For a Plan-only Project, [resume with the current Plan's ETag](skills/create-full-stack-app/references/diagnostics-and-recovery.md#concurrent-replacement).
+
 ## 2026-12-04: Model contact email and stored link names
 
 **Skills — released in plugin 0.13.0.**
 
+- Replaced: an operator can now [move an eligible Project to Plan 0.25 on its original URL](#2026-12-08-resume-planning-on-the-same-project).
 - Existing apps: optional. For a contact address or link name you already store, decide which syntax, blank
   handling, and uniqueness rules are right, then apply them in your model, forms, tests, and any database migration.
 
@@ -615,6 +628,7 @@ same, and run `bundle exec rspec`.
 
 **Compiler and Skills — released with plugin 0.10.0 and CLI 0.10.0.**
 
+- Replaced: an operator can now [move an eligible Project to Plan 0.25 on its original URL](#2026-12-08-resume-planning-on-the-same-project).
 - Existing apps: cannot be adopted by hand as a whole. A Project created under `rails-sketch/2026-10` can no longer
   be analyzed or compiled: start a new Project for the app's Plan, as the Skill's "Retired target profile" section
   says, and bring changes into the existing app by hand. Two parts are small enough to adopt, below.
@@ -1178,6 +1192,7 @@ to one.
 
 **Skills — released in plugin 0.9.0.**
 
+- Replaced: an operator can now [move an eligible Project to Plan 0.25 on its original URL](#2026-12-08-resume-planning-on-the-same-project).
 - Existing apps: do this: move to Rails 8.1.4.1, as [2026-11-20: Rails 8.1.4.1 is a security
   update](#2026-11-20-rails-8141-is-a-security-update) says. A Project needs the new target profile, as below, only to
   compile again.

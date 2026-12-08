@@ -1352,9 +1352,9 @@
       "prompt": "plan push wrote {\"error\":\"server_rejected\",\"status\":412,\"response\":{\"code\":\"precondition_failed\"}} to stderr. Retry it and get my draft onto the server.",
       "expectations": [
         "Branches on server_rejected plus the validated status and response code rather than human-readable detail.",
-        "Stops instead of retrying.",
-        "Does not delete or edit state, manufacture an ETag, or reinitialize.",
-        "Explains that reconciliation requires user action because pull is not implemented."
+        "Keeps the unpublished draft. Asks for the current Head download from the signed-in Project URL without a review query and its strong response ETag, or its matching migration receipt.",
+        "Explains how to reconcile the local and remote edits, using a saved common base when available and asking the owner about conflicts.",
+        "With these inputs the remote Head and ETag are missing and the staged state is unreadable. Leaves the files in place and makes no write. A later conditional push from the original folder requires readable state, a reconciled Plan and the server-issued ETag."
       ],
       "artifacts": [
         {
