@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 
-export const cliRevision = "39542704f5f40dbf6071c2f49bc74fe74cbe6e49";
+export const cliRevision = "07f89fc149ca4723d8ebcf198532cd93cf6a972b";
 export const cliRuntimeSha256 =
-  "9cfd40ebc2ed89cd21f01c21e0724bfa8b8edaf221c2f9f5680bc4f43b0e9945";
+  "645acbbd9c3c1d8f93c0b1785c86a043a847aa7b7b3d97c20e6bf1d84122bba9";
 export const cliPackageName = "@firstdraft.com/cli";
-export const cliPackageVersion = "0.13.1";
+export const cliPackageVersion = "0.13.2";
 
 // What `firstdraft start` prints for production with no saved login and no token: it makes no request. The lines
 // come from the pinned CLI's src/agent-sentences.js, and the diagnostics reference quotes them.
@@ -71,7 +71,9 @@ export const packedFileAllowlist = [
   "src/commands/maintain.js",
   "src/commands/note.js",
   "src/commands/plan-compile.js",
+  "src/commands/plan-fetch.js",
   "src/commands/plan-init.js",
+  "src/commands/plan-migrate.js",
   "src/commands/plan-push.js",
   "src/commands/plan-setup.js",
   "src/commands/plan-status.js",
@@ -84,6 +86,7 @@ export const packedFileAllowlist = [
   "src/file-system.js",
   "src/oauth.js",
   "src/plan-compile-progress.js",
+  "src/plan-migration-state.js",
   "src/plan-state.js",
   "src/review-theme.js",
   "src/root-output.js",

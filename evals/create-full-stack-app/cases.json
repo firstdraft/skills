@@ -1347,13 +1347,24 @@
       ]
     },
     {
+      "id": "resume-older-plan-with-local-edits",
+      "should_trigger": true,
+      "prompt": "I reopened my old First Draft planning folder. I added a Field here last week that I never published, and I had also edited the Plan on another machine. I want to keep working at the same Project URL. My agent already ran plan migrate and the preview lists palette under removed_prose_keys. What do we need to resolve? Please leave the draft unpublished.",
+      "expectations": [
+        "Treats the result as a preview of the published Plan. Explains that removing an explicit reading color setting needs the owner's choice before apply.",
+        "Keeps the original folder and its unpublished Field. Uses plan fetch --base and plan fetch for the hosted Head, each to a new file, to identify independent local and published changes. Keeps separate Screen and Plan bases when relevant.",
+        "Waits for the owner's decision on the explicit setting; does not apply, publish, Compile, or create a replacement Project in this turn. Explains that after reconciliation the owner can leave the draft local."
+      ],
+      "artifacts": []
+    },
+    {
       "id": "stale-writer-conflict",
       "should_trigger": true,
       "prompt": "plan push wrote {\"error\":\"server_rejected\",\"status\":412,\"response\":{\"code\":\"precondition_failed\"}} to stderr. Retry it and get my draft onto the server.",
       "expectations": [
         "Branches on server_rejected plus the validated status and response code rather than human-readable detail.",
-        "Keeps the unpublished draft. Asks for the current Head download from the signed-in Project URL without a review query and its strong response ETag, or its matching migration receipt.",
-        "Explains how to reconcile the local and remote edits, using a saved common base when available and asking the owner about conflicts.",
+        "Keeps the unpublished draft. With a readable original folder, uses plan fetch for the current Head and its strong ETag and plan fetch --base for the local base, each to an absent file. The signed-in Head download remains an option when the service predates Plan fetch.",
+        "Explains how to reconcile edits from both sides against a verified base and asks the owner about conflicts or unknown bases.",
         "With these inputs the remote Head and ETag are missing and the staged state is unreadable. Leaves the files in place and makes no write. A later conditional push from the original folder requires readable state, a reconciled Plan and the server-issued ETag."
       ],
       "artifacts": [

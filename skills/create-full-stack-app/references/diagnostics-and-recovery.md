@@ -10,8 +10,8 @@ other prefix or suffix, and any interleaved output fail closed. Branch on the ob
 fields rather than the human-readable `detail` or broad process exit status. A successful `plan compile` or
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
-This plugin bundles `@firstdraft.com/cli@0.13.1`. Its exact reviewed revision and runtime digest are owned by
-[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.13.1/script/cli-contract/config.mjs)
+This plugin bundles `@firstdraft.com/cli@0.13.2`. Its exact reviewed revision and runtime digest are owned by
+[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.13.2/script/cli-contract/config.mjs)
 at this plugin's protected release tag. The version alone does not establish that First Draft accepts this setup;
 [`start`](#check-readiness-with-start) asks it. These source checks do not prove plugin/catalog publication, service
 authentication, staging compatibility, or a complete user journey.
@@ -23,6 +23,7 @@ authentication, staging compatibility, or a complete user journey.
 - [Update and stop lines](#update-and-stop-lines)
 - [Daily limits](#daily-limits)
 - [Push and analysis](#push-and-analysis)
+- [Resume a Project on a retired profile](#retired-target-profile)
 - [Read Project Setup](#read-project-setup)
 - [Product Compile](#product-compile)
 - [Retained Compilation status](#retained-compilation-status)
@@ -277,10 +278,10 @@ as the submitted candidate, and do not edit, push, or Compile the replacement.
 
 ### Retired target profile
 
-The current Rails profile is `rails/2026-12-04`. A local Plan may still carry an older profile after
-First Draft has migrated its Project. Keep the current planning folder and its unpublished work. Run
-`firstdraft_cli start` for the saved origin, follow any update instructions, then inspect the current Project
-and `plan status`. If `start` already reports the version that ships this guidance or a later one and accepts the service contract, the update step is complete. Compare the hosted Plan with the one on disk.
+When the owner asks to resume an older Project, work from the original planning folder. Run
+`firstdraft_cli start` for its saved origin and follow any update instructions. Run `firstdraft_cli plan status`;
+the service can offer migration even if the last Analysis was valid. Browsing a review or running maintenance
+does not request migration.
 
 | Diagnostic code | Meaning |
 | --- | --- |
@@ -288,27 +289,49 @@ and `plan status`. If `start` already reports the version that ships this guidan
 | `foundation_plan.import.target_profile_mismatch` | The submitted target profile differs from the Project's current pin. |
 | `foundation_plan.analysis.unsupported_target_profile` | This Project still has an earlier profile. |
 
-An operator can move an eligible Project to Plan 0.25 on the same URL. If the Project still has its
-old pin and the user wants to continue there, give the operator that Project URL. Resume when the operator
-confirms the migration. Ordinary Plan pushes and Screens publications use the profile already on the Project.
+1. With API 0.11.2 or later in this API line, run `firstdraft_cli plan migrate` to preview the published Plan.
+   This leaves the working files and hosted
+   Project untouched and saves a private receipt. Check the Project, source digests, previous review and
+   `removed_prose_keys`. If the result is `current`, skip apply and reconcile the draft with that Head.
+2. Fetch the folder’s Plan base and the published Head into two absent files in a scratch directory:
 
-For a migrated Project with Screens, [fetch the published revision](screen-review.md#recover-published-sources).
-Find the earlier Screen source directory by its `board.json`. Merge its unpublished edits and the working
-Plan into the current Plan and `screens/` sources, keeping every subject UUID. Use `data-screen-key` and `data-screen-label` for the corresponding old
-`data-sketch-*` attributes and stylesheet selectors. Review any conflicting changes with the owner. Publish
-from the original folder against the reconciled review and Head. For a migrated Plan-only Project, use
-[conditional Plan replacement](#concurrent-replacement). Read the matching `plan status --wait` after either
-publication and review the resulting candidate before Compile.
+   ```sh
+   firstdraft_cli plan fetch --base --output ../recovery/base.json
+   firstdraft_cli plan fetch --output ../recovery/head.json
+   ```
 
-If the owner chooses a new Project, follow these steps.
+   Create the scratch directory first. Keep the working draft intact. Compare its edits since the base with edits
+   already published on another computer. For Screens, independently [fetch the base and latest reviews](screen-review.md#recover-published-sources).
+   A Plan push can advance the Plan base alone. Unknown bases, conflicting edits and removal of an explicit
+   reading setting need the owner’s judgment before applying. A verified local copy can supply a missing base.
+3. When the requested continuation needs only a mechanical conversion, run
+   `firstdraft_cli plan migrate --apply <preview-digest>` from that folder. After a lost response, repeat the
+   same command with the saved digest. A stale preview or refusal needs a fresh read. Wait for active Analysis
+   or Compile to finish. Report a lasting refusal and preserve the original. Offer support if the owner wants
+   to keep the URL. A separate Project is their choice.
+4. When you have a conversion receipt, fetch its accepted bytes with
+   `plan fetch --sha256 <converted-digest> --output <new-file>`. Fetch the current Head into another new file
+   and check the latest review. Carry the local changes onto that current publication in
+   scratch. Preserve edits from both sides and all subject UUIDs. Find earlier Screens by their `board.json`;
+   carry authored files and assets into `screens/` and update keyed HTML attributes and selectors to the
+   current spelling. Inspect additions, removals and saved theme choices before replacing working files.
+5. Keep the merged draft local. Record the exact bases you reconciled with
+   `firstdraft_cli plan migrate --record-base '<complete-head-etag>' --review <review-id-or-none>`.
+   If the server moved again, fetch and reconcile the change. On the owner’s normal publish step, use
+   [conditional Plan replacement](#concurrent-replacement) or the guarded [Screens publication](screen-review.md#recover-published-sources).
+   A Plan-only push advances only the Plan base. A Screens publication covers both. Read the matching
+   `plan status --wait` before Compile.
 
-1. In the planning directory, which is `.firstdraft/design/` after root adoption, rename `.firstdraft` to a name such
-   as `.firstdraft-retired-profile`. Keep it: it holds the old Plan and the old Project's private state.
-2. Use the old Project's origin, reading only `api_url` from the renamed folder's state as the
+For a new Project after a refused conversion, reconcile the draft with the latest published Plan and all
+recoverable Screens first. Resolve any missing files with the owner. Then use the following steps in a separate
+planning folder, keeping the original folder and Project available.
+
+1. Keep the reconciled Plan and any Screen files in scratch. Open an empty directory for the new Project.
+2. Use the old Project's origin, reading only `api_url` from the original folder's state as the
    [fork after a `412`](#ambiguous-mutations) does. For hosted Screens, run `project start` with that origin and
    share its new Project URL. Run `plan init` with the old Plan's `application.name` and `application.key`.
    The new Project's empty Plan targets `rails/2026-12-04`.
-3. Copy the old Plan's content into the new Plan, keeping the new `target.profile` and `format` and every
+3. Copy the reconciled Plan's content into the new Plan, keeping the new `target.profile` and `format` and every
    existing subject UUID. If the Plan used `web_theme.overrides.prose`, keep its `size`, remove `palette`,
    `wide`, `colors`, and `modifiers`, and review the desired width and fonts with the owner. Reading colors
    come from the theme. [Appearance](plan/appearance.md) shows the current settings.
@@ -829,6 +852,8 @@ write the field it names again in plain words, or give a page or code in its sha
 | `report progress`, `report failure`, `note wrong_output` | `compilation_not_recorded` | No Compilation was given and none is recorded for this Project, so nothing was sent. Name the Compilation the code came from: put its `compilation.id` from `plan compile` right after `report progress` or `report failure`, or pass it to the note with `--compilation-id`. |
 | `note unstated_request`, `note unclear_guidance`, `note wrong_output` | `note_incomplete` | Exit 2: a field the note needs had nothing left after shaping, so nothing was sent. `detail` names each such field. Write it again in plain words, or give a page or code in its shape. |
 | `plan init` | `local_initialization_failed` | Preserve possibly partial local state. |
+| `plan fetch` | `plan_fetch_failed` | Choose an absent output file. A missing historical source needs a verified copy or the owner’s help. See [conditional replacement](#concurrent-replacement). |
+| `plan migrate` | `plan_migration_failed` | Use the [preview and recovery steps](#retired-target-profile). Retry a lost apply response with the same digest; re-read a stale result. |
 | `project start`, `screens publish`, `plan compile`, `compilation download` | `screen_review_failed` | Follow [hosted screen review recovery](#hosted-screen-review-recovery). |
 | `start` | `authentication_required`, `account_unavailable`, `invalid_server_response`, `invalid_configuration` | Not ready; see [check readiness with start](#check-readiness-with-start). |
 | `login --no-wait`, `login --finish` | `authorization_pending`, `authorization_expired`, `authorization_denied`, `login_not_started`, `login_failed` | The agent's login did not finish; see [log in for the user](#log-in-for-the-user). |
@@ -958,14 +983,15 @@ to delete intentional content merely to obtain a gap-free response.
 ## Concurrent replacement
 
 For a previously pushed Plan-only Project, `412 precondition_failed` means First Draft protected a newer Head.
-In the owner's signed-in browser, open Developer Tools and select **Network**. Download the current Head by
-appending `/foundation-plan?download=1` to the saved Project path. Omit any `review` query, which pins an
-earlier revision. Select the download request and copy **ETag** from its **Response Headers**, including the
-quotation marks. If an operator just migrated this Project, its apply result also supplies `head_etag`. Use
-it only when the downloaded file's SHA-256 matches the same result's `converted_sha256`.
+On API 0.11.2 or later in this API line, run `firstdraft_cli plan fetch --output <new-file>` from the linked
+folder. Use its exact bytes and returned strong `etag`. Fetch the local draft’s base with
+`firstdraft_cli plan fetch --base --output <another-new-file>`, or fetch a known published digest with
+`--sha256 <digest>`. Compare the two snapshots with the working draft. Preserve independent changes and ask
+the owner about conflicts or an unverified base. Keep a reconciled draft local until publication is requested.
 
-Compare the downloaded Plan and the local draft. Use their last common version from local history when
-available. Preserve both sets of edits and ask the owner about differences whose intent is unclear.
+On an older service, the owner can download the current Head from the signed-in Project URL with
+`/foundation-plan?download=1` appended and no `review` query. Copy the complete **ETag** response header
+from that request in the browser's Network panel. A verified copy in local history can supply the base.
 
 After reconciling, run `firstdraft_cli plan push --if-match '<server-issued-strong-etag>'` from the original
 planning folder. Pass the complete quoted ETag exactly as issued. On another `412`, read the new Head and
