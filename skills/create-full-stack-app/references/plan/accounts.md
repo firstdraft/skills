@@ -8,11 +8,13 @@ description: The Account Entity: sign-up, sign-in, password reset, lockout, the 
 An Entity with an `account` key is the record type that signs in. Its records are the people of the app, and
 `current_account` in a Policy, a binding, or a Predicate is the signed-in record. A Plan has at most one such
 Entity; a role such as staff or admin is a Field on it, never a second Account Entity: an enum named `role`, or a
-yes/no Field named for the people it marks, such as `admin` or `coordinator`. Email and password are not Fields. Who may see or change what is decided by [Policies](policies.md); this page covers the Account itself.
+yes/no Field named for the people it marks, such as `admin` or `coordinator`. Define the sign-in email and password
+under `account.identifiers` and `account.sign_in_methods`. Use an [email Field](fields.md#contact-email-addresses)
+for a separately stored contact address. [Policies](policies.md) decide who may see or change each record.
 
 - **First Draft generates:** Rodauth Rails authentication on the Entity's own table, with email and password sign-in,
   sign-out, remembered sessions, and change of email and password; the sign-up, password reset, lockout, and email
-  confirmation flows the Plan asks for; a sign-up form that asks for the Entity's required Fields; an `/account`
+  confirmation flows the Plan asks for; a sign-up form for the Entity's supported required Fields; an `/account`
   page; example accounts with known passwords; request specs for sign-up and the account page; production mail
   through Resend for the flows that send it.
 - **You write after Compile:** sign-in with anything but a password; inviting people or creating accounts for
@@ -140,8 +142,8 @@ a record of another Entity is rejected. A Field left out of the record gets its 
 
 ## What sign-up asks for
 
-Sign-up shows, in this order: each `required: true` input; then every other required Field of the Account Entity
-that the app does not fill itself; then email, password, and Terms. The app fills a Field that has a `default`, a
+Sign-up shows each supported `required: true` input, then each other supported required Field of the Account Entity
+that the app does not fill itself, then sign-in email, password, and Terms. The app fills a Field that has a `default`, a
 State Machine's starting state, a `secure_token`, a counter, and a position. Optional Fields not listed as inputs
 are not asked for, and appear on `/account` only through a `profile`.
 
@@ -152,9 +154,13 @@ are not asked for, and appear on `/account` only through a `profile`.
 | `role`, required `enum` with `"default": {"kind": "literal", "value": "member"}` | no | Not shown; new accounts get `member`, and there is no warning. The [Full example](#full-example) declares one. |
 | `bio`, optional `long_text` | no | Not shown. |
 | `bio`, optional `long_text` | `required: true` | Shown, required. |
+| Contact `email` or `slug` | either | No control. A listed input gets `foundation_plan.gap.account.partially_generated`. A required Field without another source gets a gap and blocks sign-up until you supply the value. When unlisted, analysis also warns `foundation_plan.account.registration_required_field_unsupplied`. |
 | `status`, `state_machine` | yes | Analysis rejects the Plan: `foundation_plan.account.registration_field_not_creatable`. |
 | `team`, required Reference | either | No control; `foundation_plan.gap.account.partially_generated`, and every sign-up fails until you write how a new Account gets it. Not listed and with nothing in the Plan supplying it, analysis also warns `foundation_plan.account.registration_required_reference_unsupplied`. A `reference_record` default naming a record that exists counts as a source, so there is no warning, but the default is a gap too: read both gaps and the failing registration example. |
 | `avatar`, required `image` | no | No control, and every sign-up fails until you write how a new Account gets it. Analysis warns `foundation_plan.account.registration_required_field_unsupplied`. |
+
+For example, a required contact address without a default blocks sign-up. An optional link name listed as an input
+is omitted. A required directory key can use a valid slug as its [Field default](defaults.md).
 
 Every value on the form goes through the model's validations before the account is saved; an invalid value returns
 422 with the error on its control.

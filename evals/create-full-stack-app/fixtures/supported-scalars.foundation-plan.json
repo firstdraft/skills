@@ -1,8 +1,8 @@
 {
-  "format": "firstdraft.foundation-plan.sketch/0.24",
+  "format": "firstdraft.foundation-plan/0.25",
   "target": {
     "id": "rails",
-    "profile": "rails-sketch/2026-11"
+    "profile": "rails/2026-12-04"
   },
   "application": {
     "key": "movies",
@@ -55,6 +55,15 @@
             }
           },
           {
+            "subject_uuid": "01900000-0000-7000-8000-000000000211",
+            "key": "press_contact",
+            "name": "Press contact",
+            "type": "email",
+            "required": false,
+            "comparison": "case_insensitive",
+            "normalizations": ["trim", "blank_to_null"]
+          },
+          {
             "subject_uuid": "01900000-0000-7000-8000-000000000205",
             "key": "runtime_minutes",
             "name": "Runtime minutes",
@@ -86,6 +95,14 @@
             "immutable": true,
             "comparison": "case_insensitive",
             "normalizations": ["collapse_whitespace", "blank_to_null"]
+          },
+          {
+            "subject_uuid": "01900000-0000-7000-8000-000000000212",
+            "key": "link_name",
+            "name": "Link name",
+            "type": "slug",
+            "required": true,
+            "immutable": true
           },
           {
             "subject_uuid": "01900000-0000-7000-8000-000000000209",

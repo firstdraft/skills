@@ -26,15 +26,15 @@ answer to a question is not a default; "you pick" or "make the rest of the decis
 convention fits most apps, the agent may instead tell the user its default and the condition under which it would
 be wrong; that default stands unless the user objects. The opening turn clarifies the idea and invites materials;
 the agent makes technical decisions itself unless asked otherwise, and later turns ask one decision at a time, most
-important first. During sketching prioritize people, journeys and the work missing from the supplied materials.
-During modeling prioritize questions that change the graph, access or requested clients. The
+important first. While designing screens, prioritize people, journeys and the work missing from the supplied
+materials. During modeling prioritize questions that change the graph, access or requested clients. The
 ambiguity matrix guides the dialogue; it is not a one-message questionnaire.
 
 ## Interview from product meaning
 
 1. **Frame the first release.** Establish the application name and key, its primary job and actors, the must-have
    workflows, and what this candidate excludes.
-2. **Show the first sketch review.** For a new hosted app, use the Project URL obtained after readiness.
+2. **Show the first screen review.** For a new hosted app, use the Project URL obtained after readiness.
    Publish the main screens and working Foundation Plan together using the same named examples. Locate a control the owner
    references from the board and republish the corrected set. Honor a request to work locally.
 3. **Find durable nouns.** Decide which concepts need independent records and lifecycles, what one record represents,
@@ -110,7 +110,7 @@ surfaces, access, and clients; material assumptions, delegated choices, and excl
 user will notice, then list what is built outside First Draft and the feasibility findings and open questions. State the
 selected output: Compile creates only a verified local directory, and a requested private GitHub repository is created
 and pushed with `gh` afterward. Neither deploys. Do not enumerate absent subject families or immaterial empty
-categories. End by showing the same Project URL or the selected local sketch and telling the user where to look at the analyzed
+categories. End by showing the same Project URL or the selected local screens and telling the user where to look at the analyzed
 Plan on First Draft's site and what the page shows. Invite corrections without prompting for a go-ahead or requiring a digest echo or gap-specific field. Compile waits for the
 user's go-ahead: approval of the model and reviewed gaps, or an instruction to build. Delegating the remaining decisions
 is not one, and a request made before the read-back counts only when it said not to wait for the user. When the go-ahead

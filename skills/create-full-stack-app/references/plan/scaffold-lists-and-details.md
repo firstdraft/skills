@@ -72,7 +72,7 @@ end
 <%= render "shared/ui/page_heading", title: descriptor, hide_in_native: true %>
 <%= render "shared/ui/back", url: projects_path, label: t(".back") %>
 <dt><%= Project.human_attribute_name(:summary) %></dt>
-<dd class="whitespace-pre-wrap"><%= project.summary %></dd>
+<dd class="whitespace-normal"><div class="typeset"><%= simple_format(h(project.summary)) %></div></dd>
 <dt><%= Project.human_attribute_name(:due_on) %></dt>
 <dd class="whitespace-pre-wrap"><%= (project.due_on).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
 ```

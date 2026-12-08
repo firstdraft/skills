@@ -6,31 +6,31 @@
   "analysis": {
     "id": "01900000-0000-7000-8000-000000000908",
     "graph_version": 1,
-    "head_source_sha256": "eaf7f06408c97cbead149ba124073e234b2b4fa5d5acac536f2161e4321a3b73",
-    "analyzer_release": "foundation-plan-rails/application-2026-11-25-application-mail",
-    "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-reviewed-screens",
+    "head_source_sha256": "cd222ef5ddc616da4e8b26bf47da2d63785af739134147e6230a2228e6c051b8",
+    "analyzer_release": "foundation-plan-rails/application-2026-12-05-plan-identity",
+    "compiler_release": "foundation-plan-rails/compiler-application-2026-12-05-plan-identity",
     "target": {
       "id": "rails",
-      "profile": "rails-sketch/2026-11"
+      "profile": "rails/2026-12-04"
     },
     "status": "valid",
     "diagnostics": [],
     "gap_set": {
       "format": "firstdraft.foundation-gaps/2",
       "source": {
-        "sha256": "eaf7f06408c97cbead149ba124073e234b2b4fa5d5acac536f2161e4321a3b73"
+        "sha256": "cd222ef5ddc616da4e8b26bf47da2d63785af739134147e6230a2228e6c051b8"
       },
       "project": {
         "id": "01900000-0000-7000-8000-000000000023",
         "graph_version": 1
       },
       "analysis": {
-        "release": "foundation-plan-rails/application-2026-11-25-application-mail"
+        "release": "foundation-plan-rails/application-2026-12-05-plan-identity"
       },
-      "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-reviewed-screens",
+      "compiler_release": "foundation-plan-rails/compiler-application-2026-12-05-plan-identity",
       "target": {
         "id": "rails",
-        "profile": "rails-sketch/2026-11"
+        "profile": "rails/2026-12-04"
       },
       "gaps": [
         {
@@ -55,7 +55,7 @@
         }
       ]
     },
-    "gap_set_sha256": "f2721e2f87aa9b22bfb3888351048531dad9e0c2600e868ec0724204b71da81a",
+    "gap_set_sha256": "f4a239f731ef481f2471d5c3a157230ebf3810ae0451980df082cdaed2bda4f2",
     "started_at": "2026-07-30T12:04:00.000Z",
     "completed_at": "2026-07-30T12:04:01.000Z"
   }

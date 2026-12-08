@@ -1,0 +1,104 @@
+{
+  "format": "firstdraft.foundation-plan/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails/2026-12-04"
+  },
+  "application": {
+    "key": "merchant_directory",
+    "name": "Merchant Directory",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a22579-5aab-7a65-ae5f-c24f903f7f20",
+        "key": "merchant",
+        "name": "Merchant",
+        "primary_descriptor": {
+          "field": "merchant.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22579-5aab-7ddc-a4f6-f325b4ab2e22",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22579-5aab-7e5c-9ae2-bb20a889e789",
+            "key": "address",
+            "name": "Address",
+            "type": "email",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a22579-5aab-728a-b11e-81580a81cac6",
+            "key": "link_name",
+            "name": "Link name",
+            "type": "slug",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "development_data": [
+      {
+        "subject_uuid": "01a22579-5aab-737b-acb1-234baec93c61",
+        "key": "valid_values",
+        "entity": "merchant",
+        "fields": [
+          {
+            "field": "merchant.name",
+            "value": {
+              "kind": "literal",
+              "value": "Larkfield Goods"
+            }
+          },
+          {
+            "field": "merchant.address",
+            "value": {
+              "kind": "literal",
+              "value": "Editor@Example.test"
+            }
+          },
+          {
+            "field": "merchant.link_name",
+            "value": {
+              "kind": "literal",
+              "value": "larkfield-goods"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a22579-5aab-70d7-9c34-0544f7729bcf",
+        "key": "invalid_values",
+        "entity": "merchant",
+        "fields": [
+          {
+            "field": "merchant.name",
+            "value": {
+              "kind": "literal",
+              "value": "Other merchant"
+            }
+          },
+          {
+            "field": "merchant.address",
+            "value": {
+              "kind": "literal",
+              "value": "Editor <Editor@Example.test>"
+            }
+          },
+          {
+            "field": "merchant.link_name",
+            "value": {
+              "kind": "literal",
+              "value": "Larkfield  Goods"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

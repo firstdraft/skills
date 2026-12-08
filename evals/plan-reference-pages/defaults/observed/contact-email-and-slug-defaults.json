@@ -1,0 +1,37 @@
+{
+  "analyzer_release": "foundation-plan-rails/application-2026-12-04-email-and-slug-fields",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields",
+  "status": "valid",
+  "diagnostics": [],
+  "gaps": [
+    {
+      "code": "foundation_plan.gap.field_modifier.default",
+      "pointer": "/application/entities/0/fields/3/default",
+      "readable_path": "merchant.invalid_address",
+      "reason": "The current release does not realize this authored Field modifier.",
+      "consequence": "the authored default is not applied"
+    },
+    {
+      "code": "foundation_plan.gap.field_modifier.default",
+      "pointer": "/application/entities/0/fields/4/default",
+      "readable_path": "merchant.invalid_link_name",
+      "reason": "The current release does not realize this authored Field modifier.",
+      "consequence": "the authored default is not applied"
+    }
+  ],
+  "compile": "succeeded",
+  "readme": [
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`merchant.invalid_address`",
+      "file": "app/models/merchant.rb"
+    },
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`merchant.invalid_link_name`",
+      "file": "app/models/merchant.rb"
+    }
+  ]
+}

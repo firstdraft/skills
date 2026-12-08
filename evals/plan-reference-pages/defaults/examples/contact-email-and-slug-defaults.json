@@ -1,0 +1,76 @@
+{
+  "format": "firstdraft.foundation-plan/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails/2026-12-04"
+  },
+  "application": {
+    "key": "merchant_directory",
+    "name": "Merchant Directory",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a22579-5aab-7e46-80e5-ce1a5ec43a2b",
+        "key": "merchant",
+        "name": "Merchant",
+        "primary_descriptor": {
+          "field": "merchant.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a22579-5aab-77b9-a0fb-f0c6bc5f6add",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a22579-5aaa-7b3f-82f0-ddcdb96fe4c0",
+            "key": "address",
+            "name": "Address",
+            "type": "email",
+            "required": false,
+            "default": {
+              "kind": "literal",
+              "value": "team@example.test"
+            }
+          },
+          {
+            "subject_uuid": "01a22579-5aab-7ff2-8a30-91daa5eeb591",
+            "key": "link_name",
+            "name": "Link name",
+            "type": "slug",
+            "required": false,
+            "default": {
+              "kind": "literal",
+              "value": "larkfield-goods"
+            }
+          },
+          {
+            "subject_uuid": "01a22579-5aab-7a79-9d4a-cb84e31fea77",
+            "key": "invalid_address",
+            "name": "Invalid address",
+            "type": "email",
+            "required": false,
+            "default": {
+              "kind": "literal",
+              "value": "Team <team@example.test>"
+            }
+          },
+          {
+            "subject_uuid": "01a22579-5aab-7558-89f5-9ef275fe68a1",
+            "key": "invalid_link_name",
+            "name": "Invalid link name",
+            "type": "slug",
+            "required": false,
+            "default": {
+              "kind": "literal",
+              "value": "Larkfield Goods"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

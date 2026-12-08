@@ -96,7 +96,7 @@ test("release compatibility rejects shape and manifest drift", async () => {
   );
 
   const withSecondPlanFormat = structuredClone(documents);
-  withSecondPlanFormat.compatibility.requires.foundation_plan_formats.push("firstdraft.foundation-plan.sketch/9.9");
+  withSecondPlanFormat.compatibility.requires.foundation_plan_formats.push("firstdraft.foundation-plan/9.9");
   assert.throws(
     () => assertSkillsReleaseCompatibility(withSecondPlanFormat),
     /exactly one Plan format/,

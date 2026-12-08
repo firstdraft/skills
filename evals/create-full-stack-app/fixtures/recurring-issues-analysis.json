@@ -6,12 +6,12 @@
   "analysis": {
     "id": "01900000-0000-7000-8000-000000000904",
     "graph_version": 2,
-    "head_source_sha256": "03f2bbce568a3dc03092411ef32215ca77171c2285e072927d6a0291def81a79",
-    "analyzer_release": "foundation-plan-rails/application-2026-11-25-application-mail",
-    "compiler_release": "foundation-plan-rails/compiler-application-2026-11-28-reviewed-screens",
+    "head_source_sha256": "1fbd08841eec8877ce755bc9a3a1edb4204df7737fdfd2dcbcc4772c09ecfbc8",
+    "analyzer_release": "foundation-plan-rails/application-2026-12-05-plan-identity",
+    "compiler_release": "foundation-plan-rails/compiler-application-2026-12-05-plan-identity",
     "target": {
       "id": "rails",
-      "profile": "rails-sketch/2026-11"
+      "profile": "rails/2026-12-04"
     },
     "status": "issues_found",
     "diagnostics": [

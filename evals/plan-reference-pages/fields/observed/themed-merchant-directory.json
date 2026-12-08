@@ -1,0 +1,9 @@
+{
+  "analyzer_release": "foundation-plan-rails/application-2026-12-04-email-and-slug-fields",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields",
+  "status": "valid",
+  "diagnostics": [],
+  "gaps": [],
+  "compile": "succeeded",
+  "readme": []
+}

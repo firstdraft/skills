@@ -46,8 +46,8 @@ column. A counter or secure token listed as a form input gets no control and a
 ## Interview toward one coherent candidate
 
 Follow the [interview flow](interview.md#interview-flow) for the order of questions. Treat the interview as an
-incremental design conversation. Draw the principal screens first. For hosted review, publish them with a small
-working Plan. As answers arrive, submit both together with `sketches publish`. Use `plan push` for Plan-only work. Prioritize
+incremental design conversation. Design the principal screens first. For hosted review, publish them with a small
+working Plan. As answers arrive, submit both together with `screens publish`. Use `plan push` for Plan-only work. Prioritize
 answers that change the graph, access model, or requested clients.
 
 When modeling a collection, distinguish one uniquely identified object, a quantity of interchangeable goods, and a
@@ -55,7 +55,7 @@ mixed product that needs both meanings. Uniquely identified objects are records 
 with a serial number and `belongs_to :product`; a quantity is an `integer` Field on one record, emitted as
 `t.integer "quantity", null: false`; a mixed product authors both. In the opening turn, ask only about intended
 product meaning and materials, and name deferred product areas. Explain [fit](interview.md#start-from-the-users-goal)
-when research establishes it. Estimate likely custom screen work during sketch review. Confirm what the target
+when research establishes it. Estimate likely custom screen work during screen review. Confirm what the target
 generates against the matching analysis once the Plan exists.
 Do not promote a common use case into an unstated assumption. When target support matters, know the desired access
 before describing the current Account, Policy, Web, and native boundaries. Keep one candidate Plan: do not maintain
@@ -110,8 +110,8 @@ allowed values, attachments, and workflows. An equipment sheet repeating borrowe
 Equipment, Borrower, and Checkout records. A form with several photo slots may mean a collection of attachments,
 not one Field per slot. Columns, blanks, and duplicates alone do not establish requiredness or uniqueness.
 Distinguish current workarounds from desired behavior and ask about consequential ambiguity. Treat an old export
-as evidence about layout and workflow. Redraw it with the app’s intended components, then test the result with
-the user’s own examples in [sketch review](sketch-review.md).
+as evidence about layout and workflow. Rebuild it with the app’s intended components, then test the result with
+the user’s own examples in [screen review](screen-review.md).
 
 Sharing a private example for modeling does not authorize copying it into the Plan, notes, seeds, design archive,
 or repository. Use authorization already given; clarify reuse only when it is unclear. Prefer a small synthetic
@@ -130,7 +130,7 @@ it. Inspect the archive and staged changes before a baseline commit or remote ha
 Normally propose a small realistic `application.development_data` graph even when the user did not ask for data.
 Carry forward the reviewed relationships and states using synthetic or cleared people and records. Once the Plan exists,
 render the reviewed examples from its authored data and reconcile any earlier illustrative fixtures. A sample guest
-who picked the winning film should have the same score in the sketch and in the records used to calculate it.
+who picked the winning film should have the same score on the screen and in the records used to calculate it.
 Choose enough related records and relevant states to exercise the intended first flow, plus a useful empty state
 where appropriate. For a movie app, a few movies, one demo viewer, and related watched/watchlist records make the
 relationships explorable. For a habit app without Accounts, related goals, active and paused habits, and historical
@@ -507,7 +507,7 @@ one stack, up to five tabs, or four tabs plus More for every overflow destinatio
 [selected native preview path](plan/native-apps.md#previewing-after-compile). Ordinary Rails iteration uses the local web app.
 Nonempty delivery, broader Account shapes, the Policy leaves that the
 [Policies page](plan/policies.md#not-generated) lists as gaps, and broader clients remain unsupported
-or incomplete. Requirements without a v0.24 shape, including notification trigger/template definitions, deployment,
+or incomplete. Requirements without a v0.25 shape, including notification trigger/template definitions, deployment,
 and iPad, remain in [implementation notes](#retain-implementation-requirements) and the semantic read-back as
 currently unplannable rather than being invented as Plan JSON or promised a GapSet record.
 The authored `delivery` channel block itself remains in the Plan and receives its expected service-support gap.
