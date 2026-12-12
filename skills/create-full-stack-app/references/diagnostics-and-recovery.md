@@ -11,7 +11,7 @@ fields rather than the human-readable `detail` or broad process exit status. A s
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
 This plugin bundles `@firstdraft.com/cli@0.13.2`. Its exact reviewed revision and runtime digest are owned by
-[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.13.2/script/cli-contract/config.mjs)
+[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.13.3/script/cli-contract/config.mjs)
 at this plugin's protected release tag. The version alone does not establish that First Draft accepts this setup;
 [`start`](#check-readiness-with-start) asks it. These source checks do not prove plugin/catalog publication, service
 authentication, staging compatibility, or a complete user journey.
@@ -501,23 +501,10 @@ candidate only when it exceeds existing authorization, and invoke Compile again 
 #### Root-adoption handoff
 
 After current-root adoption, the generated Rails application is the workspace root and the original design material
-is under `.firstdraft/design/`. Keep the existing root `.git`, history, and remotes when present. With an existing Git
-root, inspect and commit the staged baseline before setup or feature work, keeping credentials such as
-`.firstdraft/design/.env` and private CLI state ignored. Inspect archived and staged source examples too: model-only
-permission does not authorize retaining raw private artifacts in this archive or commit. If an unintended original
-is already archived, preserve it, keep it unstaged, and resolve its destination through the
-[artifact guidance](modeling-guide.md#learn-from-examples-and-artifacts) before committing. Make **Create GitHub
-repository**, or **Push** when a remote exists, an optional checkpoint when the user wants a remote. Local setup,
-boot, and iteration need no GitHub push.
-Confirm that the destination and applicable remote writes are already authorized before making them; an existing
-authorization is sufficient. Continue local work without prompting for an unnecessary remote.
+is under `.firstdraft/design/`. Verify the moved files and preserve local edits, the existing root `.git`, history,
+and remotes. The CLI stages the root transformation when Git was present. Review it at the
+[baseline checkpoint](#checkpoint-the-generated-baseline).
 
-Push or create a repository only when the user wants one, as
-[Create a GitHub repository](#create-a-github-repository) says, including for a root that already has a remote. A
-non-Git root stays non-Git unless the user requests initialization; asking for a GitHub repository requests it.
-
-Then follow the [application handoff](#application-handoff): setup and the generated tests, every item left to
-write, then the preview, all before requested feature work in ordinary Rails source.
 Do not run Drawing Board's moved `.firstdraft/design/script/initialize-application` or
 `.firstdraft/design/script/application-smoke`: those helpers belong to the optional nested `./application` mode.
 Use ordinary generated application and platform commands for preview and tests rather than archived helpers.
@@ -526,14 +513,9 @@ Adding application features does not require First Draft Capabilities, Plan edit
 #### Create a GitHub repository
 
 First Draft does not create or push repositories. When the user wants the application on GitHub, create a private
-repository with `gh` and push the committed baseline, after the checks below.
-
-Work from the generated application's root: the workspace root after root adoption, or the application directory
-after an absent `--output`. It must be its own Git repository: `git rev-parse --show-toplevel` prints the same path
-as `pwd -P`. When it prints another path, Git is using a repository around the application: commit nothing to that
-repository and push nothing from it. In that case, and when the directory is in no repository, run `git init -b main`
-there, unless the workspace's own workflow initializes it, as Drawing Board does for `./application`. Commit the
-baseline before the checks below, keeping credentials and private CLI state ignored; a staged baseline is not pushed.
+repository with `gh` and push the committed [baseline](#checkpoint-the-generated-baseline) after the checks below.
+Work from the application's own Git root. Use an existing authorization for the destination and remote write. A local
+baseline commit gives no permission to create or push a repository, and local preview does not depend on a remote.
 
 A push sends every commit reachable from the branch, including planning commits from before Compile. Before the first
 push, check that none of them holds a file the user shared only for modeling:
@@ -597,26 +579,59 @@ and resolve the push failure without creating another one.
 The generated CI workflow runs the specs on pull requests and on pushes to `main`. While a spec fails for behavior the
 README's Behavior to write lists, those runs fail until that behavior is written and pushed.
 
+### Checkpoint the generated baseline
+
+After verified materialization, make the authorized local baseline commit before editing README, running setup, or
+implementing behavior. Keep the generated starting point in a separate commit from handoff work. This applies to
+root adoption and separate output intended for its own authorized Git repository. Confirm `git rev-parse --show-toplevel`
+matches the app root (`pwd -P`). An enclosing planning repository is outside scope. Initialize the app's own Git root
+only when that setup is authorized, including when requested as part of creating its own GitHub repository. Use the
+workspace's own initialization when provided, as in Drawing Board. Otherwise continue local work without a commit
+or new repository.
+
+Inspect `git status` and the index before committing. For a separate Git output, stage the verified generated files
+and approved sources. In either mode, exclude unrelated changes, credentials, private CLI state, and inspection-only
+originals. Leave previously untracked planning files, including `implementation-notes.md`, untracked unless explicit
+authorization covers the file and audience. Preserve unintended originals locally and follow the
+[artifact guidance](modeling-guide.md#learn-from-examples-and-artifacts).
+
+On resumption, reuse any baseline already committed. If materialized files and later edits are mixed, isolate the
+verified baseline in the index only if you can do so without capturing later edits or disturbing the owner's staged
+or working changes. Otherwise keep those edits, report the missing checkpoint, and continue the authorized local work.
+
 ### Application handoff
 
-After verified local materialization, inspect the reviewed gaps and replace the short product-description placeholder
-near the top of `README.md`, or add a description below its title when there is no placeholder. Use the agreed product
-decisions, retained Plan, and implementation notes to describe its purpose, intended users, and main workflows. Check
-those claims against the actual emitted source and reviewed gaps. Distinguish the generated starting point from behavior
-still to implement; do not turn Plan subjects into an automatic feature catalogue. Preserve applicable setup, run, test,
-and preview instructions. This step creates no new Plan field or separate description artifact.
+After verified local materialization, read the app's `AGENTS.md`, README, archived Plan and GapSet, and
+[matching notes and selected sources](#implementation-notes-handoff). Make the authorized
+[baseline commit](#checkpoint-the-generated-baseline) before changing the app. Keep
+`.firstdraft/submitted-foundation-plan.json` and `.firstdraft/gaps.json` byte-identical as the record
+of what was compiled. App source and tests define the current implementation.
 
-This is ordinary application documentation after Compile. Keep the generated baseline checkpoint reviewable and
-follow the existing Git workflow for later commits and authorized pushes. Preserve optional planning context and
-immutable Plan/GapSet provenance: `.firstdraft/submitted-foundation-plan.json` and `.firstdraft/gaps.json` record
-what was compiled and are never updated, so where code you write disagrees with them, the code wins. Then follow
-the [notes handoff](#implementation-notes-handoff) and the Skill's
-[order of work](../SKILL.md#hand-off-the-result). Run the [generated tests](#run-the-generated-tests), finish the
-remaining behavior, integrate the selected screen source, and [verify the first preview](#verify-the-first-preview).
-Use [UI continuation](#ui-continuation) for later requested changes.
+Use README's **Behavior to write** as the worklist, adding the section if needed. Reconcile the generated entries
+with placeholder examples, omitted pages or actions with no failing example, agreed work outside the Plan, and
+selected Screen integration. Give each missing item a concrete next action. For an agreement that should outlast
+the task, [keep one current statement](#leave-a-usable-repository) in the relevant app guide or a lasting README
+section. Link to it from the worklist. Keep owner setup and outstanding test coverage in their own sections.
+Describe the agreed purpose, users and main workflows, checking which ones the app can already support.
+This applies to older output with a first-preview checklist in `AGENTS.md` too. Preserve its testing, authorization,
+debugging, and reporting safeguards. Follow the Skill's [order of work](../SKILL.md#hand-off-the-result) for the first
+working preview and [UI continuation](#ui-continuation) for later requested changes.
 
 For later improvements, the public [First Draft changelog](https://github.com/firstdraft/skills/blob/main/CHANGELOG.md)
 provides an ordinary review prompt and an optional reading checkpoint at `.firstdraft/updates.md`.
+
+### Resume the first preview
+
+Work in the materialized app. Inspect Git status where present, existing edits, README, available matching notes and
+Screen sources, current implementation, and the actual setup, test, and browser results. Rebuild the worklist from
+those sources if interrupted before it was written. Check selected journeys even when the specs already pass, the
+worklist is empty, or an earlier session stopped before leaving a note. Continue unfinished work and rerun checks
+whose results are missing or stale. Preserve the existing edits and database. Do not reinitialize or Compile again.
+If you pause deliberately, leave one useful next action and any failing command in the existing notes.
+
+Continuation needs no First Draft login or new CLI capabilities. Follow the app's existing opt-in reporting procedure
+when applicable, and skip remote commands for local-only work. Report missing sources, prerequisites, or observations
+that limit what you can verify and continue independent work.
 
 ### Run the generated tests
 
@@ -633,18 +648,15 @@ bundle exec rspec
 
 Run these rather than `bin/ci`, whose lint and dependency audits are not tests and whose advisories change after
 Compile. A missing README prerequisite, such as PostgreSQL 18 or Chrome for system specs, is a local blocker. Ask
-once before installing system software, naming the exact command.
+once before installing system software if installation is outside the owner's request, naming the exact command.
+Continue work that can be checked without it.
 
 Behavior left to write fails on purpose. Each unwritten behavior that has a stub, from an `owner` subject or one
 First Draft cannot generate yet, has one placeholder example in the spec file where its real example belongs; the
 example raises `NotImplementedError` and says what to write. A request spec that reaches a stub fails until the
-stub is written. A request First Draft left out with no stub, such as a page or an input, fails nothing: the
-README lists it with no spec, so add one as you write it. Tell the user what there is to write, one line per item,
-then write each item and fill in its placeholder example until the specs pass, with one line to the user as each
-is finished. Debug any other failure as your own, as the app's `AGENTS.md` describes. Only then start the preview,
-even where an app's `AGENTS.md` from an earlier Compile says to preview before every item is written. If you come
-to think an item should change or go, stop and ask, with your reasons and what you found; without the user's yes,
-never skip, delete, or loosen an example to get a passing run.
+stub is written. Add coverage as you write omitted behavior with no failing example, such as a page or an input.
+Debug unrelated failures as your own, following the app's `AGENTS.md`, including its handling of generated defects.
+If a test contradicts the agreed behavior, explain why before correcting it and preserve unaffected guarantees.
 
 ### Verify the first preview
 
@@ -687,41 +699,54 @@ platform. Revyl is the Android preview too: its Android device reported System W
 required 120, so an `ANDROID_PREVIEW.md` that leads with the Emulator or says Revyl's Android image has an outdated
 WebView predates that check.
 
+Keep selected Screen and other journey entries in README through their required browser or native verification.
+When a required check is blocked, leave its entry, say what is unverified, and continue unrelated checks. Optional
+credentials only affect journeys that need them. A readiness question like “Can I try the index now?” calls for its
+actual status. Share an unfinished preview only when the owner explicitly asks to see unfinished work. Label the
+preview partial and identify the unwritten or unverified paths.
+
 ### Implementation notes handoff
 
-The planning workspace owns `implementation-notes.md`. Before handing off an application, make its current copy
-available at `.firstdraft/design/implementation-notes.md` inside that application and add a concise discovery line
-to the app's root `AGENTS.md` if one is missing: read that file when present before continuing feature work. Read
-the notes and `.firstdraft/gaps.json` as separate sources; never edit the retained GapSet to mark ordinary work done.
+Recover `implementation-notes.md` for the first preview. Match the actual content to the submitted Plan and Project
+using available identities and sources. For a published Screen selection verify its pinned review, receipt, and
+sources. Inspect the actual app before using the notes. If a consequential choice or source is missing, recover it
+or ask a focused question before inventing a replacement. Proceed with routine or delegated choices you can verify.
 
 | Output mode | What carries the notes |
 | --- | --- |
-| Current-root adoption (`plan compile`, `plan compile --output .`, or `compilation download <id> --output .`) | The CLI moves the planning-root file into `.firstdraft/design/`. Verify it arrived and describes the selected Plan. Only previously tracked archived files are staged; explicitly include untracked notes in the authorized application commit. |
-| Absent output (`plan compile --output ./application`) | The CLI writes the artifact and any sources included in the published screen revision. Copy selected local-only sources and supporting files as the [screen handoff](screen-review.md#use-the-selected-source-in-the-working-app) describes. After verified materialization, copy the notes into the app location above and add discovery guidance. |
-| Retained Compilation download to an absent directory | The artifact does not contain workspace notes. Recover the matching planning notes separately and carry them into the downloaded app; a download alone cannot recover missing notes. |
+| Current-root adoption (`plan compile`, `plan compile --output .`, or `compilation download <id> --output .`) | The CLI moves planning material into `.firstdraft/design/`. Verify what arrived and what is staged. Preserve the owner's tracking choices and keep private originals local. |
+| Absent output (`plan compile --output ./application`) | The CLI writes the artifact and declared sources and assets for the published Screen revision. Reconcile and carry over selected local-only sources, approved assets, required notices, and reviewed, shareable intent. |
+| Retained Compilation download to an absent directory | Recover matching notes separately. The download has no workspace notes. A Compilation linked to a Screen review needs the matching local revision receipt, Plan bytes, and selected sources before download. |
 
-For a manual transfer, inspect any existing destination and reconcile it instead of overwriting it. Compare the
-copied contents with the reviewed notes. Continue maintaining the app copy; a retained planning copy is a handoff
-snapshot, not a second editable authority. On a later download, confirm the notes describe that retained Plan and
-identify later requirements separately rather than silently pairing the artifact with unrelated current notes.
-A retained Compilation linked to a screen review requires the matching local revision receipt, Plan bytes and selected sources
-before download. Restore those in the planning workspace if needed. The CLI verifies them and carries the selected
-screens and assets into either output. For separate output, copy any required companion license notices alongside
-the assets before repository handoff. Identify the selection in the notes and verify the files against it.
-If an approved source is unavailable, recover it or ask the owner to review a reconstruction. Keep private CLI
-state and inspection-only originals out of manual transfers. A manually added `.firstdraft/design/` directory does not establish a resumable planning workspace.
+Compare before copying. Reconcile any local changes, and keep later decisions distinct from the reviewed starting
+point. Follow the [Screen handoff](screen-review.md#use-the-selected-source-in-the-working-app) for selected files and
+notices. Carry shareable agreements into the app's worklist or topic as appropriate. Read retained local notes during
+recovery, and treat earlier copies as historical. Keep private rationale, transcripts, credentials, CLI state, and
+inspection-only originals out of manual transfers and commits. Only track a previously untracked planning file when
+the owner's explicit authorization covers that file and audience. A manually added `.firstdraft/design/` directory
+alone cannot resume an interview.
 
-Use the user's already authorized repository and Git workflow. Compile alone does not authorize a remote
-write. Verify the notes and discovery line in the actual commit before reporting a repository handoff complete;
-for a remote handoff, verify that commit reached the selected repository. If the notes or the authorized transfer
-path are unavailable, report the missing context and remaining step. Do not add a Plan prose key or modify retained
-artifact bytes or their manifest to make the notes appear Compiler-owned.
+### Leave a usable repository
 
-During continuation, read the app's `AGENTS.md`, README, and retained implementation notes before selecting work,
-and follow `AGENTS.md` for the specs. Then implement the agreed behavior and its acceptance examples in ordinary
-source; keep unresolved product questions open. Existing app feature work does not require another Plan submission,
-Compile, or CLI capability probe. Update the notes to reflect remaining behavior without making app setup, runtime,
-or tests depend on them.
+Preserve lasting intent a future developer could not reliably recover from the code, tests, Git, or archived Plan.
+Write one concise current statement in the relevant existing app guide or a focused new page. Link it from the app's
+root `AGENTS.md` if the route is missing. State the constraint and scope, the shareable reason if given, and an
+example when it distinguishes plausible readings. Say what the owner committed to or delegated. Record who suggested
+it only when known and useful. When a choice changes, say what it replaces. Include a trustworthy decision or
+effective date when chronology matters and retain that date on republish. A newer proposal cannot override a
+commitment. Give later agents enough context to revise delegated defaults and preserve owner requirements. Where
+current owner decisions conflict, the app's guidance should tell them to ask and wait before editing the disputed
+behavior. Cover the behavior in application tests where possible.
+
+Check README's description against the working app. Before clearing a verified item, move any lasting decision
+still recorded only there to its app guide. Update links that would disappear with the list. Remove the empty
+section and obsolete links, preserving remaining coverage and owner setup. Retire duplicate statements in working
+notes and keep unresolved work in the README, with any supporting open question linked. Preserve private originals.
+Check the application and tests can run without planning context. For an authorized commit, inspect the staged files
+and commit tree. Verify that a clean checkout can find the topic, its discovery link, and acceptance tests.
+For an authorized remote handoff, also verify the commit reached the destination. Check reachable history before
+sharing. If it contains private material, stop distribution and tell the owner. When the Git workflow is outside the
+request, say which edits are still local.
 
 #### UI continuation
 
@@ -821,7 +846,7 @@ first push.
 | --- | --- |
 | `bin/setup` finished | `firstdraft_cli report progress --step setup` |
 | The first spec run finished | `firstdraft_cli report progress --step specs_first_run --examples <n> --failures <n> --behavior-to-write-failures <n> --items-remaining <n>` |
-| Every item under Behavior to write is written | the same with `--step behavior_written` |
+| Every behavior item is implemented, even if preview checks are pending | the same with `--step behavior_written` |
 | The specs pass | the same with `--step specs_passing` |
 | The preview started | `firstdraft_cli report progress --step preview_started` |
 

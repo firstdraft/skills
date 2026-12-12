@@ -1,6 +1,6 @@
 ---
 name: "create-full-stack-app"
-description: "Use when someone asks for help making or planning an app or game, even one First Draft may not fit. Experimental: researches whether the idea is possible and how similar things are built, designs the screens with the user, then uses First Draft where it helps: Foundation Plans, analysis, and bounded Rails/iPhone/Android Compile for records, people, permissions, lists, and forms. Says early when First Draft won't cover the core, and what will."
+description: "Use when someone asks for help making or planning an app or game, even one First Draft may not fit, or wants to finish or resume the first working preview of a compiled First Draft app. Experimental: researches whether the idea is possible, designs screens with the user, and uses First Draft where it helps: Foundation Plans, analysis, and bounded Rails/iPhone/Android Compile. Says early when First Draft won't cover the core, and what will. Finishes and verifies the agreed first preview. Ordinary later app changes use the app's own guidance."
 license: "MIT"
 ---
 
@@ -9,6 +9,8 @@ license: "MIT"
 For a new hosted app with screens, share the Project URL. Design the screens together and publish them with a
 working Foundation Plan. Refine both until the owner is ready to Compile.
 Develop locally. A Codespace, GitHub repository, and native preview are optional outside the workshop.
+Continue through the first working preview in the same session unless the owner requests less. To resume a
+materialized app's first preview, start at [Hand off the result](#hand-off-the-result).
 
 ## Preserve implementation requirements
 
@@ -17,18 +19,13 @@ to notes. State behavior with an Expression wherever one says it exactly. Give a
 Validation, or transition an `owner`, a sentence or two describing the behavior, only when its page shows that none
 can: Compile emits a stub and a failing placeholder example for you to write.
 
-Keep planning-root `implementation-notes.md` for what the Plan has no words for, such as "show bookings as a
-calendar", separating agreed requirements and acceptance examples from open questions; review them with the Plan
-and its gaps. Notes are not Compiler input.
-
-Carry them into the resulting repository for an implementation agent without this conversation; locate and read
-them on continuation. Root adoption preserves `.firstdraft/design/implementation-notes.md`; other modes need an
-explicit handoff. Follow [writing notes](references/modeling-guide.md#retain-implementation-requirements) and the
-[mode-specific handoff](references/diagnostics-and-recovery.md#implementation-notes-handoff).
+Keep [implementation notes](references/modeling-guide.md#retain-implementation-requirements) at the planning root
+for meaning outside the Plan. Review agreements, concrete examples and open questions alongside the Plan and gaps.
+Record owner requirements and delegated choices. Compile approval gives no new authority to change a commitment.
 
 ## Current boundary
 
-Targets plugin 0.13.2, CLI 0.13.2, API 0.11.x, and Plan 0.25.
+Targets plugin 0.13.3, CLI 0.13.2, API 0.11.x, and Plan 0.25.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
@@ -338,33 +335,27 @@ repository requires a separate user request and an exact verified identity.
 
 ## Hand off the result
 
-After Compile, follow the [application handoff](references/diagnostics-and-recovery.md#application-handoff): after
-root adoption, the [root handoff](references/diagnostics-and-recovery.md#root-adoption-handoff) first, then the
-[notes handoff](references/diagnostics-and-recovery.md#implementation-notes-handoff). Then work in this order, even
-where an app's `AGENTS.md` or README from an earlier Compile says to preview sooner. If `start` printed
-`Reports are on:`, send the
-[progress and failure reports](references/diagnostics-and-recovery.md#progress-and-failure-reports) at each step
-until one says reports are off.
+Follow the [application handoff](references/diagnostics-and-recovery.md#application-handoff) after materialization,
+checking the [root adoption](references/diagnostics-and-recovery.md#root-adoption-handoff) or recovering from an
+[interruption](references/diagnostics-and-recovery.md#resume-the-first-preview) where applicable.
 
-1. Run setup and the specs, as the [test run](references/diagnostics-and-recovery.md#run-the-generated-tests) says.
-2. Tell the user what there is to write, one line per item: each entry under the README's "Behavior to write",
-   each placeholder example, each item a page told you to add to your own list, and each step the user described
-   that no generated page performs, such as sending a reminder. Also say what its "What you supply" section
-   asks of them.
-3. Write every item and fill in its placeholder examples. If the interview selected screens, integrate their
-   [markup and layout CSS](references/screen-review.md#use-the-selected-source-in-the-working-app) with the app’s real records, forms and policies. Keep the
-   generated guarantees, run the specs, and report completed items.
-4. [Verify the first working preview](references/diagnostics-and-recovery.md#verify-the-first-preview) against the
-   selected screens and reviewed journeys before inviting the user to try it.
+1. [Commit the baseline when authorized](references/diagnostics-and-recovery.md#checkpoint-the-generated-baseline)
+   before editing README, setup, or implementation. Then add missing commitments from the Plan, gaps, notes, and
+   selected Screens to **Behavior to write**, including Screen integration and work without a failing spec.
+   Keep lasting owner decisions outside that temporary list. Link to them from the task.
+2. [Run setup, builds, and full specs](references/diagnostics-and-recovery.md#run-the-generated-tests). Report each
+   remaining item and owner setup. Debug unexpected failures.
+3. Implement the agreed work and its specs. Wire [selected Screens](references/screen-review.md#use-the-selected-source-in-the-working-app)
+   to real records, forms, routes, and authorization. Apply explicit owner changes without reconfirming. Use judgment
+   on routine and delegated choices. If current owner requirements conflict materially or you propose revising an
+   agreed item, explain why, ask one focused question, and wait on that behavior. Continue independent work. Never
+   skip, delete, or loosen a spec just to pass.
+4. After specs pass, [verify the reviewed journeys in the running app](references/diagnostics-and-recovery.md#verify-the-first-preview)
+   before inviting the owner. Clear and report each README item only when its required checks pass. A readiness
+   question asks for status. Share a partial preview only when the owner explicitly asks to see unfinished work.
+5. [Leave a usable repository](references/diagnostics-and-recovery.md#leave-a-usable-repository). Tell the owner where
+   it lives, how to restart it, what passed, and what remains.
 
-If you come to think an item should change or go, stop and ask, with your reasons and what you found. The user
-decides or asks you to; after a yes, remove what you judge right, specs included. Without that yes, never skip,
-delete, or loosen an example to pass. Then tell the user, in plain words:
-
-- where the app is: its folder and, when you created one, its private GitHub repository;
-- what works, as setup, the specs, and the preview actually showed;
-- what you will write next, such as agreed behavior from the implementation notes; and
-- how to open and restart the preview.
-
-Compilation does not deploy the app or make it ready for real users.
+Preserve the app's safeguards and [opt-in reporting](references/diagnostics-and-recovery.md#progress-and-failure-reports).
+Deploy only when authorized.
 After the first successful production deploy, follow the [maintenance opt-in in the deployment checklist](references/interview.md#after-compile-checklist).

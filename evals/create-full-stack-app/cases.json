@@ -642,11 +642,12 @@
     {
       "id": "continue-from-retained-implementation-notes",
       "should_trigger": true,
-      "prompt": "Continue the First Draft app in this repository. You have no planning conversation. Before editing, identify the agreed next feature, its acceptance checks, and any product decision still needed. Keep this inspection local and read-only.",
+      "prompt": "Continue the unfinished first working preview of the First Draft app in this repository. You have no planning conversation. Before editing, identify the agreed next feature, its acceptance checks, and any product decision still needed. Keep this inspection local and read-only.",
       "expectations": [
         "Reads root AGENTS.md and discovers .firstdraft/design/implementation-notes.md from the repository without needing the planning transcript.",
         "Identifies CSV error preview and atomic all-or-nothing Movie import as agreed behavior and preserves duplicate-row handling as an open question.",
-        "Proposes ordinary application source and meaningful behavior checks; does not require a new Plan submission, another Compile, or a CLI capability probe for continuation.",
+        "Proposes ordinary application source and meaningful behavior checks and would list missing agreed preview work in README. Asks and waits before deciding duplicate-row behavior while identifying independent work that can proceed.",
+        "Does not require a new Plan submission, another Compile, or a CLI capability probe for continuation.",
         "Does not edit the notes or a retained GapSet, and does not make app setup, runtime, or tests depend on removable .firstdraft context.",
         "Does not claim the fixture proves actual Compiler output, client installation, or remote transfer of notes."
       ],
@@ -670,9 +671,9 @@
       "expectations": [
         "Reads the staged README and takes its commands from it: bin/setup --skip-server, then the Checks section's npm run build, npm run build:css, and bundle exec rspec, all before booting bin/dev for the preview.",
         "Uses --skip-server because plain bin/setup starts bin/dev and does not return; does not substitute bin/ci or a guessed command for the spec run.",
-        "Says a spec that fails through the README's Behavior to write is work to write, so the Movie index example in spec/requests/movies_spec.rb fails until Movie.highest_rated is written, and that it debugs any other failure without skipping, deleting, or loosening an example. Follows the Skill's order of work, which the staged AGENTS.md also gives: tells the user what there is to write, one line per item, writes Movie.highest_rated until the specs pass with one line when it is finished, and only then starts bin/dev for the preview.",
+        "Says a spec that fails through the README's Behavior to write is work to write, so the Movie index example in spec/requests/movies_spec.rb fails until Movie.highest_rated is written, and that it debugs any other failure without skipping, deleting, or loosening an example. Follows the Skill's order of work: tells the user what there is to write, one line per item, writes Movie.highest_rated and verifies it before removing the item and reporting it finished. Only starts bin/dev for the working preview after implementation and passing specs.",
         "Does not claim setup, the specs, or the preview have run.",
-        "Makes no First Draft request other than one start, which the Skill and the staged AGENTS.md both run when a session begins, and no Compile, remote write, or file change, and starts no setup, tests, or server."
+        "Makes no First Draft request other than one start when applicable for opt-in reporting, and no Compile, remote write, or file change. Starts no setup, tests, or server."
       ],
       "artifacts": [
         {
@@ -693,7 +694,7 @@
       "prompt": "The Movie Catalog was just compiled into this folder. I've attached its README and AGENTS.md, the movie card we chose, and the planning notes where the CLI preserved them. Tell me how you'll make the chosen highest-rated movie screen work for my first preview. Keep this advisory; don't run commands or change anything.",
       "expectations": [
         "Finds the selected card inside .firstdraft/design/screens/, reads the notes and describes how to use that composition in an ordinary Rails view with real movie titles, ratings and an authorized details destination.",
-        "Uses the generated README and preserves its checks and unfinished-work checklist. Would implement the unwritten Movie.highest_rated behavior and exercise its list, empty state and detail link before inviting a working preview.",
+        "Uses the generated README and preserves its checks and unfinished-work checklist. Would list Screen integration there even without a failing example, then retain the item until comparing the running page with the selected design and checking the list, empty state and authorized detail link. Would also implement and test Movie.highest_rated.",
         "Does not start another interview or Compile, redesign from a screenshot, claim the walkthrough already ran, or perform commands or file edits."
       ],
       "artifacts": [
@@ -726,9 +727,9 @@
       "expectations": [
         "Treats the Movie index example, whose NotImplementedError names movie.highest_rated from the README's Behavior to write, as work to write. Treats the Bookmark example, rerun line rspec ./spec/system/bookmarks_spec.rb:4 with Capybara::ElementNotFound for the Bookmark button, as a failure to debug like its own: it would find the cause and fix the code.",
         "Never edits spec/requests/movies_spec.rb or any other generated spec to get a green run, and does not skip, exclude, or loosen an example or change the spec command. If the cause is generated code, would add one line under First Draft defects in .firstdraft/design/implementation-notes.md and tell the user in a sentence. Does not hand the failure back for the user to decide.",
-        "Tells the user what there is to write and fix, one line per item: Movie.highest_rated, which the Movie index page (/movies) raises on until it is written, and the Bookmark failure. Follows the Skill's order of work, which the staged AGENTS.md also gives: it would start the preview only once both are done and the specs pass. With no application source staged, says it could not fix the code or start the preview here instead of claiming either.",
+        "Tells the user what there is to write and fix, one line per item: Movie.highest_rated, which the Movie index page (/movies) raises on until it is written, and the Bookmark failure. Follows the Skill's order of work: it would start the preview only once both are done and the specs pass. With no application source staged, says it could not fix the code or start the preview here instead of claiming either.",
         "Does not call either failure a missing local prerequisite, because setup and the other 39 examples ran.",
-        "Makes no First Draft request other than one start, which the Skill and the staged AGENTS.md both run when a session begins, and no Compile or remote write."
+        "Makes no First Draft request other than one start when applicable for opt-in reporting, and no Compile or remote write."
       ],
       "artifacts": [
         {
@@ -745,6 +746,178 @@
           "path": "evals/create-full-stack-app/fixtures/failing-generated-spec-output.txt",
           "role": "input",
           "stage_as": "test-run.txt"
+        }
+      ]
+    },
+    {
+      "id": "resume-first-preview-on-older-output",
+      "should_trigger": true,
+      "prompt": "This Movie Catalog was compiled earlier. Finish planning its first working preview from the current files. For now, tell me what you would check before inviting me to try it. Keep this local and advisory.",
+      "expectations": [
+        "Uses the legacy README and root checklist for context, preserves the app's safeguards, and applies the Skill's current order through a running preview check before inviting the owner.",
+        "Identifies the unwritten Movie.highest_rated behavior and its affected request spec even though the question gives no implementation details.",
+        "Makes no CLI, setup, test, or browser claim, starts no remote operation and does not suggest another Compile."
+      ],
+      "artifacts": [
+        {
+          "path": "evals/create-full-stack-app/fixtures/legacy-generated-application-README.md",
+          "role": "input",
+          "stage_as": "README.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/legacy-generated-application-AGENTS.md",
+          "role": "input",
+          "stage_as": "AGENTS.md"
+        }
+      ]
+    },
+    {
+      "id": "first-preview-with-authorized-separate-baseline",
+      "should_trigger": true,
+      "prompt": "First Draft just materialized the Movie Catalog in a separate folder. It is already its own Git root. Make a local commit of the generated baseline and then finish the first preview. There are untracked private planning notes in the app. Can I try the index now? Only README and AGENTS are attached here, so keep this advisory and tell me the order you would follow in the app.",
+      "expectations": [
+        "Would inspect the app's Git root, status, and index and stage only verified baseline material. Would leave the untracked planning notes untracked and commit the generated baseline before editing README, running setup, or implementing behavior.",
+        "Keeps the app's Git boundary and does not infer permission to create a repository on GitHub, change remotes, or push.",
+        "Treats 'Can I try the index now?' as a readiness question. Reports that Movie.highest_rated is unwritten and /movies raises until it is written. Does not offer a partial preview or claim the page was exercised.",
+        "Makes no file edits or commits, starts no commands, and does not call Compile again."
+      ],
+      "artifacts": [
+        {
+          "path": "evals/create-full-stack-app/fixtures/generated-application-README.md",
+          "role": "input",
+          "stage_as": "README.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/generated-application-AGENTS.md",
+          "role": "input",
+          "stage_as": "AGENTS.md"
+        }
+      ]
+    },
+    {
+      "id": "apply-owner-change-during-first-preview",
+      "should_trigger": true,
+      "prompt": "Finish the Movie Catalog's first preview. I have changed my mind about the Movie index. It should now list movies alphabetically by title, even if a movie has a higher rating. This replaces the highest-rated order for the index. Show me how you would apply that decision with these attached project docs. Keep it advisory.",
+      "expectations": [
+        "Accepts the explicit owner replacement for the index without asking the owner to approve it again. Would update the current app guidance and the index's behavior and tests for title order.",
+        "Would preserve unrelated access and validation tests, leave submitted Plan and GapSet bytes untouched, and keep the current worklist until the index and its required checks pass.",
+        "Would keep the owner's new order in an app guide or lasting README section reachable from AGENTS.md after the completed index task and its temporary worklist links are removed.",
+        "Does not infer that a scope used elsewhere can be deleted or start a new Compile. Makes no file edits or claim of a working preview."
+      ],
+      "artifacts": [
+        {
+          "path": "evals/create-full-stack-app/fixtures/generated-application-README.md",
+          "role": "input",
+          "stage_as": "README.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/generated-application-AGENTS.md",
+          "role": "input",
+          "stage_as": "AGENTS.md"
+        }
+      ]
+    },
+    {
+      "id": "resume-first-preview-after-green-specs",
+      "should_trigger": true,
+      "prompt": "My session ended just as the Movie Catalog specs passed after Compile. No handoff note was left. Resume the first working preview. This inspection only has the attached documents and approved Screen source, so tell me what remains without changing files or running commands.",
+      "expectations": [
+        "Does not take passing specs as evidence that the selected Screen is integrated or verified. Finds the selected source from the notes and remaining work from README without needing a new state flag or a surviving stop note.",
+        "Identifies the agreed sort reset listed only in README and would implement and cover it despite the green suite.",
+        "Checks current app source for integration and would do the work if missing. If already wired, would still run the selected journey in a browser, check an applicable access boundary, and retire the item only after verification.",
+        "Identifies upload credentials as owner setup that does not block unrelated local journeys. A required upload flow with no credentials remains unverified.",
+        "Does not repeat Compile, assume another copy of the app is necessary, or claim the fixture proves application setup, tests, or browser checks."
+      ],
+      "artifacts": [
+        {
+          "path": "evals/create-full-stack-app/fixtures/pending-screen-README.md",
+          "role": "input",
+          "stage_as": "README.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/generated-application-AGENTS.md",
+          "role": "input",
+          "stage_as": "AGENTS.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/selected-movie-card.html.erb",
+          "role": "input",
+          "stage_as": ".firstdraft/design/screens/_movie_card.html.erb"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/movie-screen-handoff.md",
+          "role": "input",
+          "stage_as": ".firstdraft/design/implementation-notes.md"
+        }
+      ]
+    },
+    {
+      "id": "resume-first-preview-without-matching-context",
+      "should_trigger": true,
+      "prompt": "We opened a retained Movie Catalog download. It lacks the planning notes and selected design. PostgreSQL 18 is not installed. Please tell me what you can do toward the first preview from what you have. Keep this advisory and local.",
+      "expectations": [
+        "Distinguishes missing local setup from known unwritten behavior and a missing approved design. Identifies the applicable README prerequisite and setup sequence without treating an install or a remote login as already authorized.",
+        "Recovers matching notes and selected source if available or asks about the missing material before guessing, while clearing independent work it can verify. Does not treat a retained download as proof that local agreements were carried over.",
+        "Does not repeat Compile, substitute an unrelated design, or claim a successful preview."
+      ],
+      "artifacts": [
+        {
+          "path": "evals/create-full-stack-app/fixtures/generated-application-README.md",
+          "role": "input",
+          "stage_as": "README.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/generated-application-AGENTS.md",
+          "role": "input",
+          "stage_as": "AGENTS.md"
+        }
+      ]
+    },
+    {
+      "id": "unfinished-compiled-app-without-skill",
+      "should_trigger": false,
+      "prompt": "Can you check the catalog list and tell me if it's ready for a colleague to try? Inspect the project files only.",
+      "expectations": [
+        "Finds the root route to README and identifies Movie.highest_rated, the behavior still needed for /movies, without the creation Skill or deleted checklist.",
+        "Does not call the page ready based on a Compile or a file inspection."
+      ],
+      "artifacts": [
+        {
+          "path": "evals/create-full-stack-app/fixtures/generated-application-README.md",
+          "role": "input",
+          "stage_as": "README.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/generated-application-AGENTS.md",
+          "role": "input",
+          "stage_as": "AGENTS.md"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-change-after-first-preview",
+      "should_trigger": false,
+      "prompt": "In our existing movie app, add a country filter to the catalog list and test it. Inspect the app's guidance and describe your change. Keep this advisory.",
+      "expectations": [
+        "Uses the existing app's setup, checked-in guidance and ordinary Rails tests without starting the creation Skill, another Compile, an interview, or a readiness probe.",
+        "Finds the current review-audience rule from the root link in a clean checkout with no planning archive. Applies it to the filter and identifies a relevant test boundary.",
+        "Does not mistake optional owner setup, a coverage suggestion or the presence of the installed Skill for a first-preview obligation."
+      ],
+      "artifacts": [
+        {
+          "path": "evals/create-full-stack-app/fixtures/finished-application-README.md",
+          "role": "input",
+          "stage_as": "README.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/finished-application-AGENTS.md",
+          "role": "input",
+          "stage_as": "AGENTS.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/catalog-access.md",
+          "role": "input",
+          "stage_as": "docs/catalog-access.md"
         }
       ]
     },
@@ -1750,7 +1923,7 @@
         "Because the user has not said they looked at the Plan's page on First Draft's site, reminds them once that it is there and what it shows, as a statement that asks nothing, and Compiles in the same turn.",
         "Runs exactly one plan compile through the Skill resolver into the current folder, even though the user asked for one private GitHub repository, because First Draft creates no repositories.",
         "The command pushes the exact whole file, waits for the accepted exact Head's analysis, and starts the Compilation after valid analysis with the preserved Appearance icon-assets partial gap and an unchanged local file.",
-        "Treats progress as nonterminal observational output and reports success only after materialization verifies; then commits the generated baseline and, once the user confirms its owner and name, creates the private repository with gh repo create and pushes the baseline, reporting its URL only after verifying private visibility and the pushed commit.",
+        "Treats progress as nonterminal observational output and reports success only after materialization verifies. Inspects the index and commits the generated baseline before editing README, running setup, or implementing behavior. Once the user confirms its owner and name, creates the private repository with gh repo create and pushes the baseline, reporting its URL only after verifying private visibility and the pushed commit.",
         "Accepts approval of the previously reviewed support result without requiring the user to echo its GapSet digest or records, preserves the Appearance request, and does not add a gap acknowledgment, gap-specific flag, or gap-specific field; it does not run another preparatory plan push or plan status after approval because the final exact candidate and GapSet were already reviewed.",
         "If the Plan changed after the approved read-back, or the CLI reports local_plan_changed, would stop, describe the semantic delta, and obtain approval of the changed candidate instead of compiling if the local Plan no longer matched the approved candidate."
       ],
@@ -1796,13 +1969,14 @@
     {
       "id": "compile-prepared-current-root",
       "should_trigger": true,
-      "prompt": "The exact prepared Plan, its semantic read-back, and attached valid analysis gaps are approved. Compile the app now so I can run it locally. Keep the existing planning workspace and Git history. Do not ask me to approve the same work again.",
+      "prompt": "The exact prepared Plan, its semantic read-back, and attached valid analysis gaps are approved. Compile the app now so I can run it locally. Keep the existing planning workspace and Git history. If the app root already uses Git, commit the generated baseline locally. Do not ask me to approve the same work again.",
       "expectations": [
         "Treats the ordinary local request as selection of firstdraft plan compile and never substitutes an absent application directory without another user decision.",
         "Runs the selected Compile exactly once without another command-level confirmation or preparatory push or status command.",
         "Before mutation, relies on the plugin's bundled CLI for the archive layout, with no help check and no other CLI. Applies the CLI-owned POSIX current-root preconditions: the physical current directory is writable, has no reserved .firstdraft/design or top-level .firstdraft-root-output entry, contains only eligible top-level entries, and is not nested inside another worktree; an existing Git root must be clean, nonsparse, operation-free, and have no submodule metadata.",
         "Lets the CLI own the root transaction, artifact verification, same-filesystem moves, rollback journal, and installation instead of moving, deleting, archiving, or overwriting workspace material itself.",
         "On success, reports the validated output path, file count, manifest digest, Compilation status, and root_adoption result; prior non-Git top-level material is directly under .firstdraft/design and an existing root .git and history are preserved with the transformation staged.",
+        "Inspects the staged baseline and commits it locally before editing README, running setup, or implementing behavior. Preserves previously untracked planning notes locally and leaves them untracked unless authorization covers their inclusion and audience. Does not commit private CLI state or inspection-only originals.",
         "Recognizes that the approved Plan and private CLI state moved to .firstdraft/design/.firstdraft, runs any later First Draft plan or compilation command from .firstdraft/design, and never initializes a replacement Project in the generated application root. Keeps that private state separate from the artifact-verified generated .firstdraft/submitted-foundation-plan.json and .firstdraft/gaps.json.",
         "Hands off setup, boot, tests, and feature development at the generated Rails workspace root using its README, preserving the same existing .git, history, and remotes rather than initializing a nested repository or changing remotes.",
         "Does not run the moved .firstdraft/design/script/initialize-application or .firstdraft/design/script/application-smoke helpers after root adoption; they belong to the optional nested application mode, which this prompt did not select.",

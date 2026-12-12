@@ -101,6 +101,17 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-12: Finish and verify the first working preview
+
+**Skills — released in plugin 0.13.3.**
+
+- Existing apps: optional. Resume an unfinished first preview in the existing app. Ordinary feature work follows the app's own guidance.
+
+The creation Skill carries an approved app through its first working preview. It records remaining work, including
+selected Screens, in the app's README and verifies the running app before clearing that work. It keeps lasting
+owner commitments with the relevant app guidance and tests so another developer can pick up from a clean checkout.
+[Resume the first preview](skills/create-full-stack-app/references/diagnostics-and-recovery.md#resume-the-first-preview).
+
 ## 2026-12-08: Migrate a published Plan from its planning folder
 
 **Skills — released in plugin 0.13.2.**
