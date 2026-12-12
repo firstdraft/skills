@@ -184,14 +184,15 @@ cannot express. Keep it in three lists, then the after-Compile steps:
 
 - `## What First Draft builds`: a line or two naming the Plan and its gaps file; do not copy them.
 - `## What is built otherwise`: each agreed requirement outside the Plan, with relevant Entities or interactions,
-  useful rationale, and a few acceptance examples; and each part of the idea that First Draft does not cover, with
+  shareable rationale, and a few acceptance examples; and each part of the idea that First Draft does not cover, with
   where it will be built, such as native Swift in the generated `ios/` project.
 - `## Feasibility findings and open questions`: what research found and its known limits, with source links, and
   each unresolved question or proposal.
 - `## After Compile`: the applicable [after-Compile checklist](interview.md#after-compile-checklist).
 
-Keep it concise and revise it when the user's decisions change; it is not a transcript, task database, or second
-structured Plan.
+Keep it concise and revise it when the user's decisions change. Record references to the selected Screen source.
+Indicate whether a consequential choice is an explicit owner requirement or a delegated default, and leave unknown
+origin unknown. Leave private sources and interview transcripts in their existing private locations.
 
 For example, an agreed CSV import may need to preview all row errors before saving anything and save a valid file
 as one transaction. Record examples such as "one invalid row leaves all records unchanged" and "a valid file saves
@@ -212,10 +213,10 @@ Keep these outcomes distinct:
 
 Notes may refer to a structured subject or its gap, but do not duplicate the Plan or keep a gap list in the notes.
 Before Compile, summarize outstanding agreed behavior and open questions during the existing semantic read-back.
-Use the [output-mode handoff](diagnostics-and-recovery.md#implementation-notes-handoff) to preserve and discover the
-notes in the application repository. The implementation agent may have neither this conversation nor the original
-planning workspace. The Compiler does not interpret the notes, and app setup, runtime, and tests must remain
-independent of removable `.firstdraft/` context.
+Use the [output-mode handoff](diagnostics-and-recovery.md#implementation-notes-handoff) to recover these agreements
+for the first preview. Keep lasting intent in [the app's own guidance](diagnostics-and-recovery.md#leave-a-usable-repository)
+so a later developer can work from a clone. App setup, runtime, and tests must remain independent of removable
+`.firstdraft/` context.
 
 ## Choose Home
 

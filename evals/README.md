@@ -27,6 +27,12 @@ pages' example Plans, what the Service reported for each, and the page tests are
   - `precompile-drawing-board-read-back`, then `compile-prepared-drawing-board-application`.
 - Give the executing agent only its prompt, the Skill, and its input artifacts, not the expectations. Stage
   model-only artifacts outside the workspace that root adoption will archive.
+- Run `unfinished-compiled-app-without-skill` without the plugin or Skill text. Run
+  `ordinary-change-after-first-preview` with the plugin installed and no invocation in the prompt. The staged
+  documents are lightweight discovery inputs. Use a materialized app and actual browser observations for a
+  first-preview or clean-clone runtime claim.
+- The current and legacy Movie Catalog guidance fixtures use the matching root guide and selected README
+  sections. The Movie Catalog entries are synthetic.
 - The interview case attaches
   [`create-full-stack-app/references/candidate-interview-protocol.md`](create-full-stack-app/references/candidate-interview-protocol.md).
   The protocol is evaluator-facing and is not packaged with the Skill.

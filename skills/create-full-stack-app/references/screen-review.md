@@ -171,10 +171,10 @@ layout. Show the current selection with the read-back, invite corrections, and w
 Root adoption retains the planning folder under `.firstdraft/design/`. For a separate output compiled with
 `--revision`, the CLI carries the published board’s declared sources and assets there. For a local walkthrough
 followed by ordinary Plan Compile, copy the selected files into `.firstdraft/design/screens/` in the separate
-output. In either mode, include selected ERB partials and license notices outside the board’s file list, verify
-the handoff against the recorded fingerprints, and carry the [implementation notes](diagnostics-and-recovery.md#implementation-notes-handoff).
-After the generated baseline's setup, specs, and listed unwritten behavior, integrate the selected HTML or ERB
-and its layout and component styles. Compile has already written the Plan’s approved theme into
+output. Include selected, shareable ERB partials and required license notices outside the board’s file list, verify
+the handoff against recorded fingerprints, and check the [matching notes](diagnostics-and-recovery.md#implementation-notes-handoff).
+List the integration in README's **Behavior to write** as soon as the app is in place. After the generated baseline's
+setup and first spec run, integrate the selected HTML or ERB and its layout and component styles. Compile has already written the Plan’s approved theme into
 `app/assets/stylesheets/theme.css`. Use those variables in the screen styles. Leave any preview-only token
 definitions in the design folder so they cannot override the approved settings. Keep the chosen structure while
 replacing fixture values with authorized records, real routes, form bindings, and validation feedback. Use the
@@ -182,5 +182,5 @@ app's installed components and assets. Keep preview wrappers and example-only ac
 
 Walk through the same roles, examples, and device widths in the running application before inviting the owner to
 the first working preview. Check both an allowed action and a meaningful denial or error when the journey has
-one. Honor the existing preview-override rules if the owner wants an earlier look. Subsequent edits belong to
-the application. The retained design records the reviewed starting point.
+one. Keep the worklist entry until those checks pass. Subsequent edits belong to the application. The retained
+design records the reviewed starting point.

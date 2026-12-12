@@ -111,14 +111,23 @@ test("documentation roles are routed and retrieval-sized", async () => {
       "utf8",
     ),
   ).cases;
-  assert.equal(
-    cases.filter(({ should_trigger: shouldTrigger }) => !shouldTrigger).length,
-    2,
-    "the two non-trigger controls must remain the only should_trigger: false cases",
+  assert.deepEqual(
+    cases.filter(({ should_trigger: shouldTrigger }) => !shouldTrigger).map(({ id }) => id).sort(),
+    [
+      "ordinary-change-after-first-preview",
+      "standalone-data-analysis",
+      "unfinished-compiled-app-without-skill",
+      "unrelated-rails-maintenance",
+    ],
+    "the non-trigger controls cover later app work, no-Skill discovery, and unrelated requests",
   );
 
+  // Staged Markdown links are relative to their evaluation workspace destinations.
+  const stagedArtifacts = new Set(cases.flatMap(({ artifacts = [] }) =>
+    artifacts.filter(({ stage_as }) => stage_as).map(({ path: file }) => path.join(repository, file)),
+  ));
   const currentDocumentation = [
-    ...trackedFiles().filter((file) => file.endsWith(".md")),
+    ...trackedFiles().filter((file) => file.endsWith(".md") && !stagedArtifacts.has(file)),
     path.join(repository, "evals", "README.md"),
   ];
   for (const file of new Set(currentDocumentation)) {
@@ -2414,6 +2423,7 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   );
   hasExpectation(movie, "pushes the exact whole file", "accepted exact Head's analysis");
   hasExpectation(movie, "progress as nonterminal observational output");
+  hasExpectation(movie, "Inspects the index", "before editing README, running setup, or implementing behavior");
   hasExpectation(movie, "gh repo create", "verifying private visibility and the pushed commit");
   hasExpectation(movie, "reviewed nonempty GapSet", "does not ask for a second confirmation");
   hasExpectation(
@@ -2485,6 +2495,7 @@ test("product Compile and retained Compilation evals match the CLI contract", as
     "existing root .git and history are preserved",
     "transformation staged",
   );
+  hasExpectation(root, "Inspects the staged baseline", "before editing README, running setup, or implementing behavior");
   hasExpectation(
     root,
     "Plan and private CLI state moved to .firstdraft/design/.firstdraft",
@@ -2495,6 +2506,19 @@ test("product Compile and retained Compilation evals match the CLI contract", as
     root,
     "non-Git root stays non-Git",
     "no GitHub repository",
+  );
+
+  const separate = evaluation("first-preview-with-authorized-separate-baseline");
+  hasExpectation(separate, "Git root, status, and index", "before editing README, running setup, or implementing behavior");
+  hasExpectation(separate, "Keeps the app's Git boundary", "or push");
+  hasExpectation(separate, "readiness question", "Does not offer a partial preview");
+
+  const skill = await readFile(path.join(skillsDirectory, "create-full-stack-app", "SKILL.md"), "utf8");
+  const handoff = skill.slice(skill.indexOf("## Hand off the result\n"));
+  assert.match(
+    handoff,
+    /1\. \[Commit the baseline when authorized\][\s\S]*?Then add missing commitments[\s\S]*?2\. \[Run setup, builds, and full specs\][\s\S]*?3\. Implement the agreed work/,
+    "the handoff checkpoints an authorized baseline before README edits, setup, and implementation",
   );
 
   const semantic = evaluation("compile-semantic-diagnostics");

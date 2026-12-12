@@ -1,16 +1,22 @@
 # Application guidance
 
-Work on this repository as ordinary application source. You may edit every file, replace a starter choice when
-needed, and add features with conventional Rails or established gems. No further Compile is required.
-If retained, `.firstdraft/submitted-foundation-plan.json` and `.firstdraft/gaps.json` record what was compiled.
-They are never updated and do not govern this code: where the code disagrees with them, the code wins.
-`.firstdraft/design/implementation-notes.md`, if retained, holds product decisions and open questions; keep it
-current. This context is removable and is not required to run or test the app.
+Edit the application's code, configuration, tests, and docs directly. You can replace starter choices and add
+features with conventional Rails or established gems. No further Compile is required.
+Keep `.firstdraft/submitted-foundation-plan.json` and `.firstdraft/gaps.json` unchanged if retained. They record
+what was compiled. Read the current code and tests to understand the app's behavior.
+`.firstdraft/design/implementation-notes.md`, if retained, may hold additional decisions and open questions from
+planning. Local setup and verification work without this context.
 
-`README.md` owns setup, commands, preview, and database continuation. For screens or interactions, use
-the UI task index to select the relevant sections. Read `DEPLOY.md` before deployment.
+[README.md](README.md) owns setup, commands, preview, and database continuation. For screens or interactions, use
+the [UI task index](UI.md#task-index) to select the relevant sections. Read [DEPLOY.md](DEPLOY.md) before deployment.
 Inspect existing code before adding a parallel stack. Keep the README's product description and operating
 instructions accurate as behavior changes.
+
+Use your judgment for routine and delegated choices. Follow explicit owner changes. If two current owner
+requirements are incompatible and the difference matters, ask one focused question with your recommendation.
+Leave only the disputed behavior unchanged until answered. Continue independent work.
+Keep lasting owner decisions in the README or a relevant app guide linked from here. When one changes,
+update its current statement and say what it replaces.
 
 When asked to review First Draft updates, use the public
 [First Draft changelog](https://github.com/firstdraft/skills/blob/main/CHANGELOG.md).
@@ -39,18 +45,8 @@ That reading checkpoint is not a runtime dependency.
   the specific detector in `.active_record_doctor.rb`.
 - Bulk writes bypass validations and callbacks. Their writer owns recomputing derived/counter values; do not
   base authorization or uniqueness on cached fields.
-- Take these steps in order before other work. The first preview waits for step 3.
-  1. Run setup and the specs.
-  2. Tell the user what there is to write, one line per item under README.md's Behavior to write. If README.md has
-     a What you supply section, also tell the user what it asks of them; the first preview does not wait for it.
-  3. Write every item under Behavior to write, even one that no failing spec names, and fill in every placeholder
-     example, until the specs pass. As each item is finished, delete its entry and tell the user in one line. A
-     stubbed scope or event raises `NotImplementedError`, a stubbed Policy rule returns `false`, the spec of other
-     behavior First Draft left out fails with the error its item names, and a placeholder example raises
-     `NotImplementedError` until you replace it with a real one.
-  4. Start the preview.
-- If you come to think an item should change or go, stop and ask the user, giving your reasons and what you found.
-  The user decides, or asks you to decide. After a yes, remove what you judge right, specs included.
+- If you propose to revise or drop a requirement in the README worklist, explain what you found and ask the user.
+  Wait for their decision or delegation before acting on your proposal, including removing its code or specs.
 - Debug any other failure as you would your own: find the cause and fix the code. Without the user's yes,
   never skip, delete, or loosen an example to get a green run; change a spec only when it contradicts the
   behavior the app should have, and give the reason to the user, and in the commit message when this folder is a
