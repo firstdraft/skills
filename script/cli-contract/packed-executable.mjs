@@ -15,6 +15,7 @@ import {
   cliPackageVersion,
   compilationId,
   compilationTarget,
+  compileArgs,
   configuredApiUrl,
   foundationPlanFormat,
   projectId,
@@ -102,10 +103,9 @@ export async function verifyPackedExecutable(context) {
     context.installationDirectory,
   );
   assert.equal(compileHelp.status, 0);
-  assert.match(compileHelp.stdout, /firstdraft plan compile\n/);
   assert.match(
     compileHelp.stdout,
-    /firstdraft plan compile --output <absent-directory\|\.>/,
+    /firstdraft plan compile --revision <uuid> --analysis <uuid> \[--output <absent-directory\|\.>\]/,
   );
   assert.match(
     compileHelp.stdout,
@@ -187,7 +187,7 @@ export async function verifyPackedExecutable(context) {
   mkdirSync(existingOutput);
   const protectedOutput = invokeExecutable(
     context.executable,
-    ["plan", "compile", "--output", existingOutput],
+    [...compileArgs, "--output", existingOutput],
     context.installationDirectory,
   );
   assertErrorEnvelope(protectedOutput, "invalid_output_path", { status: 2 });

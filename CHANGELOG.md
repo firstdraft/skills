@@ -101,9 +101,21 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-12: Compile the exact Revision and Analysis you reviewed
+
+**Skills — released in plugin 0.14.0.**
+
+- Existing apps: nothing to do. When resuming a Plan, update the plugin and review the current Revision and Analysis before the next Compile.
+
+The same Plan can have a different screen layout or a fresh Analysis with different gaps. The
+[read-back](skills/create-full-stack-app/SKILL.md#read-back-and-approve-the-candidate-before-compile)
+identifies both the published Revision and its Analysis, including for Plan-only Projects.
+Approve the app after seeing that pair. Compile checks that both still match and leaves unpublished
+edits in place. Plan format 0.25 and existing Screen links stay the same.
+
 ## 2026-12-12: Follow the design from the first Screen
 
-**Skills — released in plugin 0.13.3.**
+**Skills — released in plugin 0.14.0.**
 
 - Existing apps: nothing to do. Continue existing designs from their current Project and files.
 
@@ -114,7 +126,7 @@ still gets a link to the exact revision you review before Compile.
 
 ## 2026-12-12: Finish and verify the first working preview
 
-**Skills — released in plugin 0.13.3.**
+**Skills — released in plugin 0.14.0.**
 
 - Existing apps: optional. Resume an unfinished first preview in the existing app. Ordinary feature work follows the app's own guidance.
 

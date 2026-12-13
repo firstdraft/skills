@@ -12,9 +12,12 @@ import path from "node:path";
 import {
   analysisId,
   compilationId,
+  compileArgs,
   projectId,
+  revisionId,
   staleAnalysisId,
   storedApiUrl,
+  unrelatedId,
 } from "./config.mjs";
 import {
   acceptedPlanResponse,
@@ -31,29 +34,75 @@ import {
   assertErrorEnvelope,
   initializedProject,
   invokeRunner,
+  pinRemoteState,
   planPath,
   progressMessages,
   sequenceFetch,
   sha256,
 } from "./harness.mjs";
 
+const directArgs = [...compileArgs, "--output", "./application"];
+
 export async function verifyPlanJourney(context) {
   const moviePlan = readFileSync(context.moviePlanPath);
-  await verifyHappyDirectCompile(context, moviePlan);
+  await verifyHappyDirectCompile(context, moviePlan, false);
+  await verifyHappyDirectCompile(context, moviePlan, true);
   await verifyHappyRootCompile(context, moviePlan);
   await verifyDirectOutputRecheck(context, moviePlan);
-  await verifyStaleAnalysisGeneration(context, moviePlan);
+  await verifyReviewedPair(context, moviePlan);
+  await verifyStartPreconditions(context, moviePlan);
   await verifySameGenerationDifferentHead(context, moviePlan);
   await verifyStaleLocalBytes(context, moviePlan);
   await verifyAmbiguousPhases(context, moviePlan);
   await verifyDiagnosticsStopCompilation(context, moviePlan);
 }
 
+async function publishedProject(context, label, planSource, hasScreens = false) {
+  const cwd = await initializedProject(context, label, { planSource });
+  if (hasScreens) {
+    const digest = sha256(planSource);
+    pinRemoteState(cwd, { etag: `"sha256:${digest}"` });
+    prepareScreenReview(cwd, digest);
+    return cwd;
+  }
+
+  const calls = [];
+  const pushed = await invokeRunner(context.runCli, ["plan", "push"], cwd, {
+    fetchFunction: sequenceFetch([acceptedPlanResponse(planSource)], calls),
+  });
+  assert.equal(pushed.status, 0, pushed.stderr);
+  assert.deepEqual(JSON.parse(pushed.stdout).project, { id: projectId, graph_version: 1 });
+  assert.deepEqual(calls.map(({ init }) => init.method), ["PUT"]);
+  assert(Buffer.from(calls[0].init.body).equals(planSource));
+  assert.equal(new Headers(calls[0].init.headers).get("if-none-match"), "*");
+  return cwd;
+}
+
+const screenSource = "<h1>Movies</h1>";
+
+function prepareScreenReview(cwd, planDigest) {
+  const sources = {
+    "movies.html": screenSource,
+    "board.json": JSON.stringify({
+      assets: [],
+      screens: [{ id: "movies", name: "Movies", source: "movies.html" }],
+    }),
+  };
+  mkdirSync(path.join(cwd, "screens"));
+  const files = {};
+  for (const [name, content] of Object.entries(sources)) {
+    writeFileSync(path.join(cwd, "screens", name), content);
+    files[name] = sha256(Buffer.from(content));
+  }
+  writeFileSync(
+    path.join(cwd, ".firstdraft", "screen-review.json"),
+    JSON.stringify({ id: revisionId, plan_sha256: planDigest, files }),
+  );
+}
+
 async function verifyHappyRootCompile(context, planSource) {
   if (process.platform === "win32") return;
-  const cwd = await initializedProject(context, "compile-root-happy", {
-    planSource,
-  });
+  const cwd = await publishedProject(context, "compile-root-happy", planSource);
   writeFileSync(path.join(cwd, "product-notes.md"), "Design notes\n");
   const digest = sha256(planSource);
   const gapsSource = `${JSON.stringify(gapSetDocument({ headSourceSha256: digest }), null, 2)}\n`;
@@ -80,12 +129,11 @@ async function verifyHappyRootCompile(context, planSource) {
   const calls = [];
   const result = await invokeRunner(
     context.runCli,
-    ["plan", "compile"],
+    compileArgs,
     cwd,
     {
       fetchFunction: sequenceFetch(
         [
-          acceptedPlanResponse(planSource),
           jsonResponse(analysisProjection("valid", { headSourceSha256: digest })),
           jsonResponse(queued, 202, {
             Location: queued.compilation.status_path,
@@ -116,7 +164,7 @@ async function verifyHappyRootCompile(context, planSource) {
     },
   });
   assert.deepEqual(progressMessages(result), [
-    "First Draft: Analyzing Foundation Plan...",
+    "First Draft: Checking the approved Revision and Analysis...",
     "First Draft: Foundation Plan analysis valid.",
     "First Draft: Compiling application...",
     "First Draft: Application compiled.",
@@ -146,15 +194,16 @@ async function verifyHappyRootCompile(context, planSource) {
   assert.equal(existsSync(path.join(cwd, ".git")), false);
   assert.deepEqual(
     calls.map(({ init }) => init?.method),
-    ["PUT", "GET", "POST", "GET", "GET"],
+    ["GET", "POST", "GET", "GET"],
   );
 }
 
-async function verifyHappyDirectCompile(context, planSource) {
-  const cwd = await initializedProject(context, "compile-direct-happy", {
-    planSource,
-  });
+async function verifyHappyDirectCompile(context, planSource, hasScreens) {
+  const label = hasScreens ? "compile-direct-screens" : "compile-direct-plan";
+  const cwd = await publishedProject(context, label, planSource, hasScreens);
   const digest = sha256(planSource);
+  const revision = { id: revisionId, has_screens: hasScreens };
+  const changes = hasScreens ? { screen_revision_id: revisionId } : {};
   const output = path.join(cwd, "application");
   const artifact = compilationArtifact(digest, {
     foundationPlanSha256: digest,
@@ -165,23 +214,24 @@ async function verifyHappyDirectCompile(context, planSource) {
     headSourceSha256: digest,
     graphVersion: 1,
     analysisRunId: analysisId,
+    changes,
   });
   const succeeded = compilationProjection("succeeded", {
     headSourceSha256: digest,
     artifact,
     graphVersion: 1,
     analysisRunId: analysisId,
+    changes,
   });
   const calls = [];
   const result = await invokeRunner(
     context.runCli,
-    ["plan", "compile", "--output", "./application"],
+    directArgs,
     cwd,
     {
       fetchFunction: sequenceFetch(
         [
-          acceptedPlanResponse(planSource),
-          jsonResponse(analysisProjection("valid", { headSourceSha256: digest })),
+          jsonResponse(analysisProjection("valid", { headSourceSha256: digest, revision })),
           jsonResponse(queued, 202, {
             Location: queued.compilation.status_path,
           }),
@@ -194,7 +244,7 @@ async function verifyHappyDirectCompile(context, planSource) {
     },
   );
 
-  assert.equal(result.status, 0);
+  assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), {
     project: succeeded.project,
     compilation: succeeded.compilation,
@@ -205,7 +255,7 @@ async function verifyHappyDirectCompile(context, planSource) {
     },
   });
   assert.deepEqual(progressMessages(result), [
-    "First Draft: Analyzing Foundation Plan...",
+    "First Draft: Checking the approved Revision and Analysis...",
     "First Draft: Foundation Plan analysis valid.",
     "First Draft: Compiling application...",
     "First Draft: Application compiled.",
@@ -213,7 +263,6 @@ async function verifyHappyDirectCompile(context, planSource) {
   assert.deepEqual(
     calls.map(({ input, init }) => [init?.method, String(input)]),
     [
-      ["PUT", `${storedApiUrl}/v1/projects/${projectId}/foundation-plan`],
       ["GET", `${storedApiUrl}/v1/projects/${projectId}/analysis`],
       ["POST", `${storedApiUrl}/v1/projects/${projectId}/compilations`],
       [
@@ -226,13 +275,18 @@ async function verifyHappyDirectCompile(context, planSource) {
       ],
     ],
   );
-  assert(Buffer.from(calls[0].init.body).equals(planSource));
-  assert.equal(new Headers(calls[0].init.headers).get("if-none-match"), "*");
-  assert.equal(calls[2].init.body, undefined);
-  assert.equal(
-    new Headers(calls[2].init.headers).get("if-match"),
-    `"sha256:${digest}"`,
-  );
+  assert.equal(calls[1].init.body, undefined);
+  const headers = new Headers(calls[1].init.headers);
+  assert.equal(headers.get("If-Match"), `"sha256:${digest}"`);
+  assert.equal(headers.get("FirstDraft-Revision"), revisionId);
+  assert.equal(headers.get("FirstDraft-Analysis-Run"), analysisId);
+  assert.equal(headers.has("FirstDraft-Screen-Revision"), false);
+  if (hasScreens) {
+    assert.equal(
+      readFileSync(path.join(output, ".firstdraft", "design", "screens", "movies.html"), "utf8"),
+      screenSource,
+    );
+  }
   assert.equal(existsSync(path.join(output, ".git")), false);
   assert.equal(
     readFileSync(path.join(output, "app", "models", "movie.rb"), "utf8"),
@@ -244,20 +298,17 @@ async function verifyHappyDirectCompile(context, planSource) {
 }
 
 async function verifyDirectOutputRecheck(context, planSource) {
-  const cwd = await initializedProject(context, "compile-direct-output-race", {
-    planSource,
-  });
+  const cwd = await publishedProject(context, "compile-direct-output-race", planSource);
   const output = path.join(cwd, "application");
   const marker = path.join(output, "owner.txt");
   const calls = [];
   const result = await invokeRunner(
     context.runCli,
-    ["plan", "compile", "--output", "./application"],
+    directArgs,
     cwd,
     {
       fetchFunction: sequenceFetch(
         [
-          acceptedPlanResponse(planSource),
           () => {
             mkdirSync(output);
             writeFileSync(marker, "preserve\n");
@@ -276,21 +327,18 @@ async function verifyDirectOutputRecheck(context, planSource) {
   assertErrorEnvelope(result, "invalid_output_path", { status: 2 });
   assert.deepEqual(
     calls.map(({ init }) => init?.method),
-    ["PUT", "GET"],
+    ["GET"],
   );
   assert.equal(readFileSync(marker, "utf8"), "preserve\n");
 }
 
 async function verifySameGenerationDifferentHead(context, planSource) {
-  const cwd = await initializedProject(context, "compile-replaced-head", {
-    planSource,
-  });
+  const cwd = await publishedProject(context, "compile-replaced-head", planSource);
   const replacementHeadSourceSha256 = "f".repeat(64);
   const calls = [];
-  const result = await invokeRunner(context.runCli, ["plan", "compile", "--output", "./application"], cwd, {
+  const result = await invokeRunner(context.runCli, directArgs, cwd, {
     fetchFunction: sequenceFetch(
       [
-        acceptedPlanResponse(planSource),
         jsonResponse(
           analysisProjection("valid", {
             headSourceSha256: replacementHeadSourceSha256,
@@ -308,66 +356,94 @@ async function verifySameGenerationDifferentHead(context, planSource) {
   );
   assert.deepEqual(
     calls.map(({ init }) => init?.method),
-    ["PUT", "GET"],
+    ["GET"],
   );
 }
 
-async function verifyStaleAnalysisGeneration(context, planSource) {
-  const cwd = await initializedProject(context, "compile-new-generation", {
-    planSource,
-  });
-  const digest = sha256(planSource);
-  const artifact = compilationArtifact(digest, {
-    foundationPlanSha256: digest,
-    provenanceGraphVersion: 2,
-    provenanceAnalysisId: analysisId,
-  });
-  const succeeded = compilationProjection("succeeded", {
-    headSourceSha256: digest,
-    artifact,
-    graphVersion: 2,
-    analysisRunId: analysisId,
-  });
+async function verifyReviewedPair(context, planSource) {
+  const cwd = await initializedProject(context, "compile-unpublished", { planSource });
   const calls = [];
-  const result = await invokeRunner(context.runCli, ["plan", "compile", "--output", "./application"], cwd, {
-    fetchFunction: sequenceFetch(
-      [
-        acceptedPlanResponse(planSource, 2),
-        jsonResponse(
-          analysisProjection("valid", {
-            graphVersion: 1,
-            identifier: staleAnalysisId,
-          }),
-        ),
-        jsonResponse(
-          analysisProjection("valid", { graphVersion: 2, identifier: analysisId }),
-        ),
-        jsonResponse(succeeded, 202, {
-          Location: succeeded.compilation.status_path,
-        }),
-        artifactResponse(artifact),
-      ],
-      calls,
-    ),
-    planCompileSleep: async () => {},
+  for (const args of [
+    ["plan", "compile"],
+    ["plan", "compile", "--revision", revisionId],
+    ["plan", "compile", "--analysis", analysisId],
+    ["plan", "compile", "--revision", "bad", "--analysis", analysisId],
+    ["plan", "compile", "--revision", revisionId, "--analysis", "bad"],
+  ]) {
+    const result = await invokeRunner(context.runCli, args, cwd, {
+      fetchFunction: sequenceFetch([], calls),
+    });
+    assertErrorEnvelope(result, "invalid_arguments", { status: 2 });
+  }
+  const unpublished = await invokeRunner(context.runCli, directArgs, cwd, {
+    fetchFunction: sequenceFetch([], calls),
   });
-  assert.equal(result.status, 0);
-  assert.deepEqual(
-    calls.map(({ init }) => init?.method),
-    ["PUT", "GET", "GET", "POST", "GET"],
-  );
-  assert.equal(JSON.parse(result.stdout).compilation.graph_version, 2);
+  assertErrorEnvelope(unpublished, "project_not_pushed");
+  assert.deepEqual(calls, []);
+
+  const published = await publishedProject(context, "compile-review-changed", planSource);
+  for (const changes of [
+    { identifier: staleAnalysisId },
+    { revision: { id: unrelatedId, has_screens: false } },
+    { revision: { id: unrelatedId, has_screens: true } },
+    { revision: null },
+  ]) {
+    const status = analysisProjection("valid", changes);
+    const reads = [];
+    const result = await invokeRunner(context.runCli, directArgs, published, {
+      fetchFunction: sequenceFetch([jsonResponse(status)], reads),
+    });
+    const error = assertErrorEnvelope(result, "analysis_changed");
+    assert.deepEqual(error.current, status);
+    assert.deepEqual(reads.map(({ init }) => init.method), ["GET"]);
+  }
+  assert.equal(existsSync(path.join(published, "application")), false);
+}
+
+async function verifyStartPreconditions(context, planSource) {
+  const planCwd = await publishedProject(context, "compile-preconditions", planSource);
+  const screenCwd = await publishedProject(context, "compile-screen-preconditions", planSource, true);
+  const planStatus = analysisProjection("valid");
+  const screenStatus = analysisProjection("valid", { revision: { id: revisionId, has_screens: true } });
+  for (const [status, code] of [
+    [400, "invalid_precondition"],
+    [428, "precondition_required"],
+    [412, "precondition_failed"],
+    [412, "screen_review_changed"],
+  ]) {
+    const board = code === "screen_review_changed";
+    const cwd = board ? screenCwd : planCwd;
+    const calls = [];
+    const result = await invokeRunner(context.runCli, directArgs, cwd, {
+      fetchFunction: sequenceFetch([
+        jsonResponse(board ? screenStatus : planStatus),
+        problemResponse(status, code),
+      ], calls),
+    });
+    const error = assertErrorEnvelope(result, "compilation_start_rejected");
+    assert.equal(error.status, status);
+    assert.equal(error.response.code, code);
+    assert.deepEqual(calls.map(({ init }) => init.method), ["GET", "POST"]);
+  }
+  const screen = path.join(screenCwd, "screens", "movies.html");
+  writeFileSync(screen, "<h1>Unpublished changes</h1>");
+  const calls = [];
+  const result = await invokeRunner(context.runCli, directArgs, screenCwd, {
+    fetchFunction: sequenceFetch([jsonResponse(screenStatus)], calls),
+  });
+  assertErrorEnvelope(result, "screen_review_failed");
+  assert.deepEqual(calls.map(({ init }) => init.method), ["GET"]);
+  assert.equal(readFileSync(screen, "utf8"), "<h1>Unpublished changes</h1>");
+  assert.equal(existsSync(path.join(screenCwd, "application")), false);
+  assert.equal(existsSync(path.join(planCwd, "application")), false);
 }
 
 async function verifyStaleLocalBytes(context, planSource) {
-  const cwd = await initializedProject(context, "compile-stale-local", {
-    planSource,
-  });
+  const cwd = await publishedProject(context, "compile-stale-local", planSource);
   const calls = [];
-  const result = await invokeRunner(context.runCli, ["plan", "compile", "--output", "./application"], cwd, {
+  const result = await invokeRunner(context.runCli, directArgs, cwd, {
     fetchFunction: sequenceFetch(
       [
-        acceptedPlanResponse(planSource),
         () => {
           writeFileSync(planPath(cwd), Buffer.concat([planSource, Buffer.from(" ")]));
           return jsonResponse(analysisProjection("valid"));
@@ -377,17 +453,18 @@ async function verifyStaleLocalBytes(context, planSource) {
     ),
   });
   assertErrorEnvelope(result, "local_plan_changed");
-  assert.equal(calls.length, 2);
+  assert.deepEqual(calls.map(({ init }) => init.method), ["GET"]);
+  assert.deepEqual(readFileSync(planPath(cwd)), Buffer.concat([planSource, Buffer.from(" ")]));
 }
 
 async function verifyAmbiguousPhases(context, planSource) {
-  const pushCwd = await initializedProject(context, "compile-ambiguous-push", {
+  const pushCwd = await initializedProject(context, "push-ambiguous", {
     planSource,
   });
   const pushCalls = [];
   const push = await invokeRunner(
     context.runCli,
-    ["plan", "compile", "--output", "./application"],
+    ["plan", "push"],
     pushCwd,
     {
       fetchFunction: sequenceFetch(
@@ -401,27 +478,22 @@ async function verifyAmbiguousPhases(context, planSource) {
   const pushEnvelope = assertErrorEnvelope(push, "request_outcome_unknown", {
     privateValues: ["canary-private-network-detail"],
   });
-  assert.equal(pushEnvelope.phase, "push");
+  assert.equal(Object.hasOwn(pushEnvelope, "phase"), false);
   assert.deepEqual(
     pushCalls.map(({ input, init }) => [init?.method, String(input)]),
     [["PUT", `${storedApiUrl}/v1/projects/${projectId}/foundation-plan`]],
   );
 
-  const directCwd = await initializedProject(
-    context,
-    "compile-ambiguous-direct",
-    { planSource },
-  );
+  const directCwd = await publishedProject(context, "compile-ambiguous-direct", planSource);
   const directOutput = path.join(directCwd, "application");
   const directCalls = [];
   const direct = await invokeRunner(
     context.runCli,
-    ["plan", "compile", "--output", "./application"],
+    directArgs,
     directCwd,
     {
       fetchFunction: sequenceFetch(
         [
-          acceptedPlanResponse(planSource),
           jsonResponse(
             analysisProjection("valid", {
               headSourceSha256: sha256(planSource),
@@ -443,15 +515,31 @@ async function verifyAmbiguousPhases(context, planSource) {
   assert.equal(directEnvelope.phase, "compilation");
   assert.deepEqual(
     directCalls.map(({ init }) => init?.method),
-    ["PUT", "GET", "POST"],
+    ["GET", "POST"],
   );
   assert.equal(existsSync(directOutput), false);
 
-  const retainedCwd = await initializedProject(
-    context,
-    "compile-direct-retained-recovery",
-    { planSource },
-  );
+  for (const changes of [{ revision_id: null }, { analysis_run_id: staleAnalysisId }]) {
+    const unverified = compilationProjection("queued", {
+      headSourceSha256: sha256(planSource),
+      graphVersion: 1,
+      analysisRunId: analysisId,
+      changes,
+    });
+    const calls = [];
+    const result = await invokeRunner(context.runCli, directArgs, directCwd, {
+      fetchFunction: sequenceFetch([
+        jsonResponse(analysisProjection("valid")),
+        jsonResponse(unverified, 202, { Location: unverified.compilation.status_path }),
+      ], calls),
+    });
+    const error = assertErrorEnvelope(result, "request_outcome_unknown");
+    assert.equal(error.phase, "compilation");
+    assert.deepEqual(calls.map(({ init }) => init.method), ["GET", "POST"]);
+    assert.equal(existsSync(directOutput), false);
+  }
+
+  const retainedCwd = await publishedProject(context, "compile-direct-retained-recovery", planSource);
   const digest = sha256(planSource);
   const retained = compilationProjection("queued", {
     headSourceSha256: digest,
@@ -461,12 +549,11 @@ async function verifyAmbiguousPhases(context, planSource) {
   const retainedCalls = [];
   const retainedFailure = await invokeRunner(
     context.runCli,
-    ["plan", "compile", "--output", "./application"],
+    directArgs,
     retainedCwd,
     {
       fetchFunction: sequenceFetch(
         [
-          acceptedPlanResponse(planSource),
           jsonResponse(
             analysisProjection("valid", { headSourceSha256: digest }),
           ),
@@ -488,9 +575,8 @@ async function verifyAmbiguousPhases(context, planSource) {
   assert.equal(retainedEnvelope.current.compilation.status, "queued");
   assert.deepEqual(
     retainedCalls.map(({ init }) => init?.method),
-    ["PUT", "GET", "POST", "GET"],
+    ["GET", "POST", "GET"],
   );
-
 }
 
 async function verifyDiagnosticsStopCompilation(context, planSource) {
@@ -507,13 +593,13 @@ async function verifyDiagnosticsStopCompilation(context, planSource) {
     malformedEnvelope.response.source_sha256,
     sha256(malformedSource),
   );
-  const rejectedCwd = await initializedProject(context, "compile-invalid-json", {
+  const rejectedCwd = await initializedProject(context, "push-invalid-json", {
     planSource: malformedSource,
   });
   const rejectedCalls = [];
   const rejected = await invokeRunner(
     context.runCli,
-    ["plan", "compile", "--output", "./application"],
+    ["plan", "push"],
     rejectedCwd,
     {
       fetchFunction: sequenceFetch(
@@ -536,59 +622,14 @@ async function verifyDiagnosticsStopCompilation(context, planSource) {
   assert.equal(rejectedCalls.length, 1);
   assert(Buffer.from(rejectedCalls[0].init.body).equals(malformedSource));
 
-  const issuesCwd = await initializedProject(context, "compile-issues", {
-    planSource,
-  });
-  const issuesCalls = [];
-  const issues = await invokeRunner(context.runCli, ["plan", "compile", "--output", "./application"], issuesCwd, {
-    fetchFunction: sequenceFetch(
-      [
-        acceptedPlanResponse(planSource),
-        jsonResponse(analysisProjection("issues_found")),
-      ],
-      issuesCalls,
-    ),
-  });
-  const issuesEnvelope = assertErrorEnvelope(issues, "plan_not_valid");
-  assert.equal(issuesEnvelope.current.analysis.status, "issues_found");
-  assert.equal(issuesCalls.length, 2);
-
-  const failedCwd = await initializedProject(context, "compile-analysis-failed", {
-    planSource,
-  });
-  const failedCalls = [];
-  const failed = await invokeRunner(context.runCli, ["plan", "compile", "--output", "./application"], failedCwd, {
-    fetchFunction: sequenceFetch(
-      [
-        acceptedPlanResponse(planSource),
-        jsonResponse(analysisProjection("analysis_failed")),
-      ],
-      failedCalls,
-    ),
-  });
-  const failedEnvelope = assertErrorEnvelope(failed, "plan_not_valid");
-  assert.equal(failedEnvelope.current.analysis.status, "analysis_failed");
-  assert.equal(failedCalls.length, 2);
-
-  const timeoutCwd = await initializedProject(context, "compile-analysis-timeout", {
-    planSource,
-  });
-  let now = 0;
-  const timeout = await invokeRunner(
-    context.runCli,
-    ["plan", "compile", "--output", "./application"],
-    timeoutCwd,
-    {
-      fetchFunction: sequenceFetch([
-        acceptedPlanResponse(planSource),
-        jsonResponse(analysisProjection("processing")),
-      ]),
-      planCompileNow: () => now,
-      planCompileSleep: async () => {
-        now = 600_000;
-      },
-    },
-  );
-  const timeoutEnvelope = assertErrorEnvelope(timeout, "analysis_wait_timed_out");
-  assert.equal(timeoutEnvelope.current.analysis.status, "processing");
+  const cwd = await publishedProject(context, "compile-not-valid", planSource);
+  for (const status of ["issues_found", "analysis_failed", "processing", "superseded"]) {
+    const calls = [];
+    const result = await invokeRunner(context.runCli, directArgs, cwd, {
+      fetchFunction: sequenceFetch([jsonResponse(analysisProjection(status))], calls),
+    });
+    const error = assertErrorEnvelope(result, "plan_not_valid");
+    assert.equal(error.current.analysis.status, status);
+    assert.deepEqual(calls.map(({ init }) => init.method), ["GET"]);
+  }
 }

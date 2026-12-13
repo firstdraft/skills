@@ -7,6 +7,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 import {
   apiToken,
   compilationTarget,
+  compileArgs,
   configuredApiUrl,
   foundationPlanFormat,
   storedApiUrl,
@@ -78,15 +79,15 @@ export async function verifyLocalCommands(context) {
     context.temporaryDirectory,
   );
   assert.equal(compileHelp.status, 0);
-  assert.match(compileHelp.stdout, /pushes the exact local Plan/);
-  assert.match(compileHelp.stdout, /With --revision,\s+it verifies the local sources against the published review/);
+  assert.match(compileHelp.stdout, /project\.revision\.id and analysis\.id/);
+  assert.match(compileHelp.stdout, /checks the local Plan and any selected Screens/);
   assert.match(
     compileHelp.stdout,
-    /firstdraft plan compile --output <absent-directory\|\.>/,
+    /firstdraft plan compile --revision <uuid> --analysis <uuid> \[--output <absent-directory\|\.>\]/,
   );
   assert.match(
     compileHelp.stdout,
-    /By default the command materializes the\s+verified application in the current directory/,
+    /--output <absent-directory\|\.>\s+Materialize here \(default: \.\)/,
   );
 
   const uuids = await invokeRunner(
@@ -145,7 +146,7 @@ export async function verifyLocalCommands(context) {
   mkdirSync(existingOutput);
   const protectedOutput = await invokeRunner(
     context.runCli,
-    ["plan", "compile", "--output", existingOutput],
+    [...compileArgs, "--output", existingOutput],
     context.temporaryDirectory,
   );
   assertErrorEnvelope(protectedOutput, "invalid_output_path", { status: 2 });

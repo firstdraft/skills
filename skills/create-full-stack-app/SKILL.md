@@ -25,7 +25,7 @@ Record owner requirements and delegated choices. Compile approval gives no new a
 
 ## Current boundary
 
-Targets plugin 0.13.3, CLI 0.13.2, API 0.11.x, and Plan 0.25.
+Targets plugin 0.14.0, CLI 0.14.0, API 0.12.x, and Plan 0.25.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
@@ -147,6 +147,7 @@ After root adoption, run later First Draft commands from `.firstdraft/design/`; 
 After readiness, run `firstdraft_cli project start` for a new hosted interview and
 [share its URL](references/interview.md#interview-flow). Retry in the same planning folder.
 For a local-only walkthrough, keep the Plan and screen files on the owner's computer.
+For a new Plan-only Project, start with `plan init`. Skip `project start`, which reserves a Project for Screens.
 Honor headless and Plan-only requests.
 
 When ready to author a Plan, establish or propose the application name. If the folder has no Plan file yet,
@@ -225,73 +226,71 @@ Bound read-only polling while status catches up. Reconcile a replacement before 
   semantic analysis, so `valid` does not validate them; target gaps were analyzed but not fully realized.
 - `issues_found`: use structured diagnostics to make well-founded corrections while preserving unrelated meaning.
 - `analysis_failed`: report analyzer failure rather than inventing a product correction.
-- `superseded`: report that another accepted Head displaced the observed analysis. A bounded read-only status
-  follow-up may report the current Project state. It is report-only and must never edit, push, or Compile the
-  replacement.
+- `superseded`: report the replacement Head. Limit any follow-up to bounded, read-only status checks.
+  Never edit, push, or Compile the replacement.
 
 Treat messages and suggestions as advisory. Do not loop a repeated diagnostic without new information; preserve
-intent and ask only for needed product input. Before the read-back, publish the final candidate and read its
-matching valid status so the owner can review the complete GapSet.
+intent and ask only for needed product input. Before the read-back, publish the final candidate if necessary
+and read its matching valid status so the owner can review the complete GapSet.
+
+For every Compile, including Plan-only, use `project.revision.id` and `analysis.id` from that status.
+A Project reserved with `project start` gets its first Revision only from `screens publish`.
+If `project.revision` is null, stop and [reconcile](references/diagnostics-and-recovery.md#product-compile).
+Match the exact local Plan bytes to the analyzed digest. For a board require `project.revision.has_screens`
+to be true and match `review.id` and the selected local board and assets to that Revision.
 
 ## Read back and approve the candidate before Compile
 
-Before the first `plan compile`, complete the modeling guide's
+Before the first `plan compile`, complete
 [candidate reconciliation](references/modeling-guide.md#prepare-the-pre-compile-semantic-read-back), then reread the
-exact current `.firstdraft/foundation-plan.json` and give the read-back in that section's order. Use current-folder
-output by default. Select an absent `--output <path>` for a requested destination, an ineligible root, or model-only
-originals when root output was not explicitly requested. Generic compile or build language selects local output, and
-so does a request for a private GitHub repository: create that repository after Compile, as
-[Create a GitHub repository](references/diagnostics-and-recovery.md#create-a-github-repository) says. Compile
-creates a verified local directory and does not deploy. Do not enumerate absent subject families or immaterial
-properties.
+exact current `.firstdraft/foundation-plan.json` and give the read-back in that order. Default to the current
+folder. Use an absent `--output <path>` for a requested destination, an ineligible root, or model-only originals
+unless root output was explicitly requested for those originals. Compile creates verified local output and does
+not deploy. For a private GitHub request, [create the repository](references/diagnostics-and-recovery.md#create-a-github-repository)
+after Compile. Omit absent subject families and immaterial properties.
 
 During the hosted read-back, [walk through Project Setup](references/interview.md#walk-through-project-setup).
 
-Compile waits for the user's go-ahead: they approve the candidate and its gaps, or tell you to build it. A request
-made before the read-back counts only when it said not to wait for them, as in "decide everything and build it
-without checking with me". Delegating decisions, as with "make the rest of the decisions for me", is not a go-ahead.
+Show both full IDs together as **Revision** and **Analysis** before approval. After the read-back, wait for
+the user to approve that candidate and its gaps or tell you to build it. Delegated decisions and earlier
+requests to build without waiting cannot approve an unseen pair.
 
-End the read-back with the pinned URL of the published review the owner is approving. For a Plan-only Project, give
-`<service-origin>/projects/<project-id>` using the selected origin and the ID from `plan push`.
+End with the [pinned Screen review](references/screen-review.md#publish-and-inspect) for a board.
+For Plan-only, give `<service-origin>/projects/<project-id>` on the selected origin. That page can change.
 Point out the diagram of records, fields and links, and the relevant available views of sample data, access,
-decisions and gaps. On a local-only walkthrough, link the selected local screens. If the user already said not
-to wait, Compile in the same turn. Otherwise ask what they would change and stop. Do not prompt for a go-ahead
-or require a digest echo or gap-acknowledgment field. When
-a go-ahead comes from a user who has not said they looked at the page, remind them once that it is there and what
-it shows, then Compile in the same turn. Never hold Compile for the page. Ask only when new material scope or gap
-consequences need a user decision.
+decisions and gaps. On a local-only walkthrough, link the selected local screens. Ask what they would change
+and stop. Do not prompt for a go-ahead or require an ID or digest echo or gap-acknowledgment field.
+When a go-ahead comes from a user who has not said they looked at the page, remind them once what it
+shows, then Compile in the same turn for the reviewed pair. Never hold Compile for a page visit.
 
-When a revision changes the Plan, update the affected sources, examples and notes before publishing. Check the
-matching analysis. A layout-only edit publishes a new board revision against the same Plan. Obtain approval
-of the changed candidate only when it exceeds the existing request or
-delegated choices. On the go-ahead,
-make the request with exactly one invocation for the selected output. Do not ask for a second command-level
-confirmation. Do not delete, loosen, flatten, relabel, or substitute intended product meaning to make analysis
-green. The user may explicitly move a feature out of scope after seeing the consequence; otherwise preserve it.
+Update affected sources, examples and notes before publishing changes. Layout alone can change the Revision,
+and reanalysis can change just the Analysis. If either ID changes, stop, reconcile, show the new pair and
+its consequences, and obtain fresh approval.
 
-This gate does not block an explicitly requested diagnostic-only Compile of exact bytes already known to be
-invalid from those bytes or matching diagnostics. Invalid analysis cannot start a Compilation. Valid
-analysis with gaps can; do not require removal of the corresponding Plan fields.
+For diagnostics use publication and `plan status`. Only valid analysis can Compile, including with gaps.
+Never delete, loosen, flatten, relabel or replace intended meaning to make analysis green.
+Only the owner can remove a requirement after seeing the consequences.
 
 ## Request the selected Compile journey
 
-Read [Product Compile](references/diagnostics-and-recovery.md#product-compile). For published screens, including
-a Project begun with `plan init` and `plan push`, use the current approved revision. Show any intervening changes.
+Read [Product Compile](references/diagnostics-and-recovery.md#product-compile). Pass both approved IDs
+unchanged. The CLI checks status and local inputs without pushing the Plan.
 
 ```sh
 firstdraft_cli() { sh "<skill-dir>/scripts/firstdraft.sh" "$@"; }
-firstdraft_cli plan compile --revision <approved-review-uuid>
+firstdraft_cli plan compile --revision <approved-revision-uuid> --analysis <approved-analysis-uuid>
 ```
 
-A reserved Project needs its first approved review before Compile. For Plan-only work, omit `--revision`.
 Check the root-adoption preconditions. The default `--output .` preserves root `.git` and archives planning
 files under `.firstdraft/design/`. Where required, including on Windows, append an absent output path such
 as `--output ./application`. Both use the service Compiler without creating a GitHub repository.
 
 Invoke once on approval, without another confirmation or gap field. Tell the user it usually takes under a minute.
 
-Report the output only after materialization verifies. On `request_outcome_unknown`, rerun the same command once,
-with the same output. A validated retained ID permits status and, after success, download. Never Compile
+Before reporting success, verify materialization and match `compilation.revision_id` and
+`compilation.analysis_run_id` to the approved pair. On `request_outcome_unknown`, follow
+[ambiguous mutations](references/diagnostics-and-recovery.md#ambiguous-mutations) with the same pair and
+output. A validated retained ID permits status and, after success, download. Never Compile
 concurrently. On a failed Compilation, read
 [Failed Compilation](references/diagnostics-and-recovery.md#failed-compilation) first; the Plan is not the cause.
 

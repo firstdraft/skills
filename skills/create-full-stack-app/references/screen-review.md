@@ -119,7 +119,7 @@ The export contains the accepted `.firstdraft/foundation-plan.json` and the exac
 fonts and other assets sent with that revision. The CLI reconstructs `screens/board.json` from the published
 manifest. Compare its Screen entries and assets by value. The earlier board's JSON formatting was local.
 
-On `screen_review_conflict`, fetch the current review named in the response. On API 0.11.2 or later in this line, run
+On `screen_review_conflict`, fetch the current review named in the response. Run
 `firstdraft_cli plan migrate` and read `local_base.review_id` for this folder’s Screen base. This includes
 any reconciliation saved since its last publication. Fetch that ID into a second new directory when it differs.
 If the service refuses migration or predates the command, use the folder’s verified receipt for its last
@@ -134,8 +134,8 @@ use the identities you reconciled:
 firstdraft_cli screens publish --after <current-review> --head <current-plan-sha256>
 ```
 
-If either changed again, fetch and compare again. Use `none` for a missing identity. Fetch requires service
-API 0.11.1 or later in the supported range. On `screen_review_not_found`, check the origin, Project and
+If either changed again, fetch and compare again. Use `none` for a missing identity.
+On `screen_review_not_found`, check the origin, Project and
 revision ID. On `screen_review_source_unavailable`, keep the local sources and receipt. A capture-only
 review has no published HTML sources. The author's original files can still establish the base.
 
@@ -157,7 +157,7 @@ If they then ask for a different theme in chat, first publish their pending sele
 to that updated Plan, and publish the result. Check the final values in the Plan and the actual screens.
 An interrupted publish retries the saved revision. Publish again to include later choices.
 If the working Plan changed during publication, reconcile the returned `published_web_theme` with that draft and publish the reconciled Plan.
-Share the pinned review URL and use the revision the owner approves for Compile.
+Share the pinned review URL. It selects a layout. Compile also needs the exact Analysis reviewed with it.
 
 Call out what looks like a standard generated list, detail, or form, and which visible actions will need app
 code. For example, a Category detail can show its nominees. A ballot that saves predictions across categories,
@@ -181,21 +181,22 @@ A selected web theme and the requested light/dark mode belong in
 
 Keep the selected screen and stylesheet paths and any unresolved assumptions in `implementation-notes.md`. Identify
 the selected files by a local Git revision when available or a SHA-256 digest per file. Include shared partials
-and assets the design uses. Record the published `review.id`, its Plan digest, and the matching analysis. On a revision,
+and assets the design uses. Record the published `review.id`, its Plan digest and the matching `analysis.id`. On a revision,
 work from the current selection, update all affected representations, and present the revised set together.
 Remove work-in-progress labels and keep simulation limits clear. For hosted reviews,
 [publish and inspect](#publish-and-inspect) the complete candidate. Check the whole journey in both layouts.
-After a recovered publication, compare its `review.id` with **Screen revision** in the current Project’s Details.
-Use the pinned link for the read-back. A matching Plan digest can belong to several layouts.
-If another layout has become current, reconcile the changes before asking for Compile approval.
+Check `plan status --wait` even after a recovered publication. Require `project.revision.has_screens`
+to be true and `project.revision.id` to equal the published `review.id`. Use the pinned link and show
+the Revision and Analysis IDs together in the read-back. A matching Plan digest can belong to several
+layouts, and one layout can have several Analyses. If either ID changes, reconcile and review the new pair.
 Until the service analysis matches a changed Plan, show the review as updating. On resume, recheck the selected
 source and the Plan against what the user last saw. An old agent turn may have the same Plan digest and a different
 layout. Show the current selection with the read-back, invite corrections, and wait for the user to authorize Compile.
 
 ## Use the selected source in the working app
 
-Root adoption retains the planning folder under `.firstdraft/design/`. For a separate output compiled with
-`--revision`, the CLI carries the published board’s declared sources and assets there. For a local walkthrough
+Root adoption retains the planning folder under `.firstdraft/design/`. For a separate output whose Revision
+has Screens, the CLI carries the published board’s declared sources and assets there. For a local walkthrough
 followed by ordinary Plan Compile, copy the selected files into `.firstdraft/design/screens/` in the separate
 output. Include selected, shareable ERB partials and required license notices outside the board’s file list, verify
 the handoff against recorded fingerprints, and check the [matching notes](diagnostics-and-recovery.md#implementation-notes-handoff).

@@ -289,7 +289,7 @@ function isSafeProgressMessage(line) {
 
 function isProgressMessage(line) {
   return [
-    "Analyzing Foundation Plan...",
+    "Checking the approved Revision and Analysis...",
     "Foundation Plan analysis valid.",
     "Compiling application...",
     "Application compiled.",

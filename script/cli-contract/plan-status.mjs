@@ -5,6 +5,7 @@ import path from "node:path";
 import {
   analysisId,
   projectId,
+  revisionId,
   staleAnalysisId,
   storedApiUrl,
 } from "./config.mjs";
@@ -40,8 +41,7 @@ export async function verifyPlanStatusGenerations(context) {
   const pushedProjection = JSON.parse(pushed.stdout);
   assert.equal(pushedProjection.outcome, "created");
   assert.equal(pushedProjection.etag, `"sha256:${sha256(planSource)}"`);
-  assert.equal(pushedProjection.project.id, projectId);
-  assert.equal(pushedProjection.project.graph_version, 2);
+  assert.deepEqual(pushedProjection.project, { id: projectId, graph_version: 2 });
   assert.equal(
     pushedProjection.foundation_plan.source_sha256,
     sha256(planSource),
@@ -98,6 +98,8 @@ export async function verifyPlanStatusGenerations(context) {
     acceptedGraphVersion,
   );
   assert.equal(currentProjection.analysis.status, "issues_found");
+  assert.deepEqual(currentProjection.project.revision, { id: revisionId, has_screens: false });
+  assert.equal(currentProjection.analysis.id, analysisId);
 
   const replacement = await invokeRunner(
     context.runCli,
@@ -252,6 +254,7 @@ async function verifyAnalysisFixtures(context) {
     "mixed-application-issues-analysis.json",
     "recurring-issues-analysis.json",
     "superseded-analysis.json",
+    "theme-toggle-analysis.json",
     "unsupported-graph-analysis.json",
   ]) {
     const fixture = JSON.parse(
