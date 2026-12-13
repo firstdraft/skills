@@ -348,10 +348,11 @@ checking the [root adoption](references/diagnostics-and-recovery.md#root-adoptio
 2. [Run setup, builds, and full specs](references/diagnostics-and-recovery.md#run-the-generated-tests). Report each
    remaining item and owner setup. Debug unexpected failures.
 3. Implement the agreed work and its specs. Wire [selected Screens](references/screen-review.md#use-the-selected-source-in-the-working-app)
-   to real records, forms, routes, and authorization. Apply explicit owner changes without reconfirming. Use judgment
-   on routine and delegated choices. If current owner requirements conflict materially or you propose revising an
-   agreed item, explain why, ask one focused question, and wait on that behavior. Continue independent work. Never
-   skip, delete, or loosen a spec just to pass.
+   to real records, forms, routes, and authorization. Apply explicit owner changes without reconfirming. Make routine
+   choices and use delegated discretion within its limits. A later date alone cannot settle conflicting requirements.
+   If current owner requirements conflict materially or you propose revising an agreed item, explain why, ask one
+   focused question, and wait on that behavior. Continue independent work. Never skip, delete, or loosen a spec
+   just to pass.
 4. After specs pass, [verify the reviewed journeys in the running app](references/diagnostics-and-recovery.md#verify-the-first-preview)
    before inviting the owner. Clear and report each README item only when its required checks pass. A readiness
    question asks for status. Share a partial preview only when the owner explicitly asks to see unfinished work.

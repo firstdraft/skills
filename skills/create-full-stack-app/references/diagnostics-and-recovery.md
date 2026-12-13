@@ -757,12 +757,16 @@ alone cannot resume an interview.
 Preserve lasting intent a future developer could not reliably recover from the code, tests, Git, or archived Plan.
 Write one concise current statement in the relevant existing app guide or a focused new page. Link it from the app's
 root `AGENTS.md` if the route is missing. State the constraint and scope, the shareable reason if given, and an
-example when it distinguishes plausible readings. Say what the owner committed to or delegated. Record who suggested
-it only when known and useful. When a choice changes, say what it replaces. Include a trustworthy decision or
-effective date when chronology matters and retain that date on republish. A newer proposal cannot override a
-commitment. Give later agents enough context to revise delegated defaults and preserve owner requirements. Where
-current owner decisions conflict, the app's guidance should tell them to ask and wait before editing the disputed
-behavior. Cover the behavior in application tests where possible.
+example when it distinguishes plausible readings. Say what the owner committed to. For delegated choices, name
+who can act and the limits of that discretion. Record who suggested the choice only when known and useful.
+Preserve the source of a reported decision. Neither an agent's account of an interview nor approval to Compile
+establishes direct owner confirmation of an individual choice in First Draft.
+
+When the owner replaces a decision, name the earlier instruction and the scope of the change. Keep a trustworthy
+decision or effective date when chronology matters and retain it on republish. Neither a later decision date nor
+a later recording date alone establishes replacement. A newer proposal cannot override a commitment. Mark
+unresolved conflicts in the guide so a future maintainer knows what to ask before changing that behavior. Keep
+independent work moving and cover the behavior in application tests where possible.
 
 Check README's description against the working app. Before clearing a verified item, move any lasting decision
 still recorded only there to its app guide. Update links that would disappear with the list. Remove the empty
