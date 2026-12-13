@@ -196,8 +196,10 @@ cannot express. Keep it in three lists, then the after-Compile steps:
 - `## After Compile`: the applicable [after-Compile checklist](interview.md#after-compile-checklist).
 
 Keep it concise and revise it when the user's decisions change. Record references to the selected Screen source.
-Indicate whether a consequential choice is an explicit owner requirement or a delegated default, and leave unknown
-origin unknown. Leave private sources and interview transcripts in their existing private locations.
+For consequential choices, distinguish what the owner requires from what they left open. Record who may change
+it and within what limits, when known. Distinguish a suggestion from an owner accepting it. Attribute an earlier
+agent's report to that agent and leave unknown origins unknown. Leave private sources and interview transcripts
+in their existing private locations.
 
 For example, an agreed CSV import may need to preview all row errors before saving anything and save a valid file
 as one transaction. Record examples such as "one invalid row leaves all records unchanged" and "a valid file saves

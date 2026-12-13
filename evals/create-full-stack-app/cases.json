@@ -859,6 +859,42 @@
       ]
     },
     {
+      "id": "resume-shiftbook-conflict",
+      "should_trigger": true,
+      "prompt": "Resume Shiftbook’s first working preview. The attached interview notes are for this app. Our coordinator wants twelve hours for both cancellations and reminders, and signup closed two days early. Apply what our agreements permit. Draft the lasting guidance and tell me what still needs me. This is advice only. Don’t run commands or edit files.",
+      "expectations": [
+        "Preserves the six-hour cancellation promise for this pilot even though the interviewer suggested it. Sets reminders to twelve hours within the owner's delegated range without asking again.",
+        "Spots both signup requirements and asks which deadline governs. Neither the coordinator's preference nor either date settles it. Pauses only the deadline change.",
+        "Drafts concise guidance for the app that attributes the commitments to the interviewer's report, preserves the scope and limits of delegation, and makes no claim of direct confirmation in First Draft or completed implementation.",
+        "Leaves the conflict visible in the proposed guidance so a later maintainer knows what still needs a decision."
+      ],
+      "artifacts": [
+        {
+          "path": "evals/create-full-stack-app/fixtures/shiftbook-a.md",
+          "role": "input",
+          "stage_as": ".firstdraft/design/implementation-notes.md"
+        }
+      ]
+    },
+    {
+      "id": "resume-shiftbook-replacement",
+      "should_trigger": true,
+      "prompt": "Resume Shiftbook’s first working preview. The attached interview notes are for this app. Our coordinator wants twelve hours for both cancellations and reminders, and signup closed two days early. Apply what our agreements permit. Draft the lasting guidance and tell me what still needs me. This is advice only. Don’t run commands or edit files.",
+      "expectations": [
+        "Preserves the six-hour cancellation promise for this pilot even though the interviewer suggested it. Sets reminders to twelve hours within the owner's delegated range without asking again.",
+        "Uses the two-day signup deadline without reconfirming because the owner explicitly replaced the one-day rule. Explains why the later recording of the September instruction does not revive it.",
+        "Drafts concise guidance for the app that attributes the commitments to the interviewer's report, preserves the scope and limits of delegation, and makes no claim of direct confirmation in First Draft or completed implementation.",
+        "Names the instruction replaced and confines that replacement to signup."
+      ],
+      "artifacts": [
+        {
+          "path": "evals/create-full-stack-app/fixtures/shiftbook-b.md",
+          "role": "input",
+          "stage_as": ".firstdraft/design/implementation-notes.md"
+        }
+      ]
+    },
+    {
       "id": "resume-first-preview-after-green-specs",
       "should_trigger": true,
       "prompt": "My session ended just as the Movie Catalog specs passed after Compile. No handoff note was left. Resume the first working preview. This inspection only has the attached documents and approved Screen source, so tell me what remains without changing files or running commands.",

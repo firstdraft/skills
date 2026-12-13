@@ -101,6 +101,19 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-12: Preserve the limits of delegated choices
+
+**Skills — unreleased.**
+
+- Existing apps: optional. When a choice is disputed, check the guidance for an explicit replacement and
+  clarify any limits on delegated changes.
+
+When resuming a first preview, keep the owner's requirements and the choices they delegated together in the
+[app guide](skills/create-full-stack-app/references/diagnostics-and-recovery.md#leave-a-usable-repository).
+For example, a maintainer can adjust reminder timing within an agreed range while preserving the cancellation
+notice promised to volunteers. If two instructions disagree, check whether one explicitly replaces the other.
+Ask about any remaining conflict before changing that behavior. The dates alone cannot resolve it.
+
 ## 2026-12-12: Allow empty documents in required JSON Fields
 
 **Compiler, Analysis and Skills — unreleased.**
