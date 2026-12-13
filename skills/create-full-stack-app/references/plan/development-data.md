@@ -18,11 +18,9 @@ every environment, such as a fixed list of categories that a form offers. Accoun
 - **You write after Compile:** uploaded files, records for production or a hosted demo, generated bulk data such as
   Faker loops, and every record analysis left out.
 
-Analysis checks each record and each value on its own, with three outcomes. A malformed Plan is rejected (status
-not `valid`; see [Keys](#keys)). A value it cannot seed is dropped, and a record that then lacks a required value is
-left out: the status stays `valid` and the result of `plan push` lists a gap such as
-`foundation_plan.gap.development_data.record.not_generated`. A record that breaks a Validation is left out with a
-warning. The rest of the records still generate.
+A malformed Plan can be rejected (see [Keys](#keys)). Even with `valid` status, check the warnings and gaps in
+`plan status --wait`. If the seed leaves out a required value, it also leaves out the record and any records
+that require it. Correct the first missing value, then check the new analysis before review.
 
 ## Simple example
 
@@ -114,8 +112,8 @@ in one Entity (`foundation_plan.identity.readable_path_duplicate`), a `record` t
 | `slug` | one link name, such as `"larkfield-goods"` | `"Larkfield Goods"` |
 | `url` | `"https://example.com"` | `"example.com"` |
 | `integer` | a JSON number, `412` | `"412"` |
-| `decimal` | a string with no trailing zeros: `"2.5"`, `"3"`, `"-0.5"` → `BigDecimal("2.5")` | `2.5` as a number, `"2.50"`, `"+2"`, `".5"` |
-| `money` | the same, with at most two places: `"19.99"`, `"20"`, `"20.5"` | `"20.00"`, `"0.10"`, `"19.999"`, `"1e2"`, `20` as a number |
+| `decimal` | a string with no trailing fractional zeros: `"2.5"`, `"3"`, `"-0.5"` → `BigDecimal("2.5")` | `2.5` as a number, `"2.50"`, `"+2"`, `".5"` |
+| `money` | a string with at most two decimal places and no trailing fractional zeros, such as `"19.99"`, `"20"` or `"20.5"` | `"20.00"`, `"0.10"`, `"19.999"`, `"1e2"`, `20` as a number |
 | `date` | `"2026-12-01"` → `Date.iso8601("2026-12-01")` | `"2026-2-3"`, `"2026-02-30"`, `"31/01/2026"` |
 | `datetime` | with seconds and an offset: `"2026-02-01T09:30:00Z"`, `"…:00-05:00"`, `"…:00.123456Z"` → `Time.iso8601(…)` | `"2026-02-01T09:30Z"`, `"2026-02-01"` |
 | `boolean` | `true`, `false` | `"yes"` |
@@ -238,14 +236,19 @@ No other part of a Plan names a development record. These parts change what a re
 | --- | --- | --- |
 | [State Machine Field](state-machine-fields.md) set to a later state | Created in the initial state, then the AASM event of each transition on the path fires from its source state: `write_copy.finish! if write_copy.open?`. The event and state helpers take the transition and state `key`s; when such a name would clash with another method of the model, such as a boolean Field `done` beside a state `done`, every helper of that machine takes the Field key: `finish_status!`, `status_open?`. Event effects run, such as a timestamp. | A state that no transition reaches, or that only a stub reaches: the value is dropped and the record left out. A transition is a stub when it has an `owner`, or when the gap list has `foundation_plan.gap.state_transition.effects_not_generated` for it, as for any effect other than one `set_field` of an optional datetime; see [State Machine Fields](state-machine-fields.md). Its event raises `NotImplementedError`, and `spec/models/<model>_state_machine_spec.rb` has a placeholder example for it that fails until you replace it. Keep the record in the Plan, and once the event is written, add the record to `db/seeds/development.rb` before the preview. |
 | [Validation](validations.md) of kind `uniqueness`, or a `one_to_one` [Reference](references.md) | The lookup uses only the Fields and References the rule names; the rest are set in the block, as for `launch` above. A Field outside the rule goes in the block too: a one-to-one `brief` gives `Project.find_or_create_by!(brief: b1) do \|project\| project.name = "Launch"`. A second record with the same unique values is left out. | |
-| Any other [Validation](validations.md) | A record that breaks it is left out, with warning `foundation_plan.development_data.validation_violated`. | A rule First Draft leaves for you to write, including an `owner` Validation, does not stop the record; see [Analysis does not catch](#analysis-does-not-catch). |
+| Any other [Validation](validations.md) | The seed checks creation in the initial state and each save on the way to the requested state. A known violation at any step leaves the record out. | A rule analysis cannot decide, such as an `owner` Validation, does not stop the record. See [Analysis does not catch](#analysis-does-not-catch). |
 | [Defaults](defaults.md) and a State Machine's initial state | Fill a required Field the record omits. | |
 | [Reference data](reference-data.md) | A development record may point at a reference data record: `Category.find_by!(…)`. | A reference data record may not point at a development record; that value is dropped (`foundation_plan.gap.reference_data.reference_assignment.not_generated`). |
 | [Image and attachment Fields](uploads.md) | A required image gets a 1×1 placeholder PNG, and a required attachment a small text file, both on local disk, so setup works without the Cloudinary key. | Any file you name. |
 
 ## Not generated
 
-Each left-out value or record is one gap record with a `reason`. The README lists each one under "Behavior to
+Look for `foundation_plan.development_data.seed_omitted` on a record, Field value, Reference or demo login.
+If analysis already reported `foundation_plan.development_data.validation_violated` on that record, it keeps
+that warning instead of adding a second one there. Read the gap's `reason` either way. A required value may
+be missing, or a value that belongs on a finished record may have to be blank when the record is created.
+
+Each left-out value or record has a gap with a `reason`. The README lists each one under "Behavior to
 write", in "Data", with `db/seeds/development.rb` as its file:
 
 | Gap code | What it means | Reasons |
@@ -255,7 +258,8 @@ write", in "Data", with `db/seeds/development.rb` as its file:
 | `foundation_plan.gap.development_data.record.not_generated` | The whole record is left out, and every Reference to it from other records. | A required Field or Reference has no seedable value; a demo Account without a usable `account`; a duplicate unique value or email; a broken Validation; required References that form a loop; a record that assigns no Field and no Reference, so there is nothing to find it by. A record with only References is seeded. |
 | `foundation_plan.gap.development_data.account.not_generated` | The `account` object is dropped, and with it the record. | An email with capitals, or a password over 72 bytes. |
 
-Leaving out a parent leaves out its children: a project without a name drops the project and both of its tasks.
+If both tasks require a project, leaving out the project also leaves out its tasks. An optional link to a
+missing project loses just that link.
 For an optional Reference dropped because it closes a loop, such as a project's lead task when the task belongs to
 the project, set it in the seed file after Compile: `launch.update!(lead_task: write_copy)`.
 
@@ -271,25 +275,21 @@ Also not generated, with no gap:
 - **A check that the seeds run.** No spec loads `db/seeds/development.rb`, and the generated `bin/ci` step "Tests:
   Seeds" runs `db:seed:replant` in the test environment, which does not load it.
 
-## Analysis does not catch
+These pass analysis as `valid` with warnings and gaps:
 
-These pass analysis as `valid` and show up only as gaps, so read the gap list after every push:
-
-- **A value of the wrong type or format,** such as `"yes"` for a boolean or `"20.00"` for money. On a required Field
-  the whole record is left out, and so is every record that points at it.
+- **A value of the wrong type or format,** such as `"yes"` for a boolean or `"20.00"` for money. If the Field is
+  required, the seed leaves out the record. A default can fill a Field you omit, but it cannot replace an
+  invalid value you supplied.
 - **A key that is not in an enum's list.** A Predicate with the same mistake is rejected; an example record is not.
 - **Two records with the same unique value, the same email, or the same one-to-one target.** The later one is left
   out.
-- **An Account email with capitals.** The demo login is missing, and so is everything that points at that Account.
+- **An Account email with capitals.** The demo login is missing, and so is every record that requires that Account.
 
-This passes as `valid` with a warning, and the record is left out:
-
-- **A record that breaks a Validation First Draft generates,** such as a title longer than its maximum length
-  (`foundation_plan.development_data.validation_violated`).
+## Analysis does not catch
 
 These pass as `valid` with no gap, and the seed misbehaves:
 
-- **A record that breaks a Validation First Draft leaves for you to write,** such as an `owner` Validation or a
+- **A record that breaks a Validation analysis cannot decide,** such as an `owner` Validation or a
   due date compared with the project's start date. The record is seeded. Once you write the rule, `bin/rails db:seed` raises
   `ActiveRecord::RecordInvalid` at that record. Fix the record in the seed file when you write the rule.
 - **A time zone name that does not exist,** such as `"Mars/Olympus"`. It is seeded as written; the model does not

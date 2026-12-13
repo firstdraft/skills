@@ -101,6 +101,18 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-12: Check sample records before Plan review
+
+**Skills and Analysis — unreleased.**
+
+- Existing apps: optional. Check the Data section of the generated README for records and values to restore
+  before the preview. Verify the examples in the running app.
+
+A Plan can be valid even when a demo sign-in, a price or an entire list is missing from the seeds. Check the
+warnings and gaps before review. Correct the example that caused the omission first, then check the records that
+depend on it. For example, write `"4.2"` for a price of 4.20. Keep the user's rules and explain any omissions
+that still need work. See [development data](skills/create-full-stack-app/references/plan/development-data.md#not-generated).
+
 ## 2026-12-12: Compile the exact Revision and Analysis you reviewed
 
 **Skills — released in plugin 0.14.0.**

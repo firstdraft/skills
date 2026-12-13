@@ -542,7 +542,10 @@ the starting state where `when` holds, before the preview. Prefer a required mac
   sets expense.escalated as the Plan says". Example records in a state that only a stub leads to are left out of
   `db/seeds/development.rb`: the declined `conference_ticket` is dropped
   (`foundation_plan.gap.development_data.record.not_generated`). README.md lists each under "Behavior to write", in
-  "Data", by its key with `db/seeds/development.rb`. Seed it there once its event works, before the preview.
+  "Data", by its key with `db/seeds/development.rb`. Analysis warns at the state assignment and at the record
+  if it is left out. An optional state can lose just its assignment. Check the
+  [seed warnings](development-data.md#not-generated) and restore the requested state in the seed file once its
+  event works, before the preview.
 - **A condition on an event beyond its `from` states,** such as "only when the total is under 100". A transition
   has no key for it. Add `owner` to the transition with the condition in its description, as in
   [When the Plan cannot say an event](#when-the-plan-cannot-say-an-event). The whole event is a stub, as above;

@@ -292,12 +292,15 @@ The full example shows the Plan shape for most rows. Every literal is `{"kind": 
 - **A database check of the list.** Raw SQL and `update_column` can store any string.
 - **Encryption at rest.** See `encrypted_at_rest` under [Keys](#keys).
 
-## Analysis does not catch
+## What to check on a valid Plan
 
-These pass analysis as `valid` and show up only as gap codes:
+These pass analysis as `valid`:
 
-- **An example record whose value is not in the list.** The record is dropped
-  (`foundation_plan.gap.development_data.record.not_generated`).
+- **An example record whose value is not in the list.** Analysis warns and the seed drops the value. On a
+  required Field the record is dropped too, even with a default
+  (`foundation_plan.gap.development_data.record.not_generated`). Use a listed key. Also check rules that depend
+  on that key. Even a rule left for you to write can exclude an
+  example when analysis can tell the record breaks it.
 - **A list page that selects an Ordering First Draft could not generate.** The page calls the scope, and the scope
   raises, so the list page fails until you write it. The scope's placeholder example in the model spec and the
   list's request spec fail until then too.

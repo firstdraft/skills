@@ -306,21 +306,24 @@ Pages and actions. Write it before the preview. [Predicates](predicates.md#not-g
 - **Reference data on the Account Entity.** Every record is left out
   (`foundation_plan.gap.reference_data.record.not_generated`); seed accounts belong in development data.
 
-## Analysis does not catch
-
-These pass analysis as `valid`, and the record is left out of `db/seeds.rb` with
-`foundation_plan.gap.reference_data.record.not_generated`. A development record that points at it is left out too
-(`foundation_plan.gap.development_data.record.not_generated`).
+Even on a `valid` Plan, `foundation_plan.reference_data.seed_omitted` warns at each record or value the seed
+leaves out. Check the identity and required values first. Fixing one can restore dependent records too.
+When `db/seeds.rb` leaves out a whole record (`foundation_plan.gap.reference_data.record.not_generated`), a
+development record that requires it is left out too (`foundation_plan.gap.development_data.record.not_generated`).
+Common causes include the following.
 
 - **A record without a value for the identity Field,** or with no `fields` at all.
 - **A record that omits a required Field with no `default`,** or a required Reference.
 - **A value of the wrong type,** such as `"first"` for an integer. The gap code adds
   `foundation_plan.gap.reference_data.field_assignment.not_generated`.
-- **A value that breaks a Validation on the Entity,** such as a name longer than a length rule allows. The gap's
-  reason calls it a development record.
+- **A value that breaks a Validation on the Entity,** such as a name longer than a length rule allows.
 - **Two records with the same identity value,** including `"gen"` and `"GEN"` on a case-insensitive Field. The later
   record is left out.
-- **A development record with the same identity value as a reference record.** The development record is left out.
+
+If a development record repeats a reference record's identity value, the seed leaves out the development
+record. Check the [development data warnings](development-data.md#not-generated).
+
+## Analysis does not catch
 
 These pass as `valid` with no error about the name:
 

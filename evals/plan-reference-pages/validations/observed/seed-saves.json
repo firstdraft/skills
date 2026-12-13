@@ -1,0 +1,85 @@
+{
+  "analyzer_release": "foundation-plan-rails/application-2026-12-12-seed-warnings",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-12-seed-warnings",
+  "status": "valid",
+  "diagnostics": [
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/development_data/0",
+      "readable_path": "expense.missing"
+    },
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/development_data/1",
+      "readable_path": "expense.too_early"
+    },
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.validation_violated",
+      "severity": "warning",
+      "pointer": "/application/development_data/2",
+      "readable_path": "expense.invalid"
+    }
+  ],
+  "gaps": [
+    {
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "pointer": "/application/development_data/0",
+      "readable_path": "expense.missing",
+      "reason": "This development record breaks the Validation expense.decline_reason.needed_when_declined on save 2 of 2.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "pointer": "/application/development_data/1",
+      "readable_path": "expense.too_early",
+      "reason": "This development record breaks the Validation expense.decline_reason.blank_while_submitted on creation in the initial state.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "pointer": "/application/development_data/2",
+      "readable_path": "expense.invalid",
+      "reason": "This development record breaks the Validation expense.decline_reason.blank_while_submitted.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "code": "foundation_plan.gap.state_transition_control.not_generated",
+      "pointer": "/application/entities/0/fields/1/settings/transitions/0",
+      "readable_path": "expense.status.decline",
+      "reason": "No generated page, route, or action fires the decline event.",
+      "consequence": "A record changes state through `Expense#decline!` only when code the application's owner adds calls it: a button with its route and controller action, or another caller such as a job."
+    }
+  ],
+  "compile": "succeeded",
+  "readme": [
+    {
+      "section": "Behavior to write",
+      "group": "Pages and actions",
+      "title": "`Expense#decline!`",
+      "file": "app/models/expense.rb"
+    },
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`expense.missing`",
+      "file": "db/seeds/development.rb"
+    },
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`expense.too_early`",
+      "file": "db/seeds/development.rb"
+    },
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`expense.invalid`",
+      "file": "db/seeds/development.rb"
+    }
+  ]
+}

@@ -221,9 +221,10 @@ Read the analysis with `firstdraft_cli plan status --wait`. Its Project and anal
 and its analysis Head SHA must match the submitted digest. For Plan push, also match the returned graph version.
 Bound read-only polling while status catches up. Reconcile a replacement before proceeding. Branch on `analysis.status`:
 
-- `valid`: the admitted graph passed the analyzer; Compilation is not proved. Require and inspect the complete
-  `analysis.gap_set` and `analysis.gap_set_sha256`, including an empty `gaps` array. Service gaps were skipped before
-  semantic analysis, so `valid` does not validate them; target gaps were analyzed but not fully realized.
+- `valid` covers only the admitted graph. Compile can still fail. Require and inspect the complete
+  `analysis.gap_set` and `analysis.gap_set_sha256` even with empty `gaps`. Service gaps were skipped before
+  analysis. Target gaps were analyzed but not fully generated. Check warnings and gaps for missing data.
+  [Repair examples](references/modeling-guide.md#prepare-data-for-the-first-preview) before the read-back.
 - `issues_found`: use structured diagnostics to make well-founded corrections while preserving unrelated meaning.
 - `analysis_failed`: report analyzer failure rather than inventing a product correction.
 - `superseded`: report the replacement Head. Limit any follow-up to bounded, read-only status checks.
@@ -231,7 +232,7 @@ Bound read-only polling while status catches up. Reconcile a replacement before 
 
 Treat messages and suggestions as advisory. Do not loop a repeated diagnostic without new information; preserve
 intent and ask only for needed product input. Before the read-back, publish the final candidate if necessary
-and read its matching valid status so the owner can review the complete GapSet.
+and read its matching valid status. Explain remaining omissions from the complete GapSet.
 
 For every Compile, including Plan-only, use `project.revision.id` and `analysis.id` from that status.
 A Project reserved with `project start` gets its first Revision only from `screens publish`.

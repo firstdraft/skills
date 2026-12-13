@@ -1,6 +1,6 @@
 {
-  "analyzer_release": "foundation-plan-rails/application-2026-12-04-email-and-slug-fields",
-  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields",
+  "analyzer_release": "foundation-plan-rails/application-2026-12-12-seed-warnings",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-12-seed-warnings",
   "status": "valid",
   "diagnostics": [
     {
@@ -9,6 +9,27 @@
       "severity": "warning",
       "pointer": "/application",
       "readable_path": null
+    },
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/development_data/0",
+      "readable_path": "user.ada"
+    },
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/development_data/0/account",
+      "readable_path": "user.ada"
+    },
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/development_data/2/references/1/value",
+      "readable_path": "note.grace_note"
     }
   ],
   "gaps": [
@@ -30,7 +51,7 @@
       "code": "foundation_plan.gap.development_data.reference_assignment.not_generated",
       "pointer": "/application/development_data/2/references/1/value",
       "readable_path": "note.grace_note",
-      "reason": "The referenced seeded record is omitted from generated seeds.",
+      "reason": "The seeds leave out the referenced record user.ada.",
       "consequence": "The generated development seed omits this Reference value."
     }
   ],

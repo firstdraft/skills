@@ -149,11 +149,15 @@ validates :code, format: {
 }
 ```
 
-The seed keeps every sample record that no rule is proven to reject. Rockets' code `rockets` matches, so the team and
-Alice's membership in it are seeded. A sample record that breaks its own rule, such as a code `Rockets!`, gets a
-`foundation_plan.development_data.validation_violated` warning and is left out of `db/seeds/development.rb` with the
-records that reference it. Fix the sample value, or say in the read-back which records the warning names. A rule the
-Analyzer cannot decide keeps the record, and seeding raises if the record breaks it.
+Rockets' code `rockets` matches. A code of `Rockets!` breaks the rule, so the seed leaves out the team and Alice's
+membership. Fix the code first. The membership can then keep its link to the team.
+
+Before review, check even a `valid` analysis for [development](plan/development-data.md#not-generated) and
+[reference data](plan/reference-data.md#not-generated) warnings and gaps. Start with the omitted value or parent
+record. Repair mistakes in your examples, such as money written `"4.20"` instead of `"4.2"`. Keep the user's facts,
+rules and requested examples. If they conflict, raise the choice with the user. After a correction, check the new
+analysis for the affected rows, links and demo sign-in. In the read-back, name what the seeds still leave out and
+what you will add before the preview. Verify the loaded examples in the app, since some rules need runtime values.
 
 Make the dataset and any source reuse visible in the existing semantic read-back. Approve it with the Plan, not
 row by row. Honor an explicit empty-data choice, omitting `development_data` when there are no records. After
