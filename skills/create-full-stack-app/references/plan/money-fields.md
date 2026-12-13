@@ -103,7 +103,7 @@ A wrong amount fails in different ways depending on where it is:
 - In a Policy: analysis reports `valid` with that code as a warning, and leaves out the Policy and every Scaffold
   action it authorizes.
 - In a `default` or an example record: analysis reports `valid` and drops it. See
-  [Analysis does not catch](#analysis-does-not-catch).
+  [What to check on a valid Plan](#what-to-check-on-a-valid-plan).
 
 ## Full example
 
@@ -282,14 +282,14 @@ currency, or with a `decimal` Field, is rejected with `foundation_plan.expressio
   (`foundation_plan.gap.validation.not_generated`). Write the method body. The model spec's example for a rule
   fails until you do; a rule whose `when` compares an amount has a placeholder example instead, which you replace.
 
-## Analysis does not catch
+## What to check on a valid Plan
 
 These pass analysis as `valid`:
 
 - **An example value that is not a canonical amount**, such as `"62.50"`, `62.5`, `"12.345"`, `"10000000000"`, or
-  `"twelve"`. On a required Field the whole record is dropped from the seeds
-  (`foundation_plan.gap.development_data.record.not_generated`, reason "has no target-compatible seed value"); on an
-  optional Field only that value is dropped (`foundation_plan.gap.development_data.field_assignment.not_generated`).
+  `"twelve"`. Analysis warns at the value. Write `"62.5"` for 62.50. On a required Field the seed drops the record
+  even with a default (`foundation_plan.gap.development_data.record.not_generated`). On an optional Field only
+  that value is dropped (`foundation_plan.gap.development_data.field_assignment.not_generated`).
 - **A `default` that is not a canonical amount**, such as `"10.00"`, `"10.50"`, or `10`. The column gets no default
   (`foundation_plan.gap.field_modifier.default`), and example records that relied on it are dropped.
 - **A Policy amount that is not a canonical amount**, such as `"100.50"` or `100`. Analysis warns, then leaves out

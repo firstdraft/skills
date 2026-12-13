@@ -1,0 +1,52 @@
+{
+  "analyzer_release": "foundation-plan-rails/application-2026-12-12-seed-warnings",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-12-seed-warnings",
+  "status": "valid",
+  "diagnostics": [
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.reference_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/entities/0/reference_data/records/1",
+      "readable_path": "category.billing"
+    },
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.reference_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/entities/0/reference_data/records/1/fields/0/value",
+      "readable_path": "category.billing"
+    }
+  ],
+  "gaps": [
+    {
+      "code": "foundation_plan.gap.reference_data.record.not_generated",
+      "pointer": "/application/entities/0/reference_data/records/1",
+      "readable_path": "category.billing",
+      "reason": "Identity Field category.name has no target-compatible seed value to find this record by.",
+      "consequence": "The generated db/seeds.rb omits this record and dependent links, so no environment's database has it."
+    },
+    {
+      "code": "foundation_plan.gap.reference_data.field_assignment.not_generated",
+      "pointer": "/application/entities/0/reference_data/records/1/fields/0/value",
+      "readable_path": "category.billing",
+      "reason": "The assigned value does not fit this short_text Field.",
+      "consequence": "The generated db/seeds.rb omits this Field value, so no environment's database has it."
+    }
+  ],
+  "compile": "succeeded",
+  "readme": [
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`category.billing`",
+      "file": "db/seeds.rb"
+    },
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`category.billing`",
+      "file": "db/seeds.rb"
+    }
+  ]
+}

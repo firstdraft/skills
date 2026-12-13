@@ -1,8 +1,23 @@
 {
-  "analyzer_release": "foundation-plan-rails/application-2026-12-04-email-and-slug-fields",
-  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields",
+  "analyzer_release": "foundation-plan-rails/application-2026-12-12-seed-warnings",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-12-seed-warnings",
   "status": "valid",
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/development_data/2",
+      "readable_path": "booking.alan"
+    },
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/development_data/2/fields/2/value",
+      "readable_path": "booking.alan"
+    }
+  ],
   "gaps": [
     {
       "code": "foundation_plan.gap.development_data.record.not_generated",

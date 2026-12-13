@@ -315,15 +315,16 @@ Comment.find_or_create_by!(body: "Second", post: hello)
   task is generated; Rails `Post.reset_counters(post.id, :comments)` fixes one record.
 - **A spec for a kept-current counter.** Add one if the count matters to the product.
 
-## Analysis does not catch
+## What to check on a valid Plan
 
-These pass analysis as `valid` and show up only as gap codes:
+These pass analysis as `valid`:
 
 - **A count `counter_cache` cannot keep**, from the table above. The app shows 0 everywhere, sorts every record
   as equal, and a Predicate such as "unanswered" matches every record.
 - **A counter whose `counts` names another Entity's Association.** The column reads 0.
 - **A `derivation`.** It is dropped, and a required derived Field breaks the New page; make it optional.
-- **A development record that sets the counter.** The record is dropped, and so are records that reference it.
+- **A development record that sets the counter.** Analysis warns and the seed drops the record and any records
+  that require it. Supply the child records and leave their count to Rails.
 
 ## Decisions to raise
 

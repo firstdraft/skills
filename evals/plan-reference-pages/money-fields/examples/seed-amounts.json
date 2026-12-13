@@ -1,0 +1,104 @@
+{
+  "format": "firstdraft.foundation-plan/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails/2026-12-04"
+  },
+  "application": {
+    "key": "expenses",
+    "name": "Expenses",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a0caf3-0990-7000-8000-000000000002",
+        "key": "expense",
+        "name": "Expense",
+        "primary_descriptor": {
+          "field": "expense.title"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a0caf3-0990-7000-8000-000000000003",
+            "key": "title",
+            "name": "Title",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a0caf3-0990-7000-8000-000000000001",
+            "key": "amount",
+            "name": "Amount",
+            "type": "money",
+            "required": true,
+            "default": {
+              "kind": "literal",
+              "value": "1"
+            },
+            "settings": {
+              "currency": "USD"
+            }
+          }
+        ]
+      }
+    ],
+    "development_data": [
+      {
+        "subject_uuid": "01a26cd8-f977-7b8b-a045-ed86781c0a83",
+        "key": "lunch",
+        "entity": "expense",
+        "fields": [
+          {
+            "field": "expense.title",
+            "value": {
+              "kind": "literal",
+              "value": "Lunch"
+            }
+          },
+          {
+            "field": "expense.amount",
+            "value": {
+              "kind": "literal",
+              "value": "62.50"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a26cd8-f977-7b07-bdbe-3809a29f0da8",
+        "key": "dinner",
+        "entity": "expense",
+        "fields": [
+          {
+            "field": "expense.title",
+            "value": {
+              "kind": "literal",
+              "value": "Dinner"
+            }
+          },
+          {
+            "field": "expense.amount",
+            "value": {
+              "kind": "literal",
+              "value": "62.5"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a26ce3-fed4-7cb6-89a1-f9339840fd0f",
+        "key": "coffee",
+        "entity": "expense",
+        "fields": [
+          {
+            "field": "expense.title",
+            "value": {
+              "kind": "literal",
+              "value": "Coffee"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

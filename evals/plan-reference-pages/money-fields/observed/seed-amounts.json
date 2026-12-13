@@ -1,0 +1,65 @@
+{
+  "analyzer_release": "foundation-plan-rails/application-2026-12-12-seed-warnings",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-12-seed-warnings",
+  "status": "valid",
+  "diagnostics": [
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/development_data/0",
+      "readable_path": "expense.lunch"
+    },
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/development_data/0/fields/1/value",
+      "readable_path": "expense.lunch"
+    }
+  ],
+  "gaps": [
+    {
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "pointer": "/application/development_data/0",
+      "readable_path": "expense.lunch",
+      "reason": "Required Field expense.amount has no target-compatible seed value.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "code": "foundation_plan.gap.development_data.field_assignment.not_generated",
+      "pointer": "/application/development_data/0/fields/1/value",
+      "readable_path": "expense.lunch",
+      "reason": "Use a money string with at most 10 digits before the decimal point, 2 after it and no trailing fractional zeros, such as \"4.2\" or \"3\".",
+      "consequence": "The generated development seed omits this Field value."
+    },
+    {
+      "code": "foundation_plan.gap.field_kind.partially_generated",
+      "pointer": "/application/entities/0/fields/1",
+      "readable_path": "expense.amount",
+      "reason": "The Field is stored as a decimal with two decimal places, but currency-aware arithmetic, allocation, and rounding are not generated.",
+      "consequence": "Amounts are stored; splitting, rounding, and currency handling remain work after compilation."
+    }
+  ],
+  "compile": "succeeded",
+  "readme": [
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`expense.lunch`",
+      "file": "db/seeds/development.rb"
+    },
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`expense.lunch`",
+      "file": "db/seeds/development.rb"
+    },
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`expense.amount`",
+      "file": "app/models/expense.rb"
+    }
+  ]
+}

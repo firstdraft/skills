@@ -272,7 +272,8 @@ it to your own list.
 
 ## Analysis does not catch
 
-These pass analysis as `valid` and show up only as a gap:
+These defaults pass analysis as `valid` with a gap. When an example needs a missing default to fill a required
+Field or Reference, analysis also warns that the seed leaves out the record. Supply the example's value directly.
 
 - **A literal that does not fit**, from the [Literal values](#literal-values) table, except an enum key outside the
   Field's values, which is rejected. `"25.00"` on a money Field is the usual case.
@@ -281,14 +282,15 @@ These pass analysis as `valid` and show up only as a gap:
   `current_account` on a Reference whose target is not the Account Entity or in a Plan with no Account, or
   `current_time` on a Reference. Each is reported only as the same `default_not_generated` gap as a good one.
 
-These pass as `valid` with no gap, and the default is generated:
+These defaults pass as `valid` and are generated:
 
 - **An empty string on a required text Field** (`"value": ""`). The column defaults to `""`, which fails
   `validates … presence: true`. Every record that leaves the Field alone is invalid: the factory, so the model spec
   "is valid with the required data" fails; the create form if the Field is not offered; and `db:seed`, which raises
   on an example record that omits it.
 - **A default that its own Validation rejects**, such as `0` with a `greater_than` `0` comparison. The factory and
-  the create form fail the same way, and example records that omit the Field are dropped.
+  the create form fail the same way. Analysis warns when it can tell the default breaks the rule on an example,
+  and the seed leaves that record out.
 - **`current_time` on a Field offered in the create form.** It stores the time the New page loaded, or whatever the
   person typed over it. Leave the Field out of `create.inputs` to record the time of the create request.
 

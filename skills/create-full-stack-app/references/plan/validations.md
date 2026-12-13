@@ -368,7 +368,7 @@ event.dress_code.blank_for_standard and its condition" (see [Analysis does not c
 
 | Where | What happens |
 | --- | --- |
-| [Development data](development-data.md) | A record that breaks a Validation, generated or left out, is not seeded (`foundation_plan.gap.development_data.record.not_generated`). Most get the warning `foundation_plan.development_data.validation_violated` naming the rule; a record that breaks a conditional presence rule gets only the gap. |
+| [Development data](development-data.md) | A known violation at any seed save leaves out the record (`foundation_plan.gap.development_data.record.not_generated`). `foundation_plan.development_data.validation_violated` names a rule broken by the supplied values. `foundation_plan.development_data.seed_omitted` also catches a missing value required by a condition. Check the rule and correct the example. |
 | [Scaffold forms](scaffold-forms.md) | Unconditional `maximum` or `exact_length` on `email`, `short_text`, or `slug` gives `maxlength`; unconditional date bounds give `min`/`max`. Numeric bounds give no `min`/`max`. Errors display as described above. |
 | [Orderings](orderings.md) | An Ordering of two or more Field terms that exactly match an unconditional uniqueness rule's members generates without the trailing `id` term: `scope :by_title_day, -> { order(title: :asc, day: :asc) }`. |
 | Field `normalizations` ([Fields](fields.md)) | Run before validation. `["trim", "blank_to_null"]` turns an empty form input into `nil`, so `is_null`, `length`, and `format` see `nil`. |

@@ -1,0 +1,209 @@
+{
+  "format": "firstdraft.foundation-plan/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails/2026-12-04"
+  },
+  "application": {
+    "key": "expenses",
+    "name": "Expenses",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a0caf3-075b-7000-8000-000000007919",
+        "key": "expense",
+        "name": "Expense",
+        "primary_descriptor": {
+          "field": "expense.title"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a0caf3-075b-7000-8000-00000000791a",
+            "key": "title",
+            "name": "Title",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a0caf3-075b-7000-8000-00000000791b",
+            "key": "status",
+            "name": "Status",
+            "type": "state_machine",
+            "required": true,
+            "settings": {
+              "initial_state": "submitted",
+              "states": [
+                {
+                  "subject_uuid": "01a0caf3-075b-7000-8000-00000000791c",
+                  "key": "submitted",
+                  "name": "Submitted"
+                },
+                {
+                  "subject_uuid": "01a0caf3-075b-7000-8000-00000000791d",
+                  "key": "declined",
+                  "name": "Declined"
+                }
+              ],
+              "transitions": [
+                {
+                  "subject_uuid": "01a0caf3-075b-7000-8000-00000000791e",
+                  "key": "decline",
+                  "from": [
+                    "submitted"
+                  ],
+                  "to": "declined"
+                }
+              ]
+            }
+          },
+          {
+            "subject_uuid": "01a0caf3-075b-7000-8000-00000000791f",
+            "key": "decline_reason",
+            "name": "Decline reason",
+            "type": "long_text",
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "01a0caf3-075b-7000-8000-000000007920",
+                "key": "needed_when_declined",
+                "kind": "presence",
+                "when": {
+                  "kind": "comparison",
+                  "left": {
+                    "target": {
+                      "field": "expense.status"
+                    }
+                  },
+                  "operator": "equals",
+                  "right": {
+                    "kind": "literal",
+                    "value": "declined"
+                  }
+                }
+              },
+              {
+                "subject_uuid": "01a26cd8-f979-7868-bd65-b29ec33040a7",
+                "key": "blank_while_submitted",
+                "kind": "absence",
+                "when": {
+                  "kind": "comparison",
+                  "left": {
+                    "target": {
+                      "field": "expense.status"
+                    }
+                  },
+                  "operator": "equals",
+                  "right": {
+                    "kind": "literal",
+                    "value": "submitted"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "development_data": [
+      {
+        "subject_uuid": "01a26cd8-f979-76ee-b813-f422ad378b4e",
+        "key": "missing",
+        "entity": "expense",
+        "fields": [
+          {
+            "field": "expense.title",
+            "value": {
+              "kind": "literal",
+              "value": "Coffee"
+            }
+          },
+          {
+            "field": "expense.status",
+            "value": {
+              "kind": "literal",
+              "value": "declined"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a26cd8-f979-7058-905d-4edc3927409f",
+        "key": "too_early",
+        "entity": "expense",
+        "fields": [
+          {
+            "field": "expense.title",
+            "value": {
+              "kind": "literal",
+              "value": "Train"
+            }
+          },
+          {
+            "field": "expense.status",
+            "value": {
+              "kind": "literal",
+              "value": "declined"
+            }
+          },
+          {
+            "field": "expense.decline_reason",
+            "value": {
+              "kind": "literal",
+              "value": "Receipt missing"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a26cd8-f979-777e-b950-4269b78b5aa9",
+        "key": "invalid",
+        "entity": "expense",
+        "fields": [
+          {
+            "field": "expense.title",
+            "value": {
+              "kind": "literal",
+              "value": "Parking"
+            }
+          },
+          {
+            "field": "expense.status",
+            "value": {
+              "kind": "literal",
+              "value": "submitted"
+            }
+          },
+          {
+            "field": "expense.decline_reason",
+            "value": {
+              "kind": "literal",
+              "value": "Mistake"
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a26cd8-f979-73eb-a8d1-377e5419e5e5",
+        "key": "pending",
+        "entity": "expense",
+        "fields": [
+          {
+            "field": "expense.title",
+            "value": {
+              "kind": "literal",
+              "value": "Fuel"
+            }
+          },
+          {
+            "field": "expense.status",
+            "value": {
+              "kind": "literal",
+              "value": "submitted"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
