@@ -101,6 +101,17 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-13: Check a choice copied from Decisions
+
+**Skills — released in plugin 0.14.1.**
+
+- Existing apps: nothing to do. This guidance applies during planning.
+
+When you paste a [Decisions message](skills/create-full-stack-app/references/modeling-guide.md#respond-to-a-decisions-message),
+your agent checks the Revision you saw against the current design and local changes. Keeping one choice
+applies to that choice alone. For example, a hosting budget leaves customer pricing open, and a free web
+service in the deployment recipe cannot enforce a spending cap. You still approve Compile separately.
+
 ## 2026-12-12: Review one Revision at a time
 
 **Skills — released in plugin 0.14.0.**
@@ -114,7 +125,7 @@ Local-only work stays on your computer. Compile still requires the Revision and 
 
 ## 2026-12-12: Preserve the limits of delegated choices
 
-**Skills — unreleased.**
+**Skills — released in plugin 0.14.0.**
 
 - Existing apps: optional. When a choice is disputed, check the guidance for an explicit replacement and
   clarify any limits on delegated changes.
