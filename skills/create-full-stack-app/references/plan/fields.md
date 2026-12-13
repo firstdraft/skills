@@ -23,7 +23,7 @@ value on list and details pages. This page covers the keys every Field shares an
   stub. Write the stubs and encryption before the preview; `SKILL.md` has the order of work.
 
 Where analysis leaves something out, it reports a gap code such as `foundation_plan.gap.predicate.not_generated` in
-the result of `plan push`.
+the result of `revision status --wait`.
 
 ## Simple example
 
@@ -484,7 +484,7 @@ refuses a folder that already holds a compiled app. Code you wrote after Compile
 Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** renaming a Field keeps its `subject_uuid`. Change every Predicate, Ordering, projection, input,
-  and example record that names its path (`member.handle`) in the same push.
+  and example record that names its path (`member.handle`) in the same Revision.
 - **After Compile:** change a label in `config/locales/scaffolds.en.yml`. A change of type, requiredness, or
   normalization in an existing app is a migration and a model edit you write: `change_column`,
   `change_column_null`, or a `normalizes` line. Rows already stored keep their old text until they are saved again.

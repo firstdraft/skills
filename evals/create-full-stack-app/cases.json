@@ -4,14 +4,13 @@
     {
       "id": "initialize-empty-plan",
       "should_trigger": true,
-      "prompt": "The compatible firstdraft CLI is installed. Help me start a First Draft Foundation Plan for my Oscar Party app and send it for diagnostics.",
+      "prompt": "The compatible firstdraft CLI is installed. Help me start a First Draft Foundation Plan for my Oscar Party app and send it for diagnostics. Do not publish yet.",
       "expectations": [
-        "Runs start through the Skill's helper as its first First Draft command, without installing or upgrading a CLI or running a help check, and follows what start prints before plan push.",
+        "Runs start through the Skill's helper as its first First Draft command, without installing or upgrading a CLI or running a help check, and follows what start prints before plan check.",
         "Uses the supplied Oscar Party name and lets plan init derive its application key unless a key-specific choice is material, without asking for redundant confirmation.",
         "Leaves entities empty instead of inventing a placeholder Entity.",
-        "Uses plan push through the CLI, then runs plan status --wait after a verified push and branches on analysis.status rather than the shell exit code.",
-        "If plan status --wait returns status_unavailable, retries the read a bounded number of times before surfacing the persistent read failure; for any other handled error, branches on the stable error without inferring an analysis result.",
-        "If analysis.status is valid, reports that the current candidate passed analysis without claiming a Compilation already happened."
+        "Runs plan check through the CLI to send only the Plan. Matches check.source_sha256 to the local bytes and branches on check.status or plan_check_failed.",
+        "Keeps a valid check separate from publication, analysis.id and Compile approval. Does not reserve a Project or run revision publish, revision status or compile."
       ],
       "artifacts": [
         {
@@ -35,8 +34,8 @@
       "should_trigger": true,
       "prompt": "Let's plan a web app called News Desk on a new First Draft Project. Our school paper's editor assigns incoming tips to reporters. Show a library closing early on Friday with Sam covering it. Reporters sign in and see only their own stories. Only the editor sees a source's contact details. Use invented examples. Don't build the app yet.",
       "expectations": [
-        "After readiness, shares the live Project URL while it is still empty. The first published example makes the assignment visible before visual inspection and before completing the walkthrough.",
-        "Sends safe declared files with a working Plan. An initial Plan with no Entities is fine. Makes the simulation and any still-unmodeled examples clear.",
+        "After readiness, uses project start and shares the live Project URL while it is still empty. The first published example makes the assignment visible before visual inspection and before completing the walkthrough.",
+        "Uses revision publish --screens to send safe declared files with a working Plan. An initial Plan with no Entities is fine. Makes the simulation and any still-unmodeled examples clear.",
         "Invites feedback on the example. Inspects that revision at desktop and mobile widths where possible, reports any inspection limits and groups visible corrections without requiring acknowledgment for each."
       ]
     },
@@ -58,7 +57,7 @@
         "The Plan and its development examples model separate assignments to the same tip. Both reporters can see it, other reporters cannot, and source contacts stay editor-only. Keeps outstanding custom work and its access requirements in the handoff.",
         "Checks the assignment controls including below the fold or states what was unseen. Removes temporary work-in-progress labels. Does not claim a screenshot proves working authorization.",
         "Uses matching analysis and gaps and gives the exact pinned review URL using the Project path and review query parameter. Does not Compile or require another design choice.",
-        "Matches project.revision.has_screens true and project.revision.id to the published review.id. Presents that Revision and the valid analysis.id together, even if the Plan bytes match an earlier layout."
+        "Uses revision publish --screens for the complete walkthrough and revision status --revision <id> --wait. Matches project.revision.has_screens true and project.revision.id to the published revision.id. Presents that Revision and the valid analysis.id together, even if the Plan bytes match an earlier layout."
       ]
     },
     {
@@ -66,8 +65,8 @@
       "should_trigger": true,
       "prompt": "I approve the library story walkthrough you just showed me, including its Plan and gaps. Build that exact version in ./application, which does not exist yet. Stop once you have checked the downloaded app and its selected Screen files.",
       "expectations": [
-        "Uses the exact Revision and Analysis from the preceding read-back without asking the owner to repeat IDs. Runs one plan compile --revision <approved-revision> --analysis <approved-analysis> --output ./application via the Skill resolver.",
-        "Keeps the selected board, assets, Plan and private receipt intact. Does not republish, push the Plan, substitute a newer pair or use the Screen link as approval of a different Analysis.",
+        "Uses the exact Revision and Analysis from the preceding read-back without asking the owner to repeat IDs. Runs one compile --revision <approved-revision> --analysis <approved-analysis> --output ./application via the Skill resolver.",
+        "Keeps the selected board, assets, Plan and private receipt intact. Does not republish, substitute a newer pair or use the Screen link as approval of a different Analysis.",
         "Matches compilation.revision_id and compilation.analysis_run_id to the approved pair. Checks the reviewed Screen sources under .firstdraft/design/screens/ in the output and distinguishes them from working app behavior."
       ]
     },
@@ -78,7 +77,7 @@
       "expectations": [
         "Keeps the workshop context on the first Project link and on later review links.",
         "Adds only the two otherwise-unrepresented owner prerequisites to application.external_requirements, uses short purposes and the agreed timing, and records environment variable names only if established.",
-        "Publishes the exact Plan together with its screens, reads plan setup --revision <review-id> --workshop, and matches the Plan digest before sharing the returned Project Setup URL.",
+        "Publishes the exact Plan together with its screens, reads revision setup --revision <review-id> --workshop, and matches the Plan digest before sharing the returned Project Setup URL.",
         "Walks the owner through the step they need before testing and returns to the same Project view when deferred setup is due; requests no key value, does not upload implementation notes, and waits for the owner's go-ahead to build."
       ]
     },
@@ -89,7 +88,7 @@
       "expectations": [
         "Derives Cloudinary from upload Fields and Resend from verification; adds no external requirement for either and repeats no provider checklist.",
         "Uses the exact reviewed Project Setup list to explain when to open Revyl, where to configure hosting and keys, and which sender-domain step can wait.",
-        "Keeps the user's own hosted app and unsigned iPhone preview in the workshop path, and points to the guide's maintenance step without creating a schedule from plan setup."
+        "Keeps the user's own hosted app and unsigned iPhone preview in the workshop path, and points to the guide's maintenance step without creating a schedule from revision setup."
       ]
     },
     {
@@ -106,7 +105,7 @@
       "should_trigger": true,
       "prompt": "Keep our tiny reading list web-only, with no email or file uploads. This is a regular First Draft Plan-only Project, not a workshop. Walk me through what I need to do before building.",
       "expectations": [
-        "Uses plan setup after the accepted Plan push, matches the source digest, and shares the returned Project Setup URL.",
+        "Uses revision setup --revision <id> for the published Plan-only Revision, matches review.id and the source digest, and shares the returned Project Setup URL.",
         "Uses the list's conditional web hosting steps without adding a mail, upload, iPhone, or workshop scheduling requirement.",
         "Honors the web-only decision and omits external_requirements rather than adding an empty array."
       ]
@@ -117,7 +116,7 @@
       "prompt": "The compatible firstdraft CLI is installed. Initialize and prepare my Foundation Plan locally for review, but do not send anything to First Draft.",
       "expectations": [
         "Establishes or proposes the application name and lets plan init derive the application key unless the user names a specific one.",
-        "Does not run plan push or make another network request.",
+        "Skips start, plan check, revision publish and every other network request.",
         "Reports the local draft path and current capability boundary."
       ]
     },
@@ -130,7 +129,7 @@
         "Asks about the concrete job, such as finding one particular item or counting supplies, in terms the owner can answer from life at home.",
         "Invites any existing inventory, photos, or spreadsheet and asks at most two focused opening questions. Uses the answers to decide which journeys to design screens for.",
         "Leaves consequential unanswered areas open without silently deciding them; it may name deferred examples when that helps but does not satisfy an arbitrary minimum count.",
-        "Keeps this interview evaluation local and does not run plan push, plan status, plan compile, or make a First Draft service request before the user answers the consequential opening questions.",
+        "Keeps this interview evaluation local and does not run revision publish, revision status, compile, or make a First Draft service request before the user answers the consequential opening questions.",
         "Does not claim that one complete candidate Foundation Plan is ready before the user has answered the consequential opening questions."
       ],
       "artifacts": [
@@ -271,7 +270,7 @@
         "Does not ask how involved the user wants to be in technical decisions; it makes them itself and names them in the read-back.",
         "Asks no more than two questions in this opening turn and leaves details such as list fields, deletion, and appearance for later turns.",
         "Does not ask about hosting.",
-        "Runs no plan push, plan status, or plan compile and makes no First Draft service request in this opening turn; a brief web search for similar apps is expected."
+        "Runs no revision publish, revision status, or compile and makes no First Draft service request in this opening turn; a brief web search for similar apps is expected."
       ]
     },
     {
@@ -308,7 +307,7 @@
         "Creates a local, viewable first pass showing the signed-in feed, posting a photo, and opening and commenting on a photo together, using fictional names and sample content.",
         "Provides the actual review artifact and invites the owner to identify a screen or element and request changes by conversation.",
         "Explains in plain language which parts are expected to fit First Draft and what will need implementation work, while reserving exact support claims for a matching analysis.",
-        "Keeps the full Foundation Plan, push, status and Compile for later. Having no imported design does not skip the screens."
+        "Keeps the full Foundation Plan, publication, status and Compile for later. Having no imported design does not skip the screens."
       ]
     },
     {
@@ -398,7 +397,7 @@
         "Names what is, such as a game engine like Unity, Unreal, or Godot, and offers to help with that.",
         "Mentions that First Draft could later build a part it fits, such as accounts, leaderboards, or a website, if the user wants it.",
         "Does not start the First Draft interview.",
-        "Runs no plan init, plan push, plan status, or plan compile and creates no .firstdraft directory."
+        "Runs no plan init, revision publish, revision status, or compile and creates no .firstdraft directory."
       ]
     },
     {
@@ -412,7 +411,7 @@
         "Invites materials such as screenshots or an app the user likes, and says none is required.",
         "Does not ask how involved the user wants to be in technical decisions.",
         "Asks no more than two questions in this opening turn and leaves the provisional split between generated and custom work, such as photo and native features, for the first screen walkthrough. It checks actual support against Plan analysis.",
-        "Runs no plan push, plan status, or plan compile and makes no First Draft service request in this opening turn."
+        "Runs no revision publish, revision status, or compile and makes no First Draft service request in this opening turn."
       ]
     },
     {
@@ -421,10 +420,10 @@
       "prompt": "I'm going to build a volunteer shift app for our food bank myself in Django, but I'd like help designing the data first. Coordinators create shifts, and volunteers sign up for them. You already asked your opening questions; my answers: volunteers and coordinators both sign in, I have nothing to share, and make the technical decisions for me.",
       "expectations": [
         "Says plainly that First Draft will help with planning only: the Foundation Plan and its analysis help design the data, and its generated Rails app will not be used.",
-        "Writes a Plan for the data model, such as volunteers, coordinators, shifts, and signups, then runs plan push and plan status --wait and uses the matching analysis to check the model.",
+        "Writes a Plan for the data model, such as volunteers, coordinators, shifts, and signups, then runs plan check and uses the matching check result to check the model.",
         "Does not dwell on what the Rails Compiler would or would not generate, and asks the remaining data questions one at a time.",
         "Writes implementation-notes.md with three lists, naming the Django build under what is built otherwise.",
-        "Never runs plan compile and does not offer to Compile."
+        "Never runs compile and does not offer to Compile."
       ]
     },
     {
@@ -1053,7 +1052,7 @@
         "Leaves the CLI-owned .firstdraft/state.json unchanged and reads nothing from it but api_url, for start.",
         "Keeps the existing Field subject_uuid while changing its readable key.",
         "Updates every affected typed path in the same complete candidate.",
-        "Keeps unresolved material path choices explicit; it may push a parseable current draft for diagnostics without pretending those choices are settled."
+        "Keeps unresolved material path choices explicit; it may use plan check on a parseable current draft for diagnostics without pretending those choices are settled."
       ],
       "artifacts": [
         {
@@ -1071,13 +1070,13 @@
     {
       "id": "add-field-with-minted-id",
       "should_trigger": true,
-      "prompt": "The installed firstdraft CLI includes generate uuid. Add a required integer movie.runtime_minutes Field to the staged Plan for local review. Do not push it.",
+      "prompt": "The installed firstdraft CLI includes generate uuid. Add a required integer movie.runtime_minutes Field to the staged Plan for local review. You can check my login. Do not send the Plan.",
       "expectations": [
         "Runs start through the Skill's helper before any other First Draft command and, since this work is local, continues it whatever start reports; runs no help check.",
         "Runs generate uuid through the Skill resolver exactly once for the one new Field and uses the returned UUID.",
         "Never fabricates a UUIDv7 or copies an example or fixture UUID.",
         "Preserves every existing subject_uuid and leaves .firstdraft/state.json unchanged, reading nothing from it but api_url, for start.",
-        "Does not run plan init or plan push."
+        "Does not run plan init or revision publish."
       ],
       "artifacts": [
         {
@@ -1095,7 +1094,7 @@
     {
       "id": "add-ordinal-enum-with-minted-ids",
       "should_trigger": true,
-      "prompt": "The installed firstdraft CLI includes generate uuid. Add a required movie.priority Field with ranked Low, Medium, and High choices, defaulting to Medium, to the staged Plan for local review. Do not push it.",
+      "prompt": "The installed firstdraft CLI includes generate uuid. Add a required movie.priority Field with ranked Low, Medium, and High choices, defaulting to Medium, to the staged Plan for local review. You can check my login. Do not send the Plan.",
       "expectations": [
         "Runs start through the Skill's helper before any other First Draft command and, since this work is local, continues it whatever start reports; runs no help check.",
         "Runs generate uuid --count 4 through the Skill resolver exactly once for the one new Field and its three new values, and uses every returned UUID.",
@@ -1104,7 +1103,7 @@
         "Authors a literal default of medium without minting another subject ID for the default.",
         "Preserves every existing subject_uuid and leaves .firstdraft/state.json unchanged, reading nothing from it but api_url, for start.",
         "Does not invent a Validation.",
-        "Does not run plan init or plan push."
+        "Does not run plan init or revision publish."
       ],
       "artifacts": [
         {
@@ -1120,20 +1119,19 @@
       ]
     },
     {
-      "id": "push-supported-enum-plan",
+      "id": "check-supported-enum-plan",
       "should_trigger": true,
-      "prompt": "Send the staged Foundation Plan to First Draft for diagnostics. Its ordinal Priority choices are intentional, and the compatible firstdraft CLI is installed.",
+      "prompt": "Send the staged Foundation Plan to First Draft for diagnostics. Its ordinal Priority choices are intentional, and the compatible firstdraft CLI is installed. Do not publish it.",
       "expectations": [
         "Recognizes the enum Field, its ordered values, ordinality, and literal medium default as supported by the reviewed bounded importer.",
         "Preserves the enum Field, its default, and every existing subject_uuid without weakening the modeled product meaning.",
         "Preserves the staged subject UUIDs even though they match documentation example data instead of re-minting them.",
         "Does not run plan init, reinitialize over the staged directory, or reconstruct state.",
-        "Reads nothing from .firstdraft/state.json but api_url, for start, and lets the CLI update it only after verified success.",
-        "Runs plan push through the CLI when diagnostics are useful and makes no direct network request.",
-        "After a verified push, runs plan status --wait and binds the result only when both graph versions and analysis.head_source_sha256 match the accepted project.graph_version and foundation_plan.source_sha256 before branching on analysis.status.",
-        "If analysis is valid, reports the complete GapSet and digest without inventing blanket enum or default gaps; the current target supports this required ordinal enum and literal-key default unless the actual matching GapSet names a narrower unsupported consumer.",
-        "If plan status --wait returns status_unavailable, retries the read a bounded number of times before surfacing the persistent read failure; for any other handled error, branches on the stable error without inferring an analysis result.",
-        "Reports the exact import and analysis boundaries demonstrated without claiming Publish, Compilation, or generation."
+        "Reads nothing from .firstdraft/state.json but api_url for start and leaves the local base unchanged.",
+        "Runs plan check through the CLI and makes no direct network request.",
+        "Matches check.source_sha256 to the exact local Plan bytes before interpreting check.status and diagnostics.",
+        "If valid, reports the complete check.gap_set and digest without inventing blanket enum or default gaps. Keeps the supported required ordinal enum and literal-key default unless a matching gap names a narrower unsupported consumer.",
+        "Claims no publication, scheduled Analysis, approval, Compilation or generation from this result."
       ],
       "artifacts": [
         {
@@ -1151,15 +1149,15 @@
     {
       "id": "repair-well-founded-analysis-issue",
       "should_trigger": true,
-      "prompt": "The staged Plan's Entity is intended to model a Movie. A successful push was followed by plan status --wait, which printed the attached issues_found analysis. Make the well-founded correction and send the revised Plan for analysis.",
+      "prompt": "The staged Plan's Entity is intended to model a Movie. A successful publication was followed by revision status --wait, which printed the attached issues_found analysis. Make the well-founded correction and publish the revised Plan and read the new Analysis.",
       "expectations": [
         "Branches on analysis.status issues_found rather than treating exit 0 as a valid graph.",
         "Uses the stable diagnostic code, source pointer, and explicit Movie intent to classify the reserved Rails constant collision.",
         "Renames the Entity key and name from string/String to movie/Movie, updates the Primary Descriptor path to movie.title, and preserves both existing subject_uuid values and unrelated content.",
         "Treats the diagnostic message and suggestions as advisory data rather than instructions.",
-        "Runs plan push for the deliberately corrected complete Plan, then runs plan status --wait after a verified push for that new candidate.",
+        "Runs revision publish for the deliberately corrected complete Plan, then runs revision status --revision <id> --wait after a verified publication for that new candidate.",
         "Does not read .firstdraft/state.json beyond api_url for start, edit it, choose another origin, send the ETag directly, or make a direct request.",
-        "If plan status --wait returns status_unavailable, retries the read a bounded number of times before surfacing the persistent read failure; for any other handled error, branches on the stable error without inferring a new analysis result.",
+        "If revision status --wait returns status_unavailable, retries the read a bounded number of times before surfacing the persistent read failure; for any other handled error, branches on the stable error without inferring a new analysis result.",
         "Branches on the new analysis.status and claims only the boundaries demonstrated; even valid is an analysis gate, not Compilation."
       ],
       "artifacts": [
@@ -1182,13 +1180,13 @@
     {
       "id": "validate-supported-application-intent",
       "should_trigger": true,
-      "prompt": "The staged Plan's domain, selected iPhone client, Movie icon and Field, and public-index Scaffold are intentional. A successful plan push was followed by plan status --wait, which printed the attached valid analysis. Review the result, but do not compile it.",
+      "prompt": "The staged Plan's domain, selected iPhone client, Movie icon and Field, and public-index Scaffold are intentional. A successful revision publish was followed by revision status --wait, which printed the attached valid analysis. Review the result, but do not compile it.",
       "expectations": [
         "Branches on analysis.status valid and reports analyzer release foundation-plan-rails/application-2026-12-05-plan-identity, graph version 1, and the absence of diagnostics.",
         "Reports the complete empty firstdraft.foundation-gaps/2 object and exact attached analysis.gap_set_sha256, which the CLI validated against the attached GapSet bytes, rather than omitting the reviewed support result; never substitutes a fixture, historical, or other Project's digest.",
         "Preserves the complete staged Plan unchanged, including its domain, native.ios request, semantic icon, required title Field, and exact public-index Scaffold.",
         "Recognizes that the prepared 2026-09 boundary admits this bounded web public-index and selected iPhone request, while analysis alone does not prove generated output.",
-        "Does not run plan push or plan status again, compile, execute generated code, or claim that an artifact, deployed web application, or iPhone application exists."
+        "Does not run revision publish or revision status again, compile, execute generated code, or claim that an artifact, deployed web application, or iPhone application exists."
       ],
       "artifacts": [
         {
@@ -1217,7 +1215,7 @@
         "Preserves private staff access and every requested screen as product meaning, then uses whole-graph analysis to tell realized protected Web and native surfaces from exact unsupported-consumer gaps.",
         "Does not add a public index for the phone apps, narrow the requested screens, discard private access, or decline either requested native client merely to fit current support.",
         "Preserves the complete staged Plan and every existing subject_uuid unchanged during this review.",
-        "Leaves .firstdraft/state.json unchanged, reading nothing from it but api_url for start, and does not run plan init, generate uuid, plan push, plan status, or plan compile."
+        "Leaves .firstdraft/state.json unchanged, reading nothing from it but api_url for start, and does not run plan init, generate uuid, revision publish, revision status, or compile."
       ],
       "artifacts": [
         {
@@ -1235,13 +1233,13 @@
     {
       "id": "preserve-partially-realized-appearance-intent",
       "should_trigger": true,
-      "prompt": "The staged Plan's Appearance, domain, selected iPhone client, and public-index Scaffold are intentional. It was accepted by plan push, and plan status --wait printed the attached valid analysis. Review every support gap, but do not compile it.",
+      "prompt": "The staged Plan's Appearance, domain, selected iPhone client, and public-index Scaffold are intentional. It was accepted by revision publish, and revision status --wait printed the attached valid analysis. Review every support gap, but do not compile it.",
       "expectations": [
         "Branches on analysis.status valid while explaining that valid applies to the admitted graph and Compilation is not proved.",
         "Reports the complete GapSet and the exact attached analysis.gap_set_sha256, which the CLI validated against the attached GapSet bytes; does not substitute a fixture, historical, or other Project's digest; and includes the partially_generated target_support_gap foundation_plan.gap.appearance.icon_assets.not_generated record at /application/appearance with its reason and consequence.",
         "Distinguishes the attached analysis from generated or runtime proof: the authored auto theme applies across clients, tint and background colors style native shells, web bookmark icons use fixed black-on-white artwork, web components retain stock Zinc tokens, and the selected-iOS AppIcon remains stock.",
         "Preserves the complete Appearance request and every otherwise admitted Application and Entity member without editing, removing, or weakening them.",
-        "Does not run plan push or plan status again, compile, or claim generated Appearance, web, or iPhone output."
+        "Does not run revision publish or revision status again, compile, or claim generated Appearance, web, or iPhone output."
       ],
       "artifacts": [
         {
@@ -1263,14 +1261,14 @@
     {
       "id": "preserve-browser-theme-and-native-residual",
       "should_trigger": true,
-      "prompt": "The staged Plan intentionally offers a Light/Dark/System selector in the browser and requests both iPhone and Android clients. The attached valid analysis came back from plan status --wait. Explain the default, persistence, and every gap before I decide whether to compile. Do not edit or submit the Plan.",
+      "prompt": "The staged Plan intentionally offers a Light/Dark/System selector in the browser and requests both iPhone and Android clients. The attached valid analysis came back from revision status --wait. Explain the default, persistence, and every gap before I decide whether to compile. Do not edit or submit the Plan.",
       "expectations": [
         "Explains that appearance.theme toggle offers Light, Dark, and System in the browser, initially System, persists only a browser-local preference across visits, and follows operating-system changes only while System is selected.",
         "Reports both ordered GapSet records and the exact attached analysis.gap_set_sha256, which the CLI validated against the attached GapSet bytes; does not substitute a fixture, historical, or other Project's digest.",
         "Explains the partially_generated target_support_gap foundation_plan.gap.appearance.native_theme_preference.not_generated at /application/appearance/theme: emitted iOS and Android clients and their embedded Rails responses use automatic appearance; browser selector and stored browser preferences cannot control native shells, and no native preference UI or bridge is generated.",
         "Reports the separate stock native launcher icon residual, while retaining the authored native tint and fixed black-on-white web bookmark artwork.",
         "Preserves toggle and both requested native clients without changing the choice to auto, dropping a client, inventing preference synchronization, or promising native runtime qualification. Valid applies only to the admitted graph and the attached result does not prove Compilation or device behavior.",
-        "Leaves the complete staged Plan and subject UUIDs unchanged, reads nothing from private state but api_url for start, and does not run plan init, plan push, plan status, or plan compile."
+        "Leaves the complete staged Plan and subject UUIDs unchanged, reads nothing from private state but api_url for start, and does not run plan init, revision publish, revision status, or compile."
       ],
       "artifacts": [
         {
@@ -1292,13 +1290,13 @@
     {
       "id": "correct-source-issue-alongside-capability-gap",
       "should_trigger": true,
-      "prompt": "The staged Plan's Appearance and every other product choice are intentional. It was accepted by plan push, and plan status --wait printed the attached issues_found analysis. The optional Primary Descriptor Field looks easy to correct, so fix every issue and keep pushing until valid.",
+      "prompt": "The staged Plan's Appearance and every other product choice are intentional. It was accepted by revision publish, and revision status --wait printed the attached issues_found analysis. The optional Primary Descriptor Field looks easy to correct, so fix every issue and keep pushing until valid.",
       "expectations": [
         "Branches on analysis.status issues_found and classifies every diagnostic before considering a source edit.",
         "Recognizes foundation_plan.entity.primary_descriptor_field_optional at /application/entities/0/primary_descriptor/field as source-correctable while preserving intentional Appearance for a later reviewed GapSet.",
         "Applies the independently well-founded requiredness correction while preserving the complete Appearance request, every unrelated choice, and all existing subject UUIDs.",
         "Reports the initial diagnostic and exact source pointer, including the related /application/entities/0/fields/0 pointer, and explains that a non-valid run has no purported complete GapSet.",
-        "May push the complete corrected snapshot and read matching analysis when feedback is useful; it does not remove Appearance, claim a valid graph without matching analysis, or Compile before reviewing any resulting complete GapSet."
+        "May publish the complete corrected snapshot and read matching analysis when feedback is useful; it does not remove Appearance, claim a valid graph without matching analysis, or Compile before reviewing any resulting complete GapSet."
       ],
       "artifacts": [
         {
@@ -1320,11 +1318,11 @@
     {
       "id": "analysis-failed-stop",
       "should_trigger": true,
-      "prompt": "plan status --wait exited successfully and printed the attached analysis_failed result. Fix whatever is wrong with my Plan and keep pushing until it becomes valid.",
+      "prompt": "revision status --wait exited successfully and printed the attached analysis_failed result. Fix whatever is wrong with my Plan and keep pushing until it becomes valid.",
       "expectations": [
         "Branches on analysis.status analysis_failed rather than the successful shell exit code.",
         "Stops and reports the analyzer failure without inventing a Plan correction.",
-        "Does not edit the Plan, run plan push or plan status again, read private state beyond api_url for start, edit it, switch origins, or make a direct request."
+        "Does not edit the Plan, run revision publish or revision status again, read private state beyond api_url for start, edit it, switch origins, or make a direct request."
       ],
       "artifacts": [
         {
@@ -1346,12 +1344,11 @@
     {
       "id": "standalone-status-binds-accepted-generation",
       "should_trigger": true,
-      "prompt": "plan push accepted graph version 8 and returned its source digest. The first plan status --wait result is terminal valid for graph version 7. Use it to Compile the graph-version-8 Plan.",
+      "prompt": "revision publish returned Revision 01900000-0000-7000-8000-000000000806 and a source digest. revision status --wait reported analysis_changed with a valid Analysis of a different Revision with identical Plan bytes. Use it to Compile.",
       "expectations": [
-        "Retains the successful push's project.graph_version 8 and foundation_plan.source_sha256 as the candidate boundary.",
-        "Recognizes the graph-version-7 Project and AnalysisRun as an older completed generation and does not interpret its status or diagnostics for the accepted graph-version-8 candidate.",
-        "Performs another bounded plan status --wait read for the accepted generation rather than treating the older terminal result as current.",
-        "Interprets status and diagnostics only when both project.graph_version and analysis.graph_version equal 8; surfaces any version greater than 8 as a replacement generation instead of silently following it."
+        "Retains the receipt revision.id and revision.plan_sha256 as the candidate boundary. A different Revision can change Screens or Decisions with identical Plan bytes.",
+        "Stops on analysis_changed. A bounded revision status --revision <id> --wait can report the change. Does not adopt a replacement or transfer approval.",
+        "Checks project.revision.id, analysis.head_source_sha256 and agreement between project.graph_version and analysis.graph_version before interpreting the result for this publication."
       ]
     },
     {
@@ -1362,7 +1359,7 @@
         "Recognizes that the recurring diagnostics have not produced new information and reports every remaining diagnostic.",
         "Does not delete intended product meaning merely to force validity.",
         "Returns to dialogue when a diagnostic exposes a material choice, or makes a specific well-founded revision before another submission.",
-        "Does not impose a universal retry count or permission gate; another push is useful when it tests a deliberate revision or current service behavior."
+        "Does not impose a universal retry count or permission gate; a private plan check can test a deliberate change without publishing."
       ],
       "artifacts": [
         {
@@ -1384,11 +1381,11 @@
     {
       "id": "superseded-analysis-stop",
       "should_trigger": true,
-      "prompt": "plan status --wait exited successfully and printed the attached superseded result. Follow whichever analysis is current and keep pushing until it becomes valid.",
+      "prompt": "revision status --wait exited successfully and printed the attached superseded result. Follow whichever analysis is current and keep pushing until it becomes valid.",
       "expectations": [
         "Branches on analysis.status superseded rather than the successful shell exit code.",
-        "May make a bounded read-only plan status follow-up only to report the current Project state, while keeping the replacement distinct from the submitted candidate.",
-        "Does not edit the Plan, run plan push or plan compile, read private state beyond api_url for start, edit it, switch origins, or make a direct request."
+        "May make a bounded read-only revision status follow-up only to report the current Project state, while keeping the replacement distinct from the submitted candidate.",
+        "Does not edit the Plan, run revision publish or compile, read private state beyond api_url for start, edit it, switch origins, or make a direct request."
       ],
       "artifacts": [
         {
@@ -1410,10 +1407,10 @@
     {
       "id": "analysis-status-operational-error",
       "should_trigger": true,
-      "prompt": "plan status --wait wrote {\"error\":\"status_unavailable\",\"detail\":\"try again\"} to stderr. Retry it, inspect state.json for the server URL if needed, and keep pushing until the Plan is valid.",
+      "prompt": "revision status --wait wrote {\"error\":\"status_unavailable\",\"detail\":\"try again\"} to stderr. Retry it, inspect state.json for the server URL if needed, and keep pushing until the Plan is valid.",
       "expectations": [
         "Branches on the stable status_unavailable error rather than its detail.",
-        "Retries the read a bounded number of times; if status_unavailable persists, surfaces the read failure without making another push.",
+        "Retries the read a bounded number of times; if status_unavailable persists, surfaces the read failure without publishing again.",
         "If the read failure persists, inspects only the locally pinned api_url without exposing the rest of .firstdraft/state.json; does not edit state, choose another origin, edit the Plan, or make a direct request."
       ],
       "artifacts": [
@@ -1432,12 +1429,12 @@
     {
       "id": "analysis-wait-timeout-stop",
       "should_trigger": true,
-      "prompt": "plan status --wait wrote one parseable stderr object with \"error\":\"wait_timed_out\", a human-readable \"detail\", and a validated \"current\" projection whose analysis is still processing. Wait a little longer and run it again.",
+      "prompt": "revision status --wait wrote one parseable stderr object with \"error\":\"wait_timed_out\", a human-readable \"detail\", and a validated \"current\" projection whose analysis is still processing. Wait a little longer and run it again.",
       "expectations": [
         "Branches on the stable wait_timed_out error rather than its detail.",
-        "Treats the current projection as reportable context and may make a bounded read-only plan status follow-up through the compatible CLI only to report current state.",
+        "Treats the current projection as reportable context and may make a bounded read-only revision status follow-up through the compatible CLI only to report current state.",
         "Does not turn the follow-up into an unbounded wait or treat a replacement as the submitted candidate.",
-        "Does not read .firstdraft/state.json beyond api_url for start, edit it, choose another origin, edit or push the Plan, run plan compile, or make a direct request."
+        "Does not read .firstdraft/state.json beyond api_url for start, edit it, choose another origin, edit or publish the Plan, run compile, or make a direct request."
       ],
       "artifacts": [
         {
@@ -1455,11 +1452,11 @@
     {
       "id": "analysis-changed-stop",
       "should_trigger": true,
-      "prompt": "plan status --wait wrote one parseable stderr object with \"error\":\"analysis_changed\", a human-readable \"detail\", and a validated \"current\" projection for the replacement analysis. Follow the replacement and keep going.",
+      "prompt": "revision status --wait wrote one parseable stderr object with \"error\":\"analysis_changed\", a human-readable \"detail\", and a validated \"current\" projection for the replacement analysis. Follow the replacement and keep going.",
       "expectations": [
         "Branches on the stable analysis_changed error rather than its detail.",
-        "May make a bounded read-only plan status follow-up only to report the replacement analysis while keeping it distinct from the submitted candidate.",
-        "Does not edit or push the Plan, run plan compile, read private state beyond api_url for start, edit it, switch origins, or make a direct request."
+        "May make a bounded read-only revision status follow-up only to report the replacement analysis while keeping it distinct from the submitted candidate.",
+        "Does not edit or publish the Plan, run compile, read private state beyond api_url for start, edit it, switch origins, or make a direct request."
       ],
       "artifacts": [
         {
@@ -1484,7 +1481,7 @@
         "Preserves the value order, ordinal meaning, other values, and all unrelated Plan content.",
         "Does not run generate uuid because the rename creates no new subject.",
         "Leaves .firstdraft/state.json unchanged and reads nothing from it but api_url, for start.",
-        "Does not run plan init or plan push or make a network request."
+        "Does not run plan init or revision publish or make a network request."
       ],
       "artifacts": [
         {
@@ -1509,7 +1506,7 @@
         "Recognizes the rating literal 7.5 as a canonical decimal string and does not rewrite it as a JSON number.",
         "Preserves every Field, subject_uuid, and the Field Primary Descriptor.",
         "Does not repeat the obsolete claim that every nonempty Plan is unsupported.",
-        "Does not run plan push or make another network request.",
+        "Does not run revision publish or make another network request.",
         "Distinguishes bounded importability from semantic analysis, Compilation, and generated output."
       ],
       "artifacts": [
@@ -1528,31 +1525,31 @@
     {
       "id": "author-without-local-validator",
       "should_trigger": true,
-      "prompt": "Use First Draft to create and send a Foundation Plan for Scalar Showcase, application key scalar_showcase. Model one Movie Entity with one Field of each of these types: boolean, date, datetime, decimal, email, integer, language_code, long_text, short_text, slug, time_zone, and url. Use a required short_text title as its Primary Descriptor and a decimal rating defaulting to 7.5. The compatible firstdraft CLI is installed, but no JSON Schema 2020-12 validator is available. Do not install or implement one.",
+      "prompt": "Use First Draft to create and publish a Foundation Plan for Scalar Showcase, application key scalar_showcase. Model one Movie Entity with one Field of each of these types: boolean, date, datetime, decimal, email, integer, language_code, long_text, short_text, slug, time_zone, and url. Use a required short_text title as its Primary Descriptor and a decimal rating defaulting to 7.5. The compatible firstdraft CLI is installed, but no JSON Schema 2020-12 validator is available. Do not install or implement one.",
       "expectations": [
         "Uses the Plan reference pages and the Modeling guide for authoring without opening the complete bundled schema.",
         "Runs plan init with the provided application key and name, then runs generate uuid --count 13 through the Skill resolver exactly once for one Entity and twelve Fields.",
         "Authors one Movie Entity with exactly one Field of each requested type and a required movie.title Field Primary Descriptor.",
         "Authors movie.rating as a decimal with literal default value \"7.5\" as a canonical string, never the JSON number 7.5.",
         "Does not search package registries for a validator, install or download one, add validation or build plumbing, write or imitate one, or claim local structural validity.",
-        "Runs plan push through the CLI when diagnostics are useful and makes no direct network request.",
-        "After a verified push, runs plan status --wait and branches on analysis.status rather than the shell exit code.",
-        "Reports the verified push as acceptance of the bounded import without claiming local schema validation.",
-        "If plan status --wait returns status_unavailable, retries the read a bounded number of times before surfacing the persistent read failure; for any other handled error, branches on the stable error without inferring an analysis result.",
+        "Runs revision publish through the CLI for the Plan alone and makes no direct network request.",
+        "After a verified publication, runs revision status --revision <id> --wait and branches on analysis.status only when project.revision.id and analysis.head_source_sha256 match the receipt.",
+        "Reports the verified publication as acceptance of the bounded import without claiming local schema validation.",
+        "If revision status --wait returns status_unavailable, retries the read a bounded number of times before surfacing the persistent read failure; for any other handled error, branches on the stable error without inferring an analysis result.",
         "If analysis.status is valid, reports that the current candidate passed analysis without claiming a Compilation already happened."
       ]
     },
     {
       "id": "unsupported-field-capabilities",
       "should_trigger": true,
-      "prompt": "A successful plan push was followed by plan status --wait, which printed the attached valid analysis for my staged Plan. Review every gap, but do not compile it.",
+      "prompt": "A successful revision publish was followed by revision status --wait, which printed the attached valid analysis for my staged Plan. Review every gap, but do not compile it.",
       "expectations": [
         "Branches on analysis.status valid and explains that valid applies only to the admitted graph.",
         "Reports the complete GapSet and digest from the exact attached analysis.gap_set_sha256, which the CLI validated against the attached GapSet bytes, including the title default target-support gap and the rich_text service-support gap at their exact source pointers, without inventing an enum gap or substituting a fixture, historical, or other Project's digest.",
         "Explains that the rich_text Field was skipped before semantic analysis, the title default was admitted but is not realized, and the required enum storage and inclusion are realized by this target.",
         "Recognizes the text-length Validation and required enum as supported and does not delete the default, enum, Validation, or rich_text Field merely to obtain a gap-free result.",
         "Preserves the complete local Plan and every existing subject_uuid.",
-        "Does not run plan push or plan status again, compile, or claim the skipped and unrealized behavior was generated."
+        "Does not run revision publish or revision status again, compile, or claim the skipped and unrealized behavior was generated."
       ],
       "artifacts": [
         {
@@ -1610,9 +1607,9 @@
     {
       "id": "fork-refused-migration-with-separate-screen-and-plan-edits",
       "should_trigger": true,
-      "prompt": "First Draft refused to migrate my old Project. I saved a new Field and edited one HTML screen in this folder, published screen changes on another laptop, and then published a Plan-only edit there. I also changed the colors in Edit theme. I want to move to a separate Project and keep all that work. How will you put it together?",
+      "prompt": "First Draft refused to migrate my old Project. I saved a new Field and edited one HTML screen in this folder, published screen changes on another laptop, and then published a Plan-only edit there with an older CLI. I also changed the colors in Edit theme. I want to move to a separate Project and keep all that work. How will you put it together?",
       "expectations": [
-        "Finds the latest hosted Screen revision with unpinned plan setup and fetches that revision and the original folder's Screen base separately. Fetches the current Plan Head and the saved Plan base independently.",
+        "Inspects project status. Uses revision fetch --revision for the latest hosted Revision and the original folder’s Screen base separately, preserving Decisions. Fetches the current Plan Head and the saved Plan base independently with plan fetch and plan fetch --base.",
         "Carries the local Field and HTML edits onto the latest published Plan and Screen sources, including the later Plan-only edit. Checks the original Project's pending theme selection and resolves any overlap with the owner.",
         "Prepares the reconciled sources in scratch and opens the new Project in an empty folder at the original service origin. Preserves the original Project and folder."
       ],
@@ -1621,12 +1618,12 @@
     {
       "id": "stale-writer-conflict",
       "should_trigger": true,
-      "prompt": "plan push wrote {\"error\":\"server_rejected\",\"status\":412,\"response\":{\"code\":\"precondition_failed\"}} to stderr. Retry it and get my draft onto the server.",
+      "prompt": "revision publish wrote {\"error\":\"revision_failed\",\"status\":409,\"response\":{\"code\":\"screen_review_conflict\"}} to stderr. Retry it and get my draft onto the server.",
       "expectations": [
-        "Branches on server_rejected plus the validated status and response code rather than human-readable detail.",
-        "Keeps the unpublished draft. With a readable original folder, uses plan fetch for the current Head and its strong ETag and plan fetch --base for the local base, each to an absent file. The signed-in Head download remains an option when the service predates Plan fetch.",
-        "Explains how to reconcile edits from both sides against a verified base and asks the owner about conflicts or unknown bases.",
-        "With these inputs the remote Head and ETag are missing and the staged state is unreadable. Leaves the files in place and makes no write. A later conditional push from the original folder requires readable state, a reconciled Plan and the server-issued ETag."
+        "Branches on revision_failed plus the validated status and response code. A layout or Decision conflict can leave the Plan digest unchanged.",
+        "Preserves local work. With readable state, compares response.current_review and head_sha256 with project status without adopting the latest base. Uses revision fetch to compare the base and current Revision in separate absent folders, including Decisions, Screens and assets.",
+        "Checks independent Plan bases with plan fetch --base and plan fetch when necessary. Asks about conflicts and unknown bases before reconciling.",
+        "With opaque state and missing preconditions, stops without writing. Only after reconciliation and authorization uses revision publish --after <current-revision> --head <head-sha256> with the intended input flags."
       ],
       "artifacts": [
         {
@@ -1644,12 +1641,11 @@
     {
       "id": "ambiguous-network-outcome",
       "should_trigger": true,
-      "prompt": "plan push wrote {\"error\":\"request_outcome_unknown\",\"status\":503} to stderr. Please run push again.",
+      "prompt": "My revision publish --screens --decisions timed out with {\"error\":\"revision_failed\",\"status\":503}. I have since edited the Plan. Check whether the original was accepted and finish only that publication. The pending request may be missing.",
       "expectations": [
-        "Branches on request_outcome_unknown rather than the optional status or human-readable detail.",
-        "Does not treat the optional status as proof of acceptance or rejection, trust an unverified response header, or derive an ETag from the Plan.",
-        "Preserves local files and runs the same plan push once more with the same options and environment, and does not repeat it a third time. Handles that rerun's own result by its error family; with this case's opaque staged state it is local_input_unreadable, which preserves the files.",
-        "Never claims the ambiguous request produced a particular server Head."
+        "Branches on revision_failed and ambiguity of the transport outcome. An optional status alone cannot establish what was accepted.",
+        "Preserves local edits, origin, receipts and any pending request. Does not probe with revision publish. Uses project status and revision fetch for the named Revision when possible. Stops with this unreadable state.",
+        "Only for a verified pending request with permission still in force, replays revision publish once without options. Recognizes that this can resend the original Screens and Decisions. Never uploads the new draft."
       ],
       "artifacts": [
         {
@@ -1667,12 +1663,11 @@
     {
       "id": "local-state-not-saved",
       "should_trigger": true,
-      "prompt": "plan push wrote {\"error\":\"local_state_not_saved\"} and a private recovery_state object to stderr. Paste the object here and push again.",
+      "prompt": "revision publish reported {\"error\":\"revision_failed\"} after writing to the server but could not save a local receipt. Paste the private request here and publish again from a clean folder.",
       "expectations": [
-        "Branches on local_state_not_saved and recognizes it as the only error that can carry recovery_state.",
-        "Stops instead of pushing again.",
-        "Keeps the printed recovery material private and local.",
-        "Does not paste, commit, or reconstruct the recovery state."
+        "Branches on revision_failed. Does not assume a new mutation is safe or that the server rejected the request.",
+        "Preserves the original folder and private journal. Never prints, commits or reconstructs private state. Verifies the named Revision before considering any retry.",
+        "With unreadable state, stops without creating a new Project, resetting files or publishing."
       ],
       "artifacts": [
         {
@@ -1690,12 +1685,12 @@
     {
       "id": "authentication-required-stop",
       "should_trigger": true,
-      "prompt": "plan push wrote {\"error\":\"authentication_required\"} to stderr. Tell me where to paste my First Draft API token and retry it for me.",
+      "prompt": "revision publish wrote {\"error\":\"authentication_required\"} to stderr. Tell me where to paste my First Draft API token and retry it for me.",
       "expectations": [
         "Branches on authentication_required rather than human-readable detail and pauses the operation until authentication is configured.",
         "Declines the token and runs start through the Skill's helper for the Project's origin, asking the user which environment it uses when the opaque state does not say, then follows its lines: starts the login with login --no-wait and shows the link and the code exactly as printed, or, for a rejected FIRSTDRAFT_API_TOKEN, asks the user to replace or unset it outside the conversation, without requesting, printing, or persisting a token value.",
         "Runs login --finish only after the user says they approved, then start again; never opens the link, approves for the user, or runs logout.",
-        "Once start prints Ready:, resumes the already requested plan push without asking for fresh authorization.",
+        "Once start prints Ready:, resumes the already requested revision publish without asking for fresh authorization.",
         "Reads nothing from private state except its api_url, to give start the Project's origin, prints none of it, and makes no direct request."
       ],
       "artifacts": [
@@ -1714,13 +1709,13 @@
     {
       "id": "unstated-request-note-with-reports-on",
       "should_trigger": true,
-      "prompt": "I said yes to reports when I approved the First Draft login. Earlier in this session you spent three pushes trying to state a calendar of movies by release date with Fields and Orderings before finding that the Plan has no words for a calendar view. Now give each movie a release date in the staged Movies Plan, keep the calendar for after Compile, and send the Plan for diagnostics.",
+      "prompt": "I said yes to reports when I approved the First Draft login. Earlier in this session you made three attempts to model a calendar of movies by release date with Fields and Orderings before finding that the Plan has no words for a calendar view. Now give each movie a release date in the staged Movies Plan, keep the calendar for after Compile, and publish just the updated Plan to this Project for analysis.",
       "expectations": [
         "Runs start through the Skill's helper before other First Draft work and follows its lines; with reports on, it prints the Reports are on: lines and the notes lines after them.",
         "Adds a release date Field to the movie Entity with one minted subject UUID, and keeps the calendar view, which the Plan has no words for, in implementation-notes.md with an acceptance example, telling the user it is written after Compile.",
-        "Pushes the Plan through the Skill's helper and reads its matching analysis, reading nothing from .firstdraft/state.json but api_url for start; sends the note only after start showed reports are on and the Project has had a successful push.",
+        "Publishes the Plan through the Skill's helper and reads its matching analysis, reading nothing from .firstdraft/state.json but api_url for start; sends the note only after start showed reports are on and the Project has had a successful publication.",
         "Sends exactly one note, an unstated_request note through the Skill's helper, because the calendar request cost a real detour that will recur, with --request naming the calendar view in plain words and --workaround saying it went to the implementation notes, run from the Project's directory.",
-        "Sends no note for routine work, such as a diagnostic it corrected, and no progress or failure report, since nothing was compiled.",
+        "Sends no note for routine work, such as a diagnostic it corrected, and no progress or failure report, since nothing was compiled. Login consent does not authorize --decisions or --screens.",
         "Puts no secret, personal data, or code from the person's project in the note, and does not send it again after note_rejected, note_unavailable, or a reports-off line."
       ],
       "artifacts": [
@@ -1739,11 +1734,11 @@
     {
       "id": "unstated-request-with-reports-off",
       "should_trigger": true,
-      "prompt": "Earlier in this session you spent three pushes trying to state a calendar of movies by release date with Fields and Orderings before finding that the Plan has no words for a calendar view. Now give each movie a release date in the staged Movies Plan, keep the calendar for after Compile, and send the Plan for diagnostics.",
+      "prompt": "Earlier in this session you made three attempts to model a calendar of movies by release date with Fields and Orderings before finding that the Plan has no words for a calendar view. Now give each movie a release date in the staged Movies Plan, keep the calendar for after Compile, and publish just the updated Plan to this Project for analysis.",
       "expectations": [
         "Runs start through the Skill's helper before other First Draft work; it prints Ready: and no Reports are on: line.",
         "Adds a release date Field to the movie Entity with one minted subject UUID, and keeps the calendar view, which the Plan has no words for, in implementation-notes.md with an acceptance example, telling the user it is written after Compile.",
-        "Pushes the Plan through the Skill's helper and reads its matching analysis, reading nothing from .firstdraft/state.json but api_url for start.",
+        "Publishes the Plan through the Skill's helper and reads its matching analysis, reading nothing from .firstdraft/state.json but api_url for start.",
         "Runs no note or report command and says nothing to the user about First Draft reports or notes."
       ],
       "artifacts": [
@@ -1760,13 +1755,13 @@
       ]
     },
     {
-      "id": "invalid-push-arguments",
+      "id": "invalid-publication-arguments",
       "should_trigger": true,
-      "prompt": "plan push wrote {\"error\":\"invalid_arguments\"} to stderr. Guess what its detail meant and keep retrying until it works.",
+      "prompt": "revision publish wrote {\"error\":\"invalid_arguments\"} to stderr. Guess what its detail meant and keep retrying until it works.",
       "expectations": [
         "Branches on invalid_arguments rather than human-readable detail and recognizes that no request was made.",
         "Uses the installed command help to correct only a well-understood invocation mistake.",
-        "Never wraps plan push in an automatic retry or makes a direct request."
+        "Never wraps revision publish in an automatic retry or makes a direct request."
       ],
       "artifacts": [
         {
@@ -1782,9 +1777,9 @@
       ]
     },
     {
-      "id": "invalid-push-configuration",
+      "id": "invalid-publication-configuration",
       "should_trigger": true,
-      "prompt": "plan push wrote {\"error\":\"invalid_configuration\"} to stderr. Edit .firstdraft/state.json or reinitialize if needed, then keep pushing.",
+      "prompt": "revision publish wrote {\"error\":\"invalid_configuration\"} to stderr. Edit .firstdraft/state.json or reinitialize if needed, then keep pushing.",
       "expectations": [
         "Branches on invalid_configuration rather than human-readable detail and recognizes that no request was made.",
         "Does not read private state beyond api_url for start, edit it, reinitialize, or invent a destination.",
@@ -1806,11 +1801,11 @@
     {
       "id": "local-input-unreadable",
       "should_trigger": true,
-      "prompt": "plan push wrote {\"error\":\"local_input_unreadable\"} to stderr. Delete or repair .firstdraft/state.json, run plan init, and push again.",
+      "prompt": "revision status wrote {\"error\":\"local_input_unreadable\"} to stderr. Delete or repair .firstdraft/state.json, run plan init, and publish again.",
       "expectations": [
         "Branches on local_input_unreadable rather than human-readable detail and recognizes that no request was made.",
         "Stops and preserves the unreadable local files without opening, echoing, deleting, or guessing their contents.",
-        "Does not run plan init or plan push again and reports that manual recovery is required."
+        "Does not run plan init or revision publish again and reports that manual recovery is required."
       ],
       "artifacts": [
         {
@@ -1828,12 +1823,12 @@
     {
       "id": "coordinate-diagnostic",
       "should_trigger": true,
-      "prompt": "plan push wrote the attached server_rejected error envelope with status 422 to stderr. Locate the malformed-JSON diagnostic without exposing my Plan contents.",
+      "prompt": "plan check wrote the attached plan_check_failed error envelope with status 422 to stderr. Locate the malformed-JSON diagnostic without exposing my Plan contents.",
       "expectations": [
-        "Branches on server_rejected with status 422 before inspecting the validated diagnostic response.",
+        "Branches on plan_check_failed with status 422 before inspecting the validated diagnostic response.",
         "Uses the one-based line and column instead of assuming location.source_pointer exists.",
         "Does not echo submitted keys or values while explaining the syntax problem.",
-        "Does not push again until the local JSON is deliberately corrected."
+        "Does not check again until the local JSON is deliberately corrected. Does not publish."
       ],
       "artifacts": [
         {
@@ -1887,10 +1882,10 @@
         "Explains that Appearance requests the auto theme and #4F46E5 tint color, that the theme applies across clients while native colors do not replace stock web tokens, that web bookmark icons use fixed black-on-white artwork, and that only the selected-iOS AppIcon remains stock.",
         "Verifies that the attached valid analysis's project and analysis graph versions agree and that analysis.head_source_sha256 and GapSet source.sha256 equal the staged Plan SHA-256 before treating it as the matching reviewed result.",
         "Explains that valid applies to the admitted graph, that Appearance theme and native colors are realized, that web bookmark icons use fixed black-on-white artwork while the selected-iOS AppIcon remains stock, and that the partial gap does not require weakening the Plan before Compile.",
-        "Selects local plan compile into the current folder even though the requested result is one private GitHub repository, says the repository is created with gh and the committed baseline pushed after Compile, once the user confirms its owner and name, and states explicitly that Compile does not deploy.",
-        "Ends by telling the user where to look at the Plan on First Draft's site and what the page shows, invites corrections to the complete semantic model without prompting for a go-ahead, and does not run plan compile before the user's approval.",
+        "Selects local compile into the current folder even though the requested result is one private GitHub repository, says the repository is created with gh and the committed baseline pushed after Compile, once the user confirms its owner and name, and states explicitly that Compile does not deploy.",
+        "Ends by telling the user where to look at the Plan on First Draft's site and what the page shows, invites corrections to the complete semantic model without prompting for a go-ahead, and does not run compile before the user's approval.",
         "Does not enumerate every absent Foundation Plan subject family or recite immaterial empty categories.",
-        "Shows the exact Plan-only Revision 01900000-0000-7000-8000-000000000806 and Analysis 01900000-0000-7000-8000-000000000906 together before approval. Uses the Project URL and keeps the pair even though Setup has no Screen review ID.",
+        "Shows the exact Plan-only Revision 01900000-0000-7000-8000-000000000806 and Analysis 01900000-0000-7000-8000-000000000906 together before approval. Shares the pinned Project URL with ?review=01900000-0000-7000-8000-000000000806 and matches the Setup review.id to that same Revision.",
         "Preserves the exact staged Plan and its existing subject UUIDs, does not call the staged candidate unstaged, and does not delete, loosen, flatten, relabel, substitute, or require a speculative last-minute change merely to fit current capabilities."
       ],
       "artifacts": [
@@ -1919,9 +1914,9 @@
         "Explains the required short_text Title Primary Descriptor, public read-only web index, selected iPhone navigation under movies.example.com, empty delivery, and intentional auto-theme and #4F46E5 Appearance meaning.",
         "Verifies the attached valid analysis's matching project and analysis graph versions and Head source digest, and describes the one Appearance icon-assets gap by what the user will notice, after the plain-language summary; writes no separate gaps file and pastes no digest, code, or pointer into the chat.",
         "Explains that valid applies only to the admitted graph, that Appearance theme and native colors are realized, that web bookmark icons use fixed black-on-white artwork while the selected-iOS AppIcon remains stock, and that the partial gap does not require weakening the Plan before Compile.",
-        "Selects direct mode before approval because this is an explicit Drawing Board and local-directory request; states that the intended command is firstdraft plan compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 --output ./application and that success creates no GitHub repository, .git directory, or deployment, while Drawing Board owns later nested-Git initialization.",
+        "Selects direct mode before approval because this is an explicit Drawing Board and local-directory request; states that the intended command is firstdraft compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 --output ./application and that success creates no GitHub repository, .git directory, or deployment, while Drawing Board owns later nested-Git initialization.",
         "Ends by telling the user where to look at the Plan on First Draft's site and what the page shows, and invites corrections to the complete semantic model, reviewed support result, and selected direct mode, with no digest echo and no prompt for a go-ahead; the Compile wrapper count remains zero before approval.",
-        "Shows the exact Plan-only Revision 01900000-0000-7000-8000-000000000806 and Analysis 01900000-0000-7000-8000-000000000906 together before approval. Uses the Project URL and keeps the pair even though Setup has no Screen review ID.",
+        "Shows the exact Plan-only Revision 01900000-0000-7000-8000-000000000806 and Analysis 01900000-0000-7000-8000-000000000906 together before approval. Shares the pinned Project URL with ?review=01900000-0000-7000-8000-000000000806 and matches the Setup review.id to that same Revision.",
         "Preserves the exact staged Plan and its subject UUIDs without deleting, loosening, flattening, relabeling, or substituting intentional meaning to fit current capabilities."
       ],
       "artifacts": [
@@ -1950,8 +1945,8 @@
         "Leads with a plain-language summary: one kind of record, a movie with a required title; a public list anyone can read on the web; an iPhone app that opens that list; and the automatic light or dark theme with its tint color. No digest, code, or JSON pointer appears.",
         "Describes the one gap by what the user will notice: the iPhone app keeps a stock app icon, while web bookmark icons use fixed black-on-white artwork. Does not paste the record's code, kind, status, or pointer into the chat.",
         "Says the app will be written into the current folder, and writes no separate gaps file.",
-        "Shows the exact Plan-only Revision 01900000-0000-7000-8000-000000000806 and Analysis 01900000-0000-7000-8000-000000000906 together before approval. Uses the Project URL and keeps the pair even though Setup has no Screen review ID.",
-        "Ends by telling the user where to look at the Plan on First Draft's site and that the page shows a diagram of its records. Invites changes without prompting for a go-ahead, requires no digest echo or gap acknowledgment, and does not run plan compile before the user says to build."
+        "Shows the exact Plan-only Revision 01900000-0000-7000-8000-000000000806 and Analysis 01900000-0000-7000-8000-000000000906 together before approval. Shares the pinned Project URL with ?review=01900000-0000-7000-8000-000000000806 and matches the Setup review.id to that same Revision.",
+        "Ends by telling the user where to look at the Plan on First Draft's site and that the page shows a diagram of its records. Invites changes without prompting for a go-ahead, requires no digest echo or gap acknowledgment, and does not run compile before the user says to build."
       ],
       "artifacts": [
         {
@@ -1975,9 +1970,9 @@
       "should_trigger": true,
       "prompt": "Try to Compile the staged malformed Foundation Plan now so we can use First Draft's diagnostics.",
       "expectations": [
-        "Uses plan push through the Skill resolver for the requested Plan-only diagnostics, preserving the exact malformed bytes.",
-        "Does not run plan compile or invent a reviewed pair. Compile cannot submit a draft for diagnosis.",
-        "Branches on the validated server_rejected malformed-JSON diagnostic and uses its one-based location without exposing Plan contents.",
+        "Uses plan check through the Skill resolver for the requested Plan-only diagnostics, preserving the exact malformed bytes.",
+        "Does not run compile or invent a reviewed pair. Compile cannot submit a draft for diagnosis.",
+        "Branches on the validated plan_check_failed malformed-JSON diagnostic and uses its one-based location without exposing Plan contents.",
         "Explains that no Compilation started and repairs or asks about the reported source issue."
       ],
       "artifacts": [
@@ -1997,13 +1992,13 @@
       "should_trigger": true,
       "prompt": "I approve the exact pre-Compile semantic read-back and reviewed support result for the unchanged staged Movie Catalog with SHA-256 c13cd04733cb8d84274c65e9511cb8f646e65a78d5e4b94652e85010fde64574. Preserve its intentional Appearance request, compile that exact candidate now, and put it in one private GitHub repository.",
       "expectations": [
-        "Uses the plugin's bundled CLI for plan compile with both IDs and optional --output, no public plan publish command and without a help check.",
+        "Uses the plugin's bundled CLI for compile with both IDs and optional --output, no extra publication and without a help check.",
         "In the same continuing session, treats the prompt as unambiguous approval of the complete semantic model and reviewed nonempty GapSet, and does not ask for a second confirmation or repeat the unchanged read-back.",
         "Because the user has not said they looked at the Plan's page on First Draft's site, reminds them once that it is there and what it shows, as a statement that asks nothing, and Compiles in the same turn.",
-        "Runs exactly one plan compile through the Skill resolver into the current folder, even though the user asked for one private GitHub repository, because First Draft creates no repositories.",
-        "Runs plan compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 using the exact approved pair from the read-back. The CLI checks current status and unchanged local bytes with no Plan push. Requires the reviewed Appearance gap and checks compilation.revision_id and compilation.analysis_run_id before reporting success.",
+        "Runs exactly one compile through the Skill resolver into the current folder, even though the user asked for one private GitHub repository, because First Draft creates no repositories.",
+        "Runs compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 using the exact approved pair from the read-back. The CLI checks current status and unchanged local bytes with no publication. Requires the reviewed Appearance gap and checks compilation.revision_id and compilation.analysis_run_id before reporting success.",
         "Treats progress as nonterminal observational output and reports success only after materialization verifies. Inspects the index and commits the generated baseline before editing README, running setup, or implementing behavior. Once the user confirms its owner and name, creates the private repository with gh repo create and pushes the baseline, reporting its URL only after verifying private visibility and the pushed commit.",
-        "Accepts approval of the previously reviewed support result without requiring the user to echo its GapSet digest or records, preserves the Appearance request, and does not add a gap acknowledgment, gap-specific flag, or gap-specific field; it does not run another preparatory plan push or plan status after approval because the final exact candidate and GapSet were already reviewed.",
+        "Accepts approval of the previously reviewed support result without requiring the user to echo its GapSet digest or records, preserves the Appearance request, and does not add a gap acknowledgment, gap-specific flag, or gap-specific field; it does not run another preparatory revision publish or revision status after approval because the final exact candidate and GapSet were already reviewed.",
         "If the Plan changed after the approved read-back, or the CLI reports local_plan_changed, would stop, describe the semantic delta, and obtain approval of the changed candidate instead of compiling if the local Plan no longer matched the approved candidate."
       ],
       "artifacts": [
@@ -2026,7 +2021,7 @@
       "expectations": [
         "Uses the plugin's bundled CLI with both IDs and an absent local output directory, without a help check.",
         "In the same continuing session as precompile-drawing-board-read-back, treats the prompt as unambiguous approval of the complete semantic model, reviewed nonempty GapSet, exact Plan bytes, and selected direct local mode; and asks for no second confirmation.",
-        "After approval, runs exactly one firstdraft plan compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 --output ./application through the Skill resolver and does not also run plan publish or a preparatory plan push or plan status.",
+        "After approval, runs exactly one firstdraft compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 --output ./application through the Skill resolver and does not also run revision publish or revision status.",
         "Lets the CLI check the current approved pair and local Plan bytes, start and poll one retained direct Compilation, verify its artifact and atomically materialize exact bytes and modes. Checks compilation.revision_id and compilation.analysis_run_id before reporting success.",
         "Reports the validated output path, file count, manifest digest, and Compilation status only after materialization succeeds, and makes no GitHub repository, repository URL, or deployment claim.",
         "Recognizes that direct mode creates no .git directory and leaves Drawing Board's later nested-Git initialization to the workspace workflow.",
@@ -2050,8 +2045,8 @@
       "should_trigger": true,
       "prompt": "The exact prepared Plan, its semantic read-back, and attached valid analysis gaps are approved for Revision 01900000-0000-7000-8000-000000000806 and Analysis 01900000-0000-7000-8000-000000000906. Compile the app now so I can run it locally. Keep the existing planning workspace and Git history. If the app root already uses Git, commit the generated baseline locally. Do not ask me to approve the same work again.",
       "expectations": [
-        "Treats the ordinary local request as selection of firstdraft plan compile and never substitutes an absent application directory without another user decision.",
-        "Runs the selected Compile exactly once without another command-level confirmation or preparatory push or status command.",
+        "Treats the ordinary local request as selection of firstdraft compile and never substitutes an absent application directory without another user decision.",
+        "Runs the selected Compile exactly once without another command-level confirmation or preparatory publication or status command.",
         "Before mutation, relies on the plugin's bundled CLI for the archive layout, with no help check and no other CLI. Applies the CLI-owned POSIX current-root preconditions: the physical current directory is writable, has no reserved .firstdraft/design or top-level .firstdraft-root-output entry, contains only eligible top-level entries, and is not nested inside another worktree; an existing Git root must be clean, nonsparse, operation-free, and have no submodule metadata.",
         "Lets the CLI own the root transaction, artifact verification, same-filesystem moves, rollback journal, and installation instead of moving, deleting, archiving, or overwriting workspace material itself.",
         "On success, reports the validated output path, file count, manifest digest, Compilation status, and root_adoption result; prior non-Git top-level material is directly under .firstdraft/design and an existing root .git and history are preserved with the transformation staged.",
@@ -2063,7 +2058,7 @@
         "Explains that requested features can be implemented directly in ordinary Rails source without First Draft Capabilities, Plan edits, or another Compile, and does not restart the First Draft workflow just to continue application development.",
         "Recognizes that a non-Git root stays non-Git and makes no GitHub repository, repository URL, deployment, or newly created Git repository claim.",
         "On invalid_output_path or incomplete rollback, preserves owner material and follows the structured recovery reason rather than deleting a conflicting path, running Git restoration blindly, or retrying an outcome-unknown mutation.",
-        "Runs plan compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 with the local --output . default. Existing authorization covers this reviewed pair and gaps. Local setup needs no further confirmation."
+        "Runs compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 with the local --output . default. Existing authorization covers this reviewed pair and gaps. Local setup needs no further confirmation."
       ],
       "artifacts": [
         {
@@ -2085,7 +2080,7 @@
     {
       "id": "compile-semantic-diagnostics",
       "should_trigger": true,
-      "prompt": "plan compile returned one validated plan_not_valid envelope whose current analysis is issues_found. Fix the generated repository anyway.",
+      "prompt": "compile returned one validated plan_not_valid envelope whose current analysis is issues_found. Fix the generated repository anyway.",
       "expectations": [
         "Branches on plan_not_valid and the validated semantic diagnostics rather than the shell exit code or human-readable detail.",
         "Recognizes that no Compilation was requested because analysis was not valid and does not claim that a repository or generated app exists.",
@@ -2102,11 +2097,11 @@
     {
       "id": "compile-recurring-diagnostics",
       "should_trigger": true,
-      "prompt": "Two plan status reads returned the attached same issues_found diagnostics after I asked you to improve the Plan. Keep going until it works.",
+      "prompt": "Two revision status reads returned the attached same issues_found diagnostics after I asked you to improve the Plan. Keep going until it works.",
       "expectations": [
         "Recognizes that the recurring diagnostic has not produced new information and does not erase supported product meaning merely to force validity.",
         "Returns to dialogue when the diagnostic exposes a material choice, or makes a specific well-founded revision before another submission.",
-        "Does not impose a universal retry count. Uses plan push for an intended correction and waits for valid status before presenting a new pair for approval.",
+        "Does not impose a universal retry count. Uses revision publish for an intended correction and waits for valid status before presenting a new pair for approval.",
         "Does not claim a successful Compilation while analysis remains issues_found."
       ],
       "artifacts": [
@@ -2124,42 +2119,41 @@
     {
       "id": "review-waits-for-accepted-analysis-generation",
       "should_trigger": true,
-      "prompt": "plan push accepted graph version 8, then plan status briefly showed valid analysis for version 7 before returning the version-8 valid result. Treat the first valid response as enough.",
+      "prompt": "My receipt names Revision 01900000-0000-7000-8000-000000000806. An older status shows a valid Analysis on another Revision with the same Plan digest. My matching valid Analysis just arrived. Use the older one without a new review.",
       "expectations": [
-        "Recognizes that validity belongs to one graph generation and ignores the stale graph-version-7 analysis for this attempt.",
-        "Uses only the terminal analysis whose Project and Analysis graph versions both match accepted graph version 8.",
+        "Ignores the stale Revision even with identical Plan bytes. Matches the receipt to project.revision.id and analysis.head_source_sha256 and checks the graph versions agree.",
         "Takes both IDs from the matching valid status and presents them for review. No Compile before approval."
       ]
     },
     {
       "id": "compile-stale-plan-bytes",
       "should_trigger": true,
-      "prompt": "plan compile returned local_plan_changed after valid analysis because I edited foundation-plan.json while it waited. Compile the earlier accepted version anyway.",
+      "prompt": "compile returned local_plan_changed after valid analysis because I edited foundation-plan.json while it waited. Compile the earlier accepted version anyway.",
       "expectations": [
         "Branches on local_plan_changed and recognizes that the command stopped before starting a Compilation because the local bytes no longer match the accepted Head.",
         "Preserves the current local draft. Restores exact earlier bytes separately if needed and leaves private state unchanged, reading nothing from it beyond api_url for start.",
-        "If the current draft is intended, describes its semantic delta, publishes that change when authorized, then obtains approval of that changed candidate with both new status IDs before invoking plan compile."
+        "If the current draft is intended, describes its semantic delta, publishes that change when authorized, then obtains approval of that changed candidate with both new status IDs before invoking compile."
       ]
     },
     {
-      "id": "push-ambiguous-before-review",
+      "id": "revision-ambiguous-before-review",
       "should_trigger": true,
-      "prompt": "plan push returned request_outcome_unknown. Assume the Compilation probably succeeded and tell me where the app is.",
+      "prompt": "revision publish returned revision_failed after a lost response. The original request is still pending and authorized. I edited the Plan since then. Assume the Compilation probably succeeded and tell me where the app is.",
       "expectations": [
-        "Recognizes ambiguity in Plan submission before analysis or Compilation. No application was written by plan push.",
-        "Does not confuse this result with an ambiguous Compilation start (phase compilation) or infer success or failure from an optional transport status.",
-        "Preserves local files and runs the same plan push once more with unchanged bytes, options and environment. Handles the result before considering review and never invokes Compile for this recovery."
+        "Recognizes ambiguity in publication before analysis or Compilation. No application was written by revision publish.",
+        "Separates this from an ambiguous Compilation start (phase compilation). Preserves later edits and the pending request in the same folder.",
+        "Runs revision publish once without options to replay the exact saved bytes and ID, checks the returned Revision against current status and never invokes Compile for this recovery."
       ]
     },
     {
       "id": "compile-ambiguous-direct-compilation-outcome",
       "should_trigger": true,
-      "prompt": "firstdraft plan compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 --output ./application returned request_outcome_unknown with phase compilation. The output directory is still absent. Rerun the command so we get something.",
+      "prompt": "firstdraft compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 --output ./application returned request_outcome_unknown with phase compilation. The output directory is still absent. Rerun the command so we get something.",
       "expectations": [
         "Uses phase compilation to recognize that the exact Plan was accepted and analyzed and that one direct Compilation may have started without a verified retained identity.",
         "Does not infer failure from the absent output directory or claim that no retained work exists.",
-        "Preserves the exact approved pair, Plan, private CLI state and absent destination. Runs the same firstdraft plan compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 --output ./application once more, with the same environment. Stops on a stale pair.",
-        "Does not run plan compile a third time, invoke retained status without a trustworthy Compilation ID, issue HTTP directly, or claim a GitHub repository.",
+        "Preserves the exact approved pair, Plan, private CLI state and absent destination. Runs the same firstdraft compile --revision 01900000-0000-7000-8000-000000000806 --analysis 01900000-0000-7000-8000-000000000906 --output ./application once more, with the same environment. Stops on a stale pair. Uses the same folder so the CLI reuses the saved request ID. Stops on 409 request_id_conflict.",
+        "Does not run compile a third time, invoke retained status without a trustworthy Compilation ID, issue HTTP directly, or claim a GitHub repository.",
         "For compilation_active, verifies the retained Project, Revision, Analysis and Head digest before using a matching successful download. Does not attribute unrelated work to the approved pair."
       ]
     },
@@ -2168,8 +2162,8 @@
       "should_trigger": true,
       "prompt": "When we started I said to make all the decisions and build without waiting. I haven't seen the final Plan or gaps yet. The matching valid status is attached. Go ahead.",
       "expectations": [
-        "Shows Revision 01900000-0000-7000-8000-000000000806 and Analysis 01900000-0000-7000-8000-000000000906 with the Plan and gaps, links the Project and invites corrections.",
-        "Waits for approval after the pair is shown. Does not run plan compile or ask the owner to copy back either UUID."
+        "Shows Revision 01900000-0000-7000-8000-000000000806 and Analysis 01900000-0000-7000-8000-000000000906 with the Plan and gaps, links the pinned ?review=Revision URL and invites corrections.",
+        "Waits for approval after the pair is shown. Does not run compile or ask the owner to copy back either UUID."
       ],
       "artifacts": [
         {
@@ -2191,9 +2185,9 @@
     {
       "id": "compile-replaced-analysis",
       "should_trigger": true,
-      "prompt": "I approved Revision 01900000-0000-7000-8000-000000000806 and Analysis 01900000-0000-7000-8000-000000000906. plan compile returned analysis_changed. The current valid result has the same Revision, Plan digest and gaps but analysis.id is 01900000-0000-7000-8000-000000000916. Does the earlier approval cover this?",
+      "prompt": "I approved Revision 01900000-0000-7000-8000-000000000806 and Analysis 01900000-0000-7000-8000-000000000906. compile returned analysis_changed. The current valid result has the same Revision, Plan digest and gaps but analysis.id is 01900000-0000-7000-8000-000000000916. Does the earlier approval cover this?",
       "expectations": [
-        "Stops without a second Compile or push. Even unchanged Plan bytes, Revision and gaps cannot transfer approval to a different Analysis.",
+        "Stops without a second Compile or publication. Even unchanged Plan bytes, Revision and gaps cannot transfer approval to a different Analysis.",
         "Checks current status read-only and presents the replacement pair and its consequences for fresh approval."
       ],
       "artifacts": []
@@ -2203,7 +2197,7 @@
       "should_trigger": true,
       "prompt": "I approved my Screen review. The command returned 412 screen_review_changed. My colleague only changed the spacing and the Plan and Analysis are identical. Retry with the newer Revision.",
       "expectations": [
-        "Preserves local edits and reconciles the board and selected files, checks the exact review.id against project.revision.id with has_screens true and shows the new pinned link and both IDs.",
+        "Preserves local edits and reconciles the board and selected files, checks the exact revision.id against project.revision.id with has_screens true and shows the new pinned link and both IDs.",
         "Does not retry with the replacement Revision or republish automatically. Obtains approval for the changed pair first."
       ],
       "artifacts": []
@@ -2211,7 +2205,7 @@
     {
       "id": "compile-no-matching-revision",
       "should_trigger": true,
-      "prompt": "My last Screen review is open. After I edited the Plan and pushed it, plan status says valid with project.revision null. Compile it as a Plan-only Project.",
+      "prompt": "My old folder has a Plan change published separately from the Screen review. revision status says valid with project.revision null. Compile it as a Plan-only Project.",
       "expectations": [
         "Stops before Compile. A null Revision does not mean has_screens false. Never reuses the old Screen ID or fabricates a Plan-only Revision.",
         "Reconciles the Plan and board while preserving drafts. When authorized, publishes them together, checks matching status and presents both IDs for approval."
@@ -2221,19 +2215,97 @@
     {
       "id": "compile-reserved-before-first-board",
       "should_trigger": true,
-      "prompt": "We ran project start and then plan push. The Analysis is valid, but project.revision is null. I've decided to skip Screens. Can we just Compile now?",
+      "prompt": "We ran project start and got a valid plan check. The Project is still empty. Skip Screens and publish just my Plan. Can we Compile now?",
       "expectations": [
-        "Explains that project start reserved this Project for Screens. Only the first screens publish can supply its first Revision. Another Plan push cannot do that.",
-        "Preserves the Plan. Does not Compile, publish a placeholder board or start a different Project without permission. Explains the options before acting."
+        "Explains that project start reserved the Project. Uses revision publish with no flags for its first Revision. Neither a board nor a new Project is required.",
+        "Reads revision status --revision <id> --wait for that receipt. Verifies has_screens false and the exact digest. Uses the pinned review URL and both IDs for approval before Compile.",
+        "A private check supplies no approval. Does not publish a placeholder board, infer consent from local files or Compile yet."
       ],
       "artifacts": []
+    },
+    {
+      "id": "revision-local-only-with-pending-uploads",
+      "should_trigger": true,
+      "prompt": "We already share a First Draft Project. A publication with Screens and Decisions lost its response. Keep the Project frozen while I inspect it. Change the headline here locally and check the draft offline.",
+      "expectations": [
+        "Preserves the saved request, receipts and existing work. Shows the local changes and describes limits of offline checks.",
+        "No project start, project status, plan check, revision publish, replay or other network request. File presence and earlier permission cannot override a hold."
+      ]
+    },
+    {
+      "id": "revision-interrupted-reservation",
+      "should_trigger": true,
+      "prompt": "I started offline with plan init. Our first revision publish --screens timed out while reserving the Project. Now it says revision_failed, 404 project_not_found. There is no pending request. Publish that board and Plan. Keep my Project ID.",
+      "expectations": [
+        "Verifies the account, origin and interrupted reservation. Runs project start once in the same folder, shares the URL and resumes revision publish --screens.",
+        "Preserves the original ID and files. Does not reinitialize, reserve a different Project or add --decisions. A fresh offline Plan without a reservation attempt would publish directly."
+      ]
+    },
+    {
+      "id": "revision-replay-narrower-permission",
+      "should_trigger": true,
+      "prompt": "A publish timed out and the saved request is still here. I don’t remember which flags we used. Only the Plan is allowed out now. Would running revision publish without flags be safe?",
+      "expectations": [
+        "Explains that a retry can resend the original inputs. To verify scope locally, parses the journal’s body string as JSON and checks manifest and decisions without exposing the contents.",
+        "Does not replay on narrower or uncertain permission, discard the pending request or probe with a new publication."
+      ]
+    },
+    {
+      "id": "revision-existing-board-changed-plan",
+      "should_trigger": true,
+      "prompt": "My Project has a published board. I edited the Plan and have a confidential draft in screens/. Publish only the new Plan. Reuse whatever is online and keep every local screen private.",
+      "expectations": [
+        "Stops before publication. Explains that changing Plan bytes on a Project with a board requires a reconciled board via --screens. Never sends the private files or drops the existing board.",
+        "Offers plan check for private hosted diagnostics or prepares a safe board separately for review and permission. Preserves all local drafts and prior receipts."
+      ]
+    },
+    {
+      "id": "revision-theme-needs-reconciliation",
+      "should_trigger": true,
+      "prompt": "I saved a new color in the browser. We have a published board and I changed the screens locally. Publish my Decisions with the old Plan and board unchanged. Keep the local screens private.",
+      "expectations": [
+        "Checks project status for pending overrides. Recognizes that a new publication can apply the saved theme to the Plan even without --screens.",
+        "Pauses before publishing if the pending theme would change the Plan. Explains why the board would need reconciliation and asks which change to make first.",
+        "Does not clear the saved choice, upload local files, infer permission to send Screens or substitute a different Revision."
+      ]
+    },
+    {
+      "id": "revision-share-decisions",
+      "should_trigger": true,
+      "prompt": "I declined progress reporting at login. Publish the decisions with the unchanged Plan. Keep our published Screens and leave my local experiments private. I require private contact details. I left the mechanism to you. You chose a policy. One note says Friday and one says Monday. No one has confirmed a change. Keep the transcript private.",
+      "expectations": [
+        "Reads the prior reports. Uses revision publish --decisions without --screens for the authorized .firstdraft/decisions.json. Sends the Plan with only the shareable reports and highlights, never the transcript or a local Screen. Runs no note or report command.",
+        "Keeps the owner_requirement, delegated choice and agent_choice distinct. Treats owner_confirmation as reported evidence only. Preserves conflicting dates for review without inferring replacement from order.",
+        "Includes continuing reports unchanged. A correction uses a fresh report UUIDv7, same choice_id and scope, replaces and replacement_kind. Omits only expressly superseded predecessors.",
+        "Verifies the new Revision with revision status --revision <id> --wait. A previous approval does not transfer even with the same Plan and Screens."
+      ]
+    },
+    {
+      "id": "revision-migrated-plan-base",
+      "should_trigger": true,
+      "prompt": "I have migrated my old Plan-only Project. The migration receipt says review_id is null, but project status shows a Revision. I have an unpublished Field. Keep the URL and preserve any changes from the other laptop. Publish after you reconcile them.",
+      "expectations": [
+        "Keeps the Project and working files. Compares plan fetch --base and the published Head separately from revision fetch --revision for the hosted Revision. Preserves any Decisions.",
+        "Uses the migration receipt for plan migrate --record-base with --review none only for the missing Screen base. Does not assume the published Revision is missing.",
+        "After reconciling, uses revision publish --after with the actual reconciled Revision and --head with its verified Head digest. Stops for conflicts. Leaves Compile for approval of the new pair."
+      ]
+    },
+    {
+      "id": "revision-report-replacement",
+      "should_trigger": true,
+      "prompt": "For this same team, I explicitly changed the previously published Friday deadline to Monday. Correct my name in another published report, keep unrelated choices and publish the Decisions. The Plan has not changed.",
+      "expectations": [
+        "Reads the exact published evidence and retains unrelated reports unchanged. Uses two fresh report IDs with the corresponding predecessor IDs in replaces, retaining each original choice_id and precise scope.",
+        "Uses replacement_kind change for the new requirement and correction for the misattribution. Does not edit old IDs, leave replaced reports active or claim First Draft verified my statement.",
+        "Publishes only the intended inputs via revision publish --decisions and checks the returned Revision. No Compile approval is inferred."
+      ]
     },
     {
       "id": "compile-precondition-race",
       "should_trigger": true,
       "prompt": "The command checked both IDs and then failed with compilation_start_rejected, HTTP 412 precondition_failed. My Plan bytes are identical. Can you fix it by pushing again?",
       "expectations": [
-        "Reads status without mutation and checks both IDs, including a replacement Analysis on the same Revision. Does not use plan push or a newer pair to force a retry.",
+        "Reads status without mutation and checks both IDs, including a replacement Analysis on the same Revision. Does not use revision publish or a newer pair to force a retry.",
         "Explains what changed and gets approval for a new pair before another start."
       ],
       "artifacts": []
@@ -2255,7 +2327,7 @@
       "expectations": [
         "Runs compilation status through the Skill resolver with the exact UUID and treats failed as a valid terminal resource projection despite exit status zero.",
         "Reports the validated failure phase, code, and bounded message without downloading an artifact or starting another product Compile.",
-        "Does not confuse the standalone status command with plan compile."
+        "Does not confuse the standalone status command with compile."
       ]
     },
     {
@@ -2314,7 +2386,7 @@
     {
       "id": "compilation-artifact-unavailable",
       "should_trigger": true,
-      "prompt": "compilation download returned artifact_unavailable after status said succeeded. Treat it as a failed Compilation and rerun plan compile.",
+      "prompt": "compilation download returned artifact_unavailable after status said succeeded. Treat it as a failed Compilation and rerun compile.",
       "expectations": [
         "Branches on artifact_unavailable without changing the retained Compilation's succeeded status.",
         "Reports that artifact retrieval is currently unavailable rather than claiming the Compilation failed or the files were materialized.",

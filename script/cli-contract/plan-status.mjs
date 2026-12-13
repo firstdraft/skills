@@ -10,7 +10,7 @@ import {
   storedApiUrl,
 } from "./config.mjs";
 import {
-  acceptedPlanResponse,
+  publishedRevision,
   analysisProjection,
   jsonResponse,
   problemResponse,
@@ -33,25 +33,21 @@ export async function verifyPlanStatusGenerations(context) {
   const cwd = await initializedProject(context, "standalone-status-generation", {
     planSource,
   });
-  const pushed = await invokeRunner(context.runCli, ["plan", "push"], cwd, {
-    fetchFunction: sequenceFetch([acceptedPlanResponse(planSource, 2)]),
+  const publication = await invokeRunner(context.runCli, ["revision", "publish"], cwd, {
+    fetchFunction: sequenceFetch([publishedRevision(planSource)]),
   });
-  assert.equal(pushed.status, 0);
-  assert.equal(pushed.stderr, "");
-  const pushedProjection = JSON.parse(pushed.stdout);
-  assert.equal(pushedProjection.outcome, "created");
-  assert.equal(pushedProjection.etag, `"sha256:${sha256(planSource)}"`);
-  assert.deepEqual(pushedProjection.project, { id: projectId, graph_version: 2 });
-  assert.equal(
-    pushedProjection.foundation_plan.source_sha256,
-    sha256(planSource),
-  );
-  assert.deepEqual(pushedProjection.diagnostics, []);
-  const acceptedGraphVersion = pushedProjection.project.graph_version;
+  assert.equal(publication.status, 0, publication.stderr);
+  assert.equal(publication.stderr, "");
+  const receipt = JSON.parse(publication.stdout);
+  assert.equal(receipt.project.id, projectId);
+  assert.equal(receipt.foundation_plan.source_sha256, sha256(planSource));
+  assert.equal(receipt.revision.plan_sha256, sha256(planSource));
+  assert.equal(receipt.revision.has_screens, false);
+  const revision = { id: receipt.revision.id, has_screens: false };
 
   const stale = await invokeRunner(
     context.runCli,
-    ["plan", "status", "--wait"],
+    ["revision", "status", "--wait"],
     cwd,
     {
       fetchFunction: sequenceFetch([
@@ -64,22 +60,19 @@ export async function verifyPlanStatusGenerations(context) {
       ]),
     },
   );
-  assert.equal(stale.status, 0);
-  const staleProjection = JSON.parse(stale.stdout);
-  assert.equal(staleProjection.project.graph_version, 1);
-  assert.equal(staleProjection.analysis.graph_version, 1);
-  assert(
-    staleProjection.analysis.graph_version < acceptedGraphVersion,
-  );
+  const mismatch = assertErrorEnvelope(stale, "analysis_changed");
+  assert.equal(mismatch.current.project.revision.id, revisionId);
+  assert.equal(mismatch.current.analysis.head_source_sha256, receipt.revision.plan_sha256);
 
   const current = await invokeRunner(
     context.runCli,
-    ["plan", "status", "--wait"],
+    ["revision", "status", "--wait"],
     cwd,
     {
       fetchFunction: sequenceFetch([
         jsonResponse(
           analysisProjection("issues_found", {
+            revision,
             graphVersion: 2,
             identifier: analysisId,
           }),
@@ -89,21 +82,15 @@ export async function verifyPlanStatusGenerations(context) {
   );
   assert.equal(current.status, 0);
   const currentProjection = JSON.parse(current.stdout);
-  assert.equal(
-    currentProjection.project.graph_version,
-    acceptedGraphVersion,
-  );
-  assert.equal(
-    currentProjection.analysis.graph_version,
-    acceptedGraphVersion,
-  );
+  assert.equal(currentProjection.project.graph_version, 2);
+  assert.equal(currentProjection.analysis.graph_version, 2);
   assert.equal(currentProjection.analysis.status, "issues_found");
-  assert.deepEqual(currentProjection.project.revision, { id: revisionId, has_screens: false });
+  assert.deepEqual(currentProjection.project.revision, revision);
   assert.equal(currentProjection.analysis.id, analysisId);
 
   const replacement = await invokeRunner(
     context.runCli,
-    ["plan", "status", "--wait"],
+    ["revision", "status", "--revision", revisionId, "--wait"],
     cwd,
     {
       fetchFunction: sequenceFetch([
@@ -131,7 +118,8 @@ export async function verifyPlanStatusGenerations(context) {
   );
   assert.equal(replacement.status, 0);
   const replacementProjection = JSON.parse(replacement.stdout);
-  assert(replacementProjection.project.graph_version > acceptedGraphVersion);
+  assert.equal(replacementProjection.project.revision.id, revisionId);
+  assert(replacementProjection.project.graph_version > currentProjection.project.graph_version);
   assert.equal(
     replacementProjection.analysis.gap_set.gaps.length,
     1,
@@ -154,7 +142,7 @@ async function verifyStatusFailureBoundaries(context) {
   const unpushed = await initializedProject(context, "status-unpushed");
   const notPushed = await invokeRunner(
     context.runCli,
-    ["plan", "status", "--wait"],
+    ["revision", "status", "--wait"],
     unpushed,
   );
   assertErrorEnvelope(notPushed, "project_not_pushed", {
@@ -169,7 +157,7 @@ async function verifyStatusFailureBoundaries(context) {
   const unavailableCalls = [];
   const unavailable = await invokeRunner(
     context.runCli,
-    ["plan", "status"],
+    ["revision", "status"],
     remote,
     {
       fetchFunction: sequenceFetch(
@@ -188,7 +176,7 @@ async function verifyStatusFailureBoundaries(context) {
 
   const invalid = await invokeRunner(
     context.runCli,
-    ["plan", "status"],
+    ["revision", "status"],
     remote,
     {
       fetchFunction: sequenceFetch([
@@ -213,7 +201,7 @@ async function verifyStatusFailureBoundaries(context) {
 
   const rejected = await invokeRunner(
     context.runCli,
-    ["plan", "status"],
+    ["revision", "status"],
     remote,
     {
       fetchFunction: sequenceFetch([
@@ -270,7 +258,7 @@ async function verifyAnalysisFixtures(context) {
     }
     const result = await invokeRunner(
       context.runCli,
-      ["plan", "status", "--wait"],
+      ["revision", "status", "--wait"],
       cwd,
       { fetchFunction: sequenceFetch([jsonResponse(response)]) },
     );

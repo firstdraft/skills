@@ -20,7 +20,7 @@ and use the rank shape below. For the order that `first` and `last` use, set the
   specs for plain column Orderings.
 
 Where analysis leaves something out, it reports `foundation_plan.gap.ordering.not_generated` in the result of
-`plan push`. An `owner` Ordering is your choice, so it has no gap record.
+`revision status --wait`. An `owner` Ordering is your choice, so it has no gap record.
 
 ## Simple example
 

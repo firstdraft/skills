@@ -19,7 +19,7 @@ Use [Reference data](reference-data.md) or an Entity when people pick from a lis
 - **You write after Compile:** the checks and queries you describe in `owner` Validations and Predicates, a
   default, and encryption.
 
-Every `json` Field reports `foundation_plan.gap.field_kind.partially_generated` in the result of `plan push`. That
+Every `json` Field reports `foundation_plan.gap.field_kind.partially_generated` in the result of `revision status --wait`. That
 gap is expected; keep the Field. The generated README lists each `json` Field under "Behavior to write", in
 "Data". Forms edit the document as JSON text. The model checks syntax and requiredness. You supply any checks on
 keys or structure.

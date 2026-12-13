@@ -22,7 +22,7 @@ for a separately stored contact address. [Policies](policies.md) decide who may 
   role.
 
 Where analysis leaves something out, it reports a gap code such as `foundation_plan.gap.account.partially_generated`
-in the result of `plan push`.
+in the result of `revision status --wait`.
 
 ## Simple example
 

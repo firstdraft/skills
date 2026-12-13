@@ -113,7 +113,7 @@ user will notice, then list what is built outside First Draft and the feasibilit
 selected output: Compile creates only a verified local directory, and a requested private GitHub repository is created
 and pushed with `gh` afterward. Neither deploys. Do not enumerate absent subject families or immaterial empty
 categories. For hosted work, show the Revision and Analysis IDs from one matching valid status, including
-for Plan-only work. End with the pinned review for hosted Screens, the Project link for a hosted Plan alone or the
+for Plan-only work. End with the pinned Revision link for any hosted publication or the
 selected local files for a local walkthrough. Explain where to look. Invite corrections without prompting
 for a go-ahead or requiring an ID or digest echo or gap-specific field. Compile waits for approval of the
 model and reviewed gaps or an instruction to build after the pair was shown. Delegation and an earlier
@@ -131,5 +131,6 @@ Do not weaken product meaning to pass the current capability boundary. The user 
 this release after seeing the consequence; record that product-scope decision. Otherwise preserve the meaning. A
 reviewed valid analysis with gaps can proceed through the existing Compile action after approval without a Plan edit.
 
-For requested diagnostics use `plan push` for Plan-only work or `screens publish` for a board,
-then `plan status --wait` after acceptance. Never use Compile to submit a draft.
+For a hosted diagnostic request use `plan check`. Keep local-only work offline. Publish the intended Plan
+with `revision publish`. Require explicit scope for `--screens` and `--decisions`. Read the matching
+`revision status --revision <id> --wait`. Never use Compile to submit a draft or a check to approve it.

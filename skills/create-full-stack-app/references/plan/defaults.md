@@ -24,8 +24,8 @@ Analysis rejects one default for its value: an enum default whose key is not one
 (`foundation_plan.link.field_value_not_found`). Change it to one of the keys the message lists, or add the value it
 means. Any other default that is not generated shows up only as a gap, `foundation_plan.gap.field_modifier.default` on
 a Field or
-`foundation_plan.gap.reference.default_not_generated` on a Reference. The gap list is in the result of `plan push`
-and, after Compile, in the app's `.firstdraft/gaps.json`; the two are the same list. Read it after every push. The
+`foundation_plan.gap.reference.default_not_generated` on a Reference. The gap list is in the result of `revision status --wait`
+and, after Compile, in the app's `.firstdraft/gaps.json`; the two are the same list. Read it after every publication. The
 generated README lists each of these gaps under "Behavior to write", in "Data".
 
 ## Simple example
@@ -315,7 +315,7 @@ Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** adding, changing, or removing a default changes that Field's column default or `attribute` line,
   or the enum's `default:`, and whether the factory sets the Field. Changing a Field's type can turn a generated
-  default into a gap; push and check.
+  default into a gap. Use `plan check` for hosted diagnostics.
 - **After Compile:** a literal default lives in the database. Change it with a migration such as
   `change_column_default :expenses, :receipts, from: 1, to: 2`; for an enum, change the model's `default:` too. A
   `current_date` or `current_time` default lives only in the model's `attribute` line. Existing records keep their

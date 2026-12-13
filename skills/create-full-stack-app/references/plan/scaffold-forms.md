@@ -504,7 +504,7 @@ refuses a folder that already holds a compiled app. Code you wrote after Compile
 Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** adding an input adds a control and a permitted parameter. Adding a conditional presence rule to a
-  Field means adding the Field to every form's `inputs` in the same push; a form without it keeps its page, and its
+  Field means adding the Field to every form's `inputs` in the same Revision; a form without it keeps its page, and its
   saves fail while the condition holds.
 - **After Compile:** forms are ordinary Rails. Add a control to the partial and its name to `<model>_params`. To set
   a constant on create, assign it in the action, next to the generated bindings and before `authorize!`:

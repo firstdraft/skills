@@ -89,7 +89,7 @@ to make and revise the screens. Use the [modeling guide](references/modeling-gui
 
 For CLI work:
 
-- Normal operation: read only [push and analysis](references/diagnostics-and-recovery.md#push-and-analysis),
+- Normal operation: read only [publication and analysis](references/diagnostics-and-recovery.md#publication-and-analysis),
   [product Compile](references/diagnostics-and-recovery.md#product-compile),
   [retained status](references/diagnostics-and-recovery.md#retained-compilation-status), or
   [retained download](references/diagnostics-and-recovery.md#retained-compilation-download).
@@ -99,7 +99,7 @@ For CLI work:
 
 The bundled [JSON Schema](references/foundation-plan-0.25.schema.json) is reference data, not prose: never read it
 end to end; for a question the pages leave open, read only the definition of the exact property or `$defs` name.
-`plan push` validates the Plan, so install nothing and add no local validation.
+Use `plan check` for hosted diagnostics without publishing. Install no local validator.
 
 ## Verify the local capability
 
@@ -108,9 +108,9 @@ using the loaded Skill path (expand any alias with its supplied Skill root). Use
 each shell call; shell functions do not persist between tool calls. Never store a multiword CLI invocation in one
 shell variable.
 
-Run `start` first, including for a Plan edit the user asks you not to push. Local edits can continue whatever
-`start` reports. If the user asks to keep the walkthrough or all work local, skip remote commands including
-`start`. Local commands such as `generate uuid` still work.
+For local-only or offline work skip all remote commands, including `start` and `plan check`.
+Local commands such as `generate uuid` still work. Otherwise run `start` first, even when the user
+asks to hold publication. Local edits can continue whatever `start` reports.
 
 ```sh
 firstdraft_cli() { sh "<skill-dir>/scripts/firstdraft.sh" "$@"; }
@@ -121,7 +121,8 @@ It prints one fact per line. Run each command its lines name, as printed, throug
 `'firstdraft login --no-wait'` is `firstdraft_cli login --no-wait`. Pass on an
 [update line](references/diagnostics-and-recovery.md#update-and-stop-lines), from any command, once. Then:
 
-- `Ready: First Draft accepted ...`: go on. Without a `Reports are on:` line after it, never raise reports or notes.
+- `Ready: First Draft accepted ...`: go on. Without a `Reports are on:` line, never
+  raise progress or failure reports or feedback notes. That opt-in is separate from publishing Decisions.
 - `To log in, run ...` or `Not logged in: First Draft did not accept the saved login ...`: log in as below.
 - `Unknown command.`: this CLI predates `start`; tell the user the update steps are at https://firstdraft.com/update.
 - Anything else, such as `Not logged in: First Draft did not accept <variable>. ...`, `update_required`, or the
@@ -144,11 +145,10 @@ Plan content.
 
 After root adoption, run later First Draft commands from `.firstdraft/design/`; never initialize the generated root.
 
-After readiness, run `firstdraft_cli project start` for a new hosted interview and
-[share its URL](references/interview.md#interview-flow). Retry in the same planning folder.
-For a local-only walkthrough, keep the Plan and screen files on the owner's computer.
-For a new Plan-only Project, start with `plan init`. Skip `project start`, which reserves a Project for Screens.
-Honor headless and Plan-only requests.
+For a new hosted interview, use `firstdraft_cli project start` after readiness and
+[share its live URL](references/interview.md#interview-flow) immediately. Retry in the same folder.
+A reservation can publish a Plan alone. For local work or a Plan without a live walkthrough,
+`plan init` needs no reservation. Publish only when authorized.
 
 When ready to author a Plan, establish or propose the application name. If the folder has no Plan file yet,
 initialize it (including in a Project just started for screen review):
@@ -177,17 +177,15 @@ before designing screens. For a new hosted design, show one simulated example as
 Inspect it while the owner can see it. Respect requests to pause. Build up the main journeys on the same Project,
 reconcile the screens with the Plan's examples and explain custom work from matching analysis.
 
-Resume in the same folder. Even with an empty Plan, continue from existing Screens or prior answers.
-Start the interview only for new work. A Project begun with `plan init` can add hosted Screens after its first successful
-Plan push. Honor direct Plan, diagnostic or Compile requests. Model headless apps directly. On delegation,
-stop asking and include your design in the read-back.
-[Compile approval](#read-back-and-approve-the-candidate-before-compile) still applies.
+Resume in the same folder, retaining its Project, Screens and prior answers. Interview only for new work.
+Honor direct Plan, diagnostic or Compile requests. Model headless apps directly. On delegation, include
+your choices in the read-back. [Compile approval](#read-back-and-approve-the-candidate-before-compile) still applies.
 
 State the access boundary precisely: Web pages may be public or use Accounts and Policies, and iPhone and Android
 apps show the same pages with the same sign-in. Keep private access and requested clients in the Plan.
 
 Once modeling starts, edit `.firstdraft/foundation-plan.json` as decisions change. Keep one complete current
-candidate. An incomplete or malformed local snapshot is safe to submit for diagnostics. Describe product meaning
+candidate. For diagnostics alone, use a private hosted check when authorized. Describe product meaning
 in the Plan and leave Rails tables, macros, gems and callbacks to the target. Keep capability gaps separate from product choices and never
 maintain a second flattened candidate merely for Compilation. Keep the review metadata, `application.description`
 and `application.topics`, current as the Plan changes, as the
@@ -205,21 +203,21 @@ Preserve an existing subject UUID through renames and coherent same-kind moves; 
 in the same snapshot. Use a new UUID for a replacement concept. Defaults and other owner-inherited values do not
 receive UUIDs.
 
-## Submit snapshots and use diagnostics
+## Publish a Revision and check Analysis
 
-For hosted screens, use `firstdraft_cli screens publish`. For Plan-only work, follow
-[Push and analysis](references/diagnostics-and-recovery.md#push-and-analysis):
+Keep local-only work offline. `plan check` sends the Plan to First Draft for diagnostics without
+publishing. It cannot authorize Compile. For [publication](references/diagnostics-and-recovery.md#publication-and-analysis)
+use `firstdraft_cli revision publish`. Add `--screens` to send the selected board and `--decisions` to send
+[shareable reports and highlights](references/modeling-guide.md#publish-decisions). Use each flag only
+for authorized inputs. File presence grants no permission. In a new publication, omission retains
+published inputs. If a board exists and the Plan changes, include the reconciled board or stop.
+Preserve unsent edits. A [pending request](references/diagnostics-and-recovery.md#ambiguous-mutations)
+can replay earlier uploads even without flags. Check its scope and permission before any retry.
 
-```sh
-firstdraft_cli() { sh "<skill-dir>/scripts/firstdraft.sh" "$@"; }
-firstdraft_cli plan push
-```
-
-Plan push accepts incomplete or unchanged snapshots. Keep its `project.graph_version` and
-`foundation_plan.source_sha256`. Publishing screens returns `review.id` and `foundation_plan.source_sha256`.
-Read the analysis with `firstdraft_cli plan status --wait`. Its Project and analysis graph versions must agree
-and its analysis Head SHA must match the submitted digest. For Plan push, also match the returned graph version.
-Bound read-only polling while status catches up. Reconcile a replacement before proceeding. Branch on `analysis.status`:
+Keep `revision.id` and `revision.plan_sha256`. Run `firstdraft_cli revision status --revision <id> --wait`.
+Match `project.revision.id` to that publication, both graph versions to each other and
+`analysis.head_source_sha256` to its digest. `project status` can reveal a newer Revision.
+Never adopt it automatically. Branch on `analysis.status`.
 
 - `valid` covers only the admitted graph. Compile can still fail. Require and inspect the complete
   `analysis.gap_set` and `analysis.gap_set_sha256` even with empty `gaps`. Service gaps were skipped before
@@ -228,21 +226,16 @@ Bound read-only polling while status catches up. Reconcile a replacement before 
 - `issues_found`: use structured diagnostics to make well-founded corrections while preserving unrelated meaning.
 - `analysis_failed`: report analyzer failure rather than inventing a product correction.
 - `superseded`: report the replacement Head. Limit any follow-up to bounded, read-only status checks.
-  Never edit, push, or Compile the replacement.
+  Never edit, publish, or Compile the replacement.
 
-Treat messages and suggestions as advisory. Do not loop a repeated diagnostic without new information; preserve
-intent and ask only for needed product input. Before the read-back, publish the final candidate if necessary
-and read its matching valid status. Explain remaining omissions from the complete GapSet.
-
-For every Compile, including Plan-only, use `project.revision.id` and `analysis.id` from that status.
-A Project reserved with `project start` gets its first Revision only from `screens publish`.
-If `project.revision` is null, stop and [reconcile](references/diagnostics-and-recovery.md#product-compile).
-Match the exact local Plan bytes to the analyzed digest. For a board require `project.revision.has_screens`
-to be true and match `review.id` and the selected local board and assets to that Revision.
+Treat suggestions as advisory. Stop repeating a diagnostic without new information. Before the read-back
+require a matching valid result. A null or changed Revision needs [reconciliation](references/diagnostics-and-recovery.md#concurrent-replacement).
+Match the exact local Plan bytes and any selected Screens to the publication. Verify `project.revision.has_screens`.
+Review published Decisions, including any unresolved reports, separately from private working notes.
 
 ## Read back and approve the candidate before Compile
 
-Before the first `plan compile`, complete
+Before the first `compile`, complete
 [candidate reconciliation](references/modeling-guide.md#prepare-the-pre-compile-semantic-read-back), then reread the
 exact current `.firstdraft/foundation-plan.json` and give the read-back in that order. Default to the current
 folder. Use an absent `--output <path>` for a requested destination, an ineligible root, or model-only originals
@@ -252,34 +245,33 @@ after Compile. Omit absent subject families and immaterial properties.
 
 During the hosted read-back, [walk through Project Setup](references/interview.md#walk-through-project-setup).
 
-Show both full IDs together as **Revision** and **Analysis** before approval. After the read-back, wait for
-the user to approve that candidate and its gaps or tell you to build it. Delegated decisions and earlier
-requests to build without waiting cannot approve an unseen pair.
+Show both full IDs from that status together as **Revision** (`project.revision.id`) and **Analysis**
+(`analysis.id`), including for Plan-only work. Wait for approval of this candidate and its gaps or an
+instruction to build it after the read-back. Delegation cannot approve an unseen pair.
 
-End with the [pinned Screen review](references/screen-review.md#publish-and-inspect) for a board.
-For Plan-only, give `<service-origin>/projects/<project-id>` on the selected origin. That page can change.
+End with the [pinned review](references/screen-review.md#publish-and-inspect) for every hosted Revision.
 Point out the diagram of records, fields and links, and the relevant available views of sample data, access,
 decisions and gaps. On a local-only walkthrough, link the selected local screens. Ask what they would change
 and stop. Do not prompt for a go-ahead or require an ID or digest echo or gap-acknowledgment field.
 When a go-ahead comes from a user who has not said they looked at the page, remind them once what it
 shows, then Compile in the same turn for the reviewed pair. Never hold Compile for a page visit.
 
-Update affected sources, examples and notes before publishing changes. Layout alone can change the Revision,
+Update affected sources, examples and notes before publishing changes. Layout or Decisions alone can change the Revision,
 and reanalysis can change just the Analysis. If either ID changes, stop, reconcile, show the new pair and
 its consequences, and obtain fresh approval.
 
-For diagnostics use publication and `plan status`. Only valid analysis can Compile, including with gaps.
+Only valid analysis can Compile, including with gaps.
 Never delete, loosen, flatten, relabel or replace intended meaning to make analysis green.
 Only the owner can remove a requirement after seeing the consequences.
 
 ## Request the selected Compile journey
 
 Read [Product Compile](references/diagnostics-and-recovery.md#product-compile). Pass both approved IDs
-unchanged. The CLI checks status and local inputs without pushing the Plan.
+unchanged. The CLI checks status and local inputs without publishing.
 
 ```sh
 firstdraft_cli() { sh "<skill-dir>/scripts/firstdraft.sh" "$@"; }
-firstdraft_cli plan compile --revision <approved-revision-uuid> --analysis <approved-analysis-uuid>
+firstdraft_cli compile --revision <approved-revision-uuid> --analysis <approved-analysis-uuid>
 ```
 
 Check the root-adoption preconditions. The default `--output .` preserves root `.git` and archives planning
@@ -319,7 +311,7 @@ firstdraft_cli compilation download <compilation-id> --output <absent-path>
 ```
 
 Download reads one succeeded Compilation, verifies it, and installs atomically; it never starts or polls work.
-`--output .` uses the same current-root transaction and preconditions as `plan compile`; preserve every other
+`--output .` uses the same current-root transaction and preconditions as `compile`; preserve every other
 existing destination.
 
 ## Recover from failures
@@ -328,9 +320,8 @@ Read the [error-envelope rules](references/diagnostics-and-recovery.md#diagnosti
 [stable error family](references/diagnostics-and-recovery.md#stable-error-families) before acting. Unrecognized
 output stops recovery. Branch on the stable `error` and structured fields, not `detail`, elapsed time, or HTTP status.
 
-Preserve exact bytes and private state after ambiguous mutations, and rerun an outcome-unknown push or Compilation
-start only once. Let the CLI own output rollback. At `update_required`, or `rate_limited` from a push or Compile,
-tell the user what the CLI said and stop remote work; never retry in a loop or switch accounts.
+Keep the same files, folder and pending request on [ambiguous retries](references/diagnostics-and-recovery.md#ambiguous-mutations).
+At `update_required` or a publication or Compile rate limit, tell the user and stop remote work.
 
 Do not expose tokens, private state, raw artifacts, unvalidated bodies, or secrets. Deleting or altering a remote
 repository requires a separate user request and an exact verified identity.

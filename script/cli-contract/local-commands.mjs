@@ -12,7 +12,7 @@ import {
   foundationPlanFormat,
   storedApiUrl,
 } from "./config.mjs";
-import { acceptedPlanResponse } from "./fixtures.mjs";
+import { publishedRevision } from "./fixtures.mjs";
 import {
   assertErrorEnvelope,
   assertPrivateValuesAbsent,
@@ -45,6 +45,17 @@ export async function verifyLocalCommands(context) {
   );
   assert.equal(rootHelp.status, 0);
   assert.match(rootHelp.stdout, /compilation\s+Inspect, download, and cancel Compilations/);
+  for (const command of ["project", "revision", "compile"]) {
+    assert.match(rootHelp.stdout, new RegExp(`^  ${command}\\s`, "m"));
+  }
+  const publicationHelp = await invokeRunner(
+    context.runCli,
+    ["revision", "publish", "--help"],
+    context.temporaryDirectory,
+  );
+  assert.equal(publicationHelp.status, 0);
+  assert.match(publicationHelp.stdout, /revision publish \[--screens\] \[--decisions\]/);
+  assert.match(publicationHelp.stdout, /--after <revision\|none> --head <sha256\|none>/);
   assert.match(rootHelp.stdout, /generate\s+Generate local values/);
   assert.match(rootHelp.stdout, /login\s+Log in to First Draft and save a token/);
   assert.match(rootHelp.stdout, /logout\s+Revoke and remove the saved token/);
@@ -58,10 +69,10 @@ export async function verifyLocalCommands(context) {
     context.temporaryDirectory,
   );
   assert.equal(planHelp.status, 0);
-  for (const command of ["init", "push", "status", "compile"]) {
+  for (const command of ["init", "fetch", "migrate", "check"]) {
     assert.match(planHelp.stdout, new RegExp(`^  ${command}\\s`, "m"));
   }
-  assert.doesNotMatch(planHelp.stdout, /^  (?:subject-id|publish)\s/m);
+  assert.doesNotMatch(planHelp.stdout, /^  (?:subject-id|publish|push|status|setup|compile)\s/m);
 
   const compilationHelp = await invokeRunner(
     context.runCli,
@@ -75,7 +86,7 @@ export async function verifyLocalCommands(context) {
 
   const compileHelp = await invokeRunner(
     context.runCli,
-    ["plan", "compile", "--help"],
+    ["compile", "--help"],
     context.temporaryDirectory,
   );
   assert.equal(compileHelp.status, 0);
@@ -83,7 +94,7 @@ export async function verifyLocalCommands(context) {
   assert.match(compileHelp.stdout, /checks the local Plan and any selected Screens/);
   assert.match(
     compileHelp.stdout,
-    /firstdraft plan compile --revision <uuid> --analysis <uuid> \[--output <absent-directory\|\.>\]/,
+    /firstdraft compile --revision <uuid> --analysis <uuid> \[--output <absent-directory\|\.>\]/,
   );
   assert.match(
     compileHelp.stdout,
@@ -158,7 +169,7 @@ async function verifyStagingCredentials(context) {
   const stagingApiToken = "canary-private-staging-token";
   const missing = await invokeRunner(
     context.runCli,
-    ["--staging", "plan", "push"],
+    ["--staging", "revision", "publish"],
     cwd,
     {
       apiUrl,
@@ -173,12 +184,12 @@ async function verifyStagingCredentials(context) {
   const calls = [];
   const result = await invokeRunner(
     context.runCli,
-    ["--staging", "plan", "push"],
+    ["--staging", "revision", "publish"],
     cwd,
     {
       apiUrl,
       stagingApiToken,
-      fetchFunction: sequenceFetch([acceptedPlanResponse(readFileSync(planPath(cwd)))], calls),
+      fetchFunction: sequenceFetch([publishedRevision(readFileSync(planPath(cwd)))], calls),
     },
   );
   assert.equal(result.status, 0);
@@ -186,7 +197,7 @@ async function verifyStagingCredentials(context) {
   assert(!result.stdout.includes(stagingApiToken));
   assert.equal(calls.length, 1);
   assert.equal(new URL(calls[0].input).origin, apiUrl);
-  assert.equal(calls[0].init.headers.Authorization, `Bearer ${stagingApiToken}`);
+  assert.equal(new Headers(calls[0].init.headers).get("authorization"), `Bearer ${stagingApiToken}`);
   assert.equal(JSON.parse(readFileSync(statePath(cwd), "utf8")).api_url, apiUrl);
 }
 
@@ -211,8 +222,8 @@ async function verifySavedLoginOrigins(context) {
     token_type: "Bearer",
     created_at: "2026-10-01T00:00:00.000Z",
   });
-  const push = (fetchFunction) =>
-    invokeRunner(context.runCli, ["--staging", "plan", "push"], cwd, {
+  const publish = (fetchFunction) =>
+    invokeRunner(context.runCli, ["--staging", "revision", "publish"], cwd, {
       apiUrl: stagingOrigin,
       apiToken: "",
       stagingApiToken: "",
@@ -221,7 +232,7 @@ async function verifySavedLoginOrigins(context) {
     });
 
   saveLogins({ [productionOrigin]: savedLogin(productionToken) });
-  const missing = await push(async () =>
+  const missing = await publish(async () =>
     assert.fail("a production login must not reach staging"),
   );
   assertErrorEnvelope(missing, "authentication_required", {
@@ -233,15 +244,15 @@ async function verifySavedLoginOrigins(context) {
     [stagingOrigin]: savedLogin(stagingToken),
   });
   const calls = [];
-  const result = await push(
-    sequenceFetch([acceptedPlanResponse(readFileSync(planPath(cwd)))], calls),
+  const result = await publish(
+    sequenceFetch([publishedRevision(readFileSync(planPath(cwd)))], calls),
   );
   assert.equal(result.status, 0);
   assert.equal(result.stderr, "");
   assertPrivateValuesAbsent(result, [productionToken, stagingToken]);
   assert.equal(calls.length, 1);
   assert.equal(new URL(calls[0].input).origin, stagingOrigin);
-  assert.equal(calls[0].init.headers.Authorization, `Bearer ${stagingToken}`);
+  assert.equal(new Headers(calls[0].init.headers).get("authorization"), `Bearer ${stagingToken}`);
 }
 
 async function verifyLocalFailureBoundaries(context) {
@@ -274,10 +285,10 @@ async function verifyLocalFailureBoundaries(context) {
   mkdirSync(uninitialized);
   const unreadable = await invokeRunner(
     context.runCli,
-    ["plan", "push"],
+    ["revision", "publish"],
     uninitialized,
   );
-  assertErrorEnvelope(unreadable, "local_input_unreadable", {
+  assertErrorEnvelope(unreadable, "revision_failed", {
     privateValues: [uninitialized],
   });
 
@@ -286,7 +297,7 @@ async function verifyLocalFailureBoundaries(context) {
   let requests = 0;
   const invalidConfiguration = await invokeRunner(
     context.runCli,
-    ["plan", "push"],
+    ["revision", "publish"],
     pinned,
     {
       apiUrl: configuredApiUrl,
@@ -308,7 +319,7 @@ async function verifyLocalFailureBoundaries(context) {
   );
   const authentication = await invokeRunner(
     context.runCli,
-    ["plan", "push"],
+    ["revision", "publish"],
     unauthenticated,
     { apiToken: "", fetchFunction: async () => assert.fail("unexpected request") },
   );

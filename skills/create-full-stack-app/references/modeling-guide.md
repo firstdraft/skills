@@ -7,6 +7,7 @@
 - [Learn from examples and artifacts](#learn-from-examples-and-artifacts)
 - [Prepare data for the first preview](#prepare-data-for-the-first-preview)
 - [Retain implementation requirements](#retain-implementation-requirements)
+- [Publish Decisions](#publish-decisions)
 - [Choose Home](#choose-home)
 - [Model Entities and Fields](#model-entities-and-fields)
   - [Choose text normalization](#choose-text-normalization)
@@ -48,7 +49,7 @@ column. A counter or secure token listed as a form input gets no control and a
 Follow the [interview flow](interview.md#interview-flow) for the order of questions. Treat the interview as an
 incremental design conversation. A new hosted review can start with one useful Screen and a working Plan
 with no Entities. As answers arrive, model the records, align the examples and publish the complete board
-with that Plan using `screens publish`. Use `plan push` for Plan-only work. Prioritize answers that change the
+with that Plan using `revision publish --screens`. Use `revision publish` for Plan-only work. Prioritize answers that change the
 graph, access model, or requested clients.
 
 When modeling a collection, distinguish one uniquely identified object, a quantity of interchangeable goods, and a
@@ -85,8 +86,8 @@ Establish enough product meaning to answer these questions for the included firs
 - Are Accounts, public access, web or native clients, capture or offline behavior, delivery channels,
   notifications, domains, or external prerequisites part of this slice?
 
-Use these questions as decisions arise in the modeling conversation. Edit the local Plan incrementally and submit
-the current whole-file snapshot for diagnostics whenever useful. A malformed,
+Use these questions as decisions arise in the modeling conversation. Edit the local Plan incrementally and use
+`plan check` when hosted diagnostics would help. A malformed,
 incomplete, or invalid snapshot may produce descriptive diagnostics. Compilation receives one exact candidate
 snapshot, its admitted graph after whole-graph analysis, and the matching reviewed GapSet.
 
@@ -224,6 +225,76 @@ Use the [output-mode handoff](diagnostics-and-recovery.md#implementation-notes-h
 for the first preview. Keep lasting intent in [the app's own guidance](diagnostics-and-recovery.md#leave-a-usable-repository)
 so a later developer can work from a clone. App setup, runtime, and tests must remain independent of removable
 `.firstdraft/` context.
+
+## Publish Decisions
+
+When the owner wants to share consequential choices or questions in the review, prepare
+`.firstdraft/decisions.json`. The account setting for [progress and failure reports](diagnostics-and-recovery.md#progress-and-failure-reports)
+neither grants nor revokes permission to publish Decisions. Read the last published document first
+when resuming. Keep private sources, transcripts, credentials and internal notes out. Leave expressible behavior in the Plan
+and keep implementation notes for the work the app needs. A report records what the authoring
+agent understood. Even `owner_confirmation` means the agent reports that answer. Never claim
+the owner confirmed it in First Draft on that evidence. Compile approval cannot supply attribution.
+
+Write one UTF-8 JSON object up to 128 KiB with both arrays, at most 128 active reports and
+32 highlights. Use fresh `firstdraft_cli generate uuid` values for new IDs. For example, the owner
+may restrict the audience but leave the invitation mechanism to you.
+
+```json
+{
+  "reports": [
+    {
+      "id": "019f9425-5412-7000-8000-000000000001",
+      "choice_id": "019f9425-5412-7000-8000-000000000002",
+      "statement": "Only family members may see photos.",
+      "standing": "owner_requirement",
+      "decided_by": "owner"
+    },
+    {
+      "id": "019f9425-5412-7000-8000-000000000003",
+      "choice_id": "019f9425-5412-7000-8000-000000000004",
+      "statement": "The owner delegated the invitation method.",
+      "standing": "delegated",
+      "decided_by": "owner"
+    },
+    {
+      "id": "019f9425-5412-7000-8000-000000000005",
+      "choice_id": "019f9425-5412-7000-8000-000000000004",
+      "statement": "Start with invitation links.",
+      "standing": "agent_choice",
+      "decided_by": "agent"
+    }
+  ],
+  "highlights": [
+    {
+      "question": "Who can invite another family member?",
+      "links": [{"report_id": "019f9425-5412-7000-8000-000000000003"}]
+    }
+  ]
+}
+```
+
+- Give each report an immutable UUIDv7 `id`. Keep its UUIDv7 `choice_id` for the same question and scope.
+  Use a nonblank `statement`. Choose `standing` from `owner_requirement`, `owner_confirmation`,
+  `delegated`, `agent_choice`, `proposal`, `open`, `unknown` and `withdrawn`. Where useful add
+  `proposed_by` or `decided_by` (`owner`, `agent` or `unknown`), `rationale` and a known ISO 8601
+  `decided_at` with time zone. Limit each statement and rationale to 1,200 UTF-8 bytes.
+- An omitted or empty `scope` covers the Project. For a narrower scope use up to 16 objects like
+  `{"subject_uuid":"<subject-id>","property":"required"}` (property optional) or
+  `{"screen_id":"<screen-id>"}` pointing into this Plan or board. A highlight needs a `question`
+  (600 bytes). It can add an `explanation` (1,200 bytes), a lowercase `icon` token and up to 16
+  `links` using the same shapes or `{"report_id":"<report-id>"}`.
+- Include continuing reports unchanged and the complete current highlights. Omission can flag a report
+  for review. Check flagged reports against the changed design before explicitly including them again.
+  To correct the record or change a choice, omit the replaced reports and give a new report
+  the same choice and scope, a `replaces` array of their IDs, and `replacement_kind` of `correction`
+  or `change`. Withdrawal also needs a replacement. Replacing an owner requirement, confirmation
+  or other owner-decided report needs
+  an explicit owner decision with `decided_by` set to `owner` and standing `owner_requirement`,
+  `owner_confirmation`, `delegated` or `withdrawn`. Preserve conflicts for clarification.
+- Send the document only with `revision publish --decisions`. Add `--screens` for an authorized board
+  upload. Show the owner what changed on that Revision, including any unresolved reports. Keep the
+  [approval step](diagnostics-and-recovery.md#product-compile) for the new pair even for a report-only edit.
 
 ## Choose Home
 
@@ -533,8 +604,7 @@ diagnostic reveals an ambiguous product decision, ask the user rather than optim
 In particular, do not remove or weaken modeled content solely because the reviewed GapSet reports a
 `service_support_gap` or `target_support_gap`. Preserve the local Plan and report the exact pointer and consequence.
 GapSet records are the output limitations; report an analysis warning as a warning. Report a gap as the analysis gives it, even when its
-reason names no cause or contradicts these references. Do not trim the Plan or push trial or example Plans to find
-a cause: each push replaces the Project's current Plan.
+reason names no cause or contradicts these references. Do not trim the Plan or publish trial or example Plans to diagnose a cause.
 
 ## Prepare the pre-Compile semantic read-back
 
@@ -581,8 +651,8 @@ Write it for a reader who is not technical, in this order:
 5. Where the app will be written: this folder or another folder, and whether you will then push it to a new
    [private GitHub repository](diagnostics-and-recovery.md#create-a-github-repository); or plan only.
 6. Where to review the candidate. Identify the published Revision and Analysis together using
-   `project.revision.id` and `analysis.id` from matching valid status. Share the pinned review for Screens
-   or the Project URL for Plan-only work. For a local-only walkthrough, link the local screens and Plan.
+   `project.revision.id` and `analysis.id` from matching valid status. Share the pinned review for every
+   hosted Revision, including a Plan alone. For a local-only walkthrough, link the local screens and Plan.
 
 When the user asks about the generated schema or models, explain what the reviewed Plan requests. A separate
 preview Compile also needs approval of the exact pair, even for Plan-only work. Pass both `--revision` and

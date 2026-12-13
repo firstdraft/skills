@@ -19,7 +19,7 @@ every environment, such as a fixed list of categories that a form offers. Accoun
   Faker loops, and every record analysis left out.
 
 A malformed Plan can be rejected (see [Keys](#keys)). Even with `valid` status, check the warnings and gaps in
-`plan status --wait`. If the seed leaves out a required value, it also leaves out the record and any records
+`revision status --wait`. If the seed leaves out a required value, it also leaves out the record and any records
 that require it. Correct the first missing value, then check the new analysis before review.
 
 ## Simple example
@@ -314,7 +314,7 @@ refuses a folder that already holds a compiled app. Code you wrote after Compile
 Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** renaming a record's `key` renames its Ruby local; change every `record` that names it in the same
-  push, or import fails with `foundation_plan.link.data_record_not_found`.
+  Revision, or import fails with `foundation_plan.link.data_record_not_found`.
 - **In the development database:** a record is found by every value it assigns, or by its unique values when it has
   them. After someone edits a sample in the app, or you change a value in the seed file, `bin/rails db:seed` adds a
   row with the seed's values beside the edited one; a record found by its unique values is not added again and keeps

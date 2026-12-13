@@ -234,8 +234,11 @@ test("bundled CLI preserves arguments, cwd, stderr, and failure status", async (
   await installCli(f.bundle, "bundle");
   await installCli(f.global, "global");
   const arguments_ = [
-    "plan",
     "compile",
+    "--revision",
+    "01900000-0000-7000-8000-000000000806",
+    "--analysis",
+    "01900000-0000-7000-8000-000000000906",
     "--output",
     ".",
     "an argument with spaces",

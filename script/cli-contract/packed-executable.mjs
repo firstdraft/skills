@@ -94,18 +94,18 @@ export async function verifyPackedExecutable(context) {
     context.installationDirectory,
   );
   assert.equal(planHelp.status, 0);
-  assert.match(planHelp.stdout, /^  compile\s/m);
-  assert.doesNotMatch(planHelp.stdout, /^  (?:subject-id|publish)\s/m);
+  assert.match(planHelp.stdout, /^  check\s/m);
+  assert.doesNotMatch(planHelp.stdout, /^  (?:subject-id|publish|push|status|setup|compile)\s/m);
 
   const compileHelp = invokeExecutable(
     context.executable,
-    ["plan", "compile", "--help"],
+    ["compile", "--help"],
     context.installationDirectory,
   );
   assert.equal(compileHelp.status, 0);
   assert.match(
     compileHelp.stdout,
-    /firstdraft plan compile --revision <uuid> --analysis <uuid> \[--output <absent-directory\|\.>\]/,
+    /firstdraft compile --revision <uuid> --analysis <uuid> \[--output <absent-directory\|\.>\]/,
   );
   assert.match(
     compileHelp.stdout,
@@ -160,7 +160,7 @@ export async function verifyPackedExecutable(context) {
   pinRemoteState(project, { apiUrl: storedApiUrl });
   const invalidConfiguration = invokeExecutable(
     context.executable,
-    ["plan", "push"],
+    ["revision", "publish"],
     project,
     { FIRSTDRAFT_API_URL: configuredApiUrl },
   );
@@ -169,7 +169,7 @@ export async function verifyPackedExecutable(context) {
     privateValues: [project, configuredApiUrl],
   });
 
-  for (const command of ["subject-id", "publish"]) {
+  for (const command of ["subject-id", "publish", "push", "status", "setup", "compile"]) {
     const removed = invokeExecutable(
       context.executable,
       ["plan", command],
@@ -249,7 +249,7 @@ async function verifyPackedSetup(context) {
     for (const { args, revision, planSha256, analysis } of reads) {
       const result = await invokeExecutableAsync(
         context.executable,
-        ["plan", "setup", "--workshop", ...args],
+        ["revision", "setup", "--workshop", ...args],
         clone,
         { FIRSTDRAFT_API_URL: apiUrl },
       );

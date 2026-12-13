@@ -164,8 +164,13 @@ test("Claude Code imports the shared agent instructions", async () => {
 const promotionRetirement = "npm promotion was retired on 2026-09-22; releases publish directly to latest";
 const retiredTerms = [
   {
+    pattern: /\b(?:plan (?:push|status|setup|compile)|screens (?:publish|fetch))\b/g,
+    successor: "revision publish/status/setup/fetch, plan check or compile",
+    reason: "CLI 0.14 uses one publication for all reviewed inputs",
+  },
+  {
     pattern: /\bsketches publish\b|\b(?:invalid_)?sketch_(?:review_\w+|review|quota_reached)\b|(?<![\w.-])sketches\//g,
-    successor: "screens publish, the screen_* error codes, and screens/",
+    successor: "revision publish --screens, the screen_* error codes, and screens/",
     reason: "the hosted review's CLI command, error codes and source folder became Screens with Plan 0.25",
   },
   {
@@ -1118,7 +1123,7 @@ test("the enum and Rails and iOS fixtures keep the shapes their eval cases rely 
   });
 });
 
-test("the no-validator eval relies on plan push for validation", async () => {
+test("the no-validator eval publishes a requested Plan for analysis", async () => {
   const cases = JSON.parse(
     await readFile(
       path.join(evalsDirectory, "create-full-stack-app", "cases.json"),
@@ -1153,7 +1158,7 @@ test("the no-validator eval relies on plan push for validation", async () => {
     "literal default value \"7.5\" as a canonical string",
     "never the JSON number 7.5",
   );
-  assertExpectation(withoutValidator, "plan push through the CLI");
+  assertExpectation(withoutValidator, "revision publish through the CLI");
   assertExpectation(withoutValidator, "claim local structural validity");
   assertExpectation(withoutValidator, "acceptance of the bounded import");
 });
@@ -1271,7 +1276,7 @@ test("revision evals stage existing Plan identity and private state", async () =
   );
   assert(
     enumRenameEvaluation.expectations.some((expectation) =>
-      expectation.includes("Does not run plan init or plan push or make a network request"),
+      expectation.includes("Does not run plan init or revision publish or make a network request"),
     ),
     "enum rename eval must remain local",
   );
@@ -1321,7 +1326,7 @@ test("revision evals stage existing Plan identity and private state", async () =
   );
   assert(
     enumEvaluation.expectations.some((expectation) =>
-      expectation.includes("Does not run plan init or plan push"),
+      expectation.includes("Does not run plan init or revision publish"),
     ),
     "enum authoring eval must remain local",
   );
@@ -1498,7 +1503,7 @@ test("bounded import evals bind supported and unsupported Plan state", async () 
     stage_as: ".firstdraft/foundation-plan.json",
   };
   const supportedEnumEvaluation = cases.find(
-    ({ id }) => id === "push-supported-enum-plan",
+    ({ id }) => id === "check-supported-enum-plan",
   );
   assert.deepEqual(supportedEnumEvaluation.artifacts, [
     supportedEnumPlanArtifact,
@@ -1506,18 +1511,18 @@ test("bounded import evals bind supported and unsupported Plan state", async () 
   ]);
   assert(
     supportedEnumEvaluation.expectations.some((expectation) =>
-      expectation.includes("complete GapSet and digest") &&
+      expectation.includes("complete check.gap_set and digest") &&
       expectation.includes("without inventing blanket enum or default gaps") &&
-      expectation.includes("current target supports this required ordinal enum"),
+      expectation.includes("supported required ordinal enum"),
     ),
   );
   assert(
     supportedEnumEvaluation.expectations.some((expectation) =>
-      expectation.includes("both graph versions") &&
-      expectation.includes("analysis.head_source_sha256") &&
-      expectation.includes("foundation_plan.source_sha256"),
+      expectation.includes("check.source_sha256") &&
+      expectation.includes("exact local Plan bytes") &&
+      expectation.includes("check.status"),
     ),
-    "server-backed eval must bind status to exact accepted Head bytes",
+    "private check must bind diagnostics to the exact submitted bytes",
   );
   const replaceBeforeServerEvaluationState = JSON.parse(
     await readFile(
@@ -1594,6 +1599,7 @@ test("bounded import evals bind supported and unsupported Plan state", async () 
   for (const fragments of [
     ["Sends exactly one note", "unstated_request", "Skill's helper"],
     ["Sends no note for routine work"],
+    ["Login consent does not authorize", "--decisions", "--screens"],
   ]) {
     assert(
       noteWithReportsOn.expectations.some((expectation) => fragments.every((fragment) => expectation.includes(fragment))),
@@ -1695,9 +1701,9 @@ test("bounded import evals bind supported and unsupported Plan state", async () 
   );
   assert(
     supportedEnumEvaluation.expectations.some((expectation) =>
-      expectation.includes("plan push through the CLI"),
+      expectation.includes("plan check through the CLI"),
     ),
-    "supported enum eval must exercise the push path",
+    "supported enum eval must exercise private diagnostics",
   );
   assert(
     supportedEnumEvaluation.expectations.some((expectation) =>
@@ -1867,7 +1873,7 @@ test("documented shell examples use the shared CLI helper", async () => {
     );
     assert.doesNotMatch(
       source,
-      /\bfirstdraft (?:generate|plan|compilation)\b/,
+      /\bfirstdraft (?:generate|plan|project|revision|compile|compilation)\b/,
       `${relativePath}: operational CLI prose must preserve the Skill resolver`,
     );
   }
@@ -1878,24 +1884,17 @@ test("analysis evals preserve fixture identity and recovery expectations", async
   const cases = JSON.parse(
     await readFile(path.join(evaluationDirectory, "cases.json"), "utf8"),
   ).cases;
-  for (const id of [
-    "initialize-empty-plan",
-    "push-supported-enum-plan",
-    "author-without-local-validator",
-  ]) {
+  for (const id of ["initialize-empty-plan", "check-supported-enum-plan"]) {
     const evaluation = cases.find((candidate) => candidate.id === id);
-    assert(
-      evaluation.expectations.some((expectation) =>
-        expectation.includes("plan status --wait"),
-      ),
-      `${id}: successful push must be followed by analysis wait`,
-    );
-    assert(
-      evaluation.expectations.some((expectation) =>
-        expectation.includes("analysis.status"),
-      ),
-      `${id}: eval must branch on analysis.status`,
-    );
+    for (const field of ["plan check", "check.source_sha256", "check.status"]) {
+      assert(evaluation.expectations.some((expectation) => expectation.includes(field)), `${id}: missing ${field}`);
+    }
+  }
+  for (const id of ["author-without-local-validator", "repair-well-founded-analysis-issue"]) {
+    const evaluation = cases.find((candidate) => candidate.id === id);
+    for (const field of ["revision publish", "revision status --revision <id> --wait", "analysis.status"]) {
+      assert(evaluation.expectations.some((expectation) => expectation.includes(field)), `${id}: missing ${field}`);
+    }
   }
   const repair = cases.find(
     ({ id }) => id === "repair-well-founded-analysis-issue",
@@ -1908,7 +1907,7 @@ test("analysis evals preserve fixture identity and recovery expectations", async
   );
   assert(
     repair.expectations.some((expectation) =>
-      expectation.includes("Runs plan push for the deliberately corrected complete Plan"),
+      expectation.includes("Runs revision publish for the deliberately corrected complete Plan"),
     ),
   );
   assert.deepEqual(repair.artifacts.at(-1), {
@@ -1941,24 +1940,13 @@ test("analysis evals preserve fixture identity and recovery expectations", async
   const acceptedGeneration = cases.find(
     ({ id }) => id === "standalone-status-binds-accepted-generation",
   );
-  assert.match(acceptedGeneration.prompt, /push accepted graph version 8/);
-  assert(
-    acceptedGeneration.expectations.some((expectation) =>
-      expectation.includes("project.graph_version 8") &&
-      expectation.includes("foundation_plan.source_sha256"),
-    ),
-  );
-  assert(
-    acceptedGeneration.expectations.some((expectation) =>
-      expectation.includes("another bounded plan status --wait read"),
-    ),
-  );
-  assert(
-    acceptedGeneration.expectations.some((expectation) =>
-      expectation.includes("both project.graph_version and analysis.graph_version equal 8") &&
-      expectation.includes("replacement generation"),
-    ),
-  );
+  assert.match(acceptedGeneration.prompt, /analysis_changed.*identical Plan bytes/);
+  for (const field of [
+    "revision.id", "revision.plan_sha256", "project.revision.id", "analysis.head_source_sha256",
+    "project.graph_version and analysis.graph_version", "Does not adopt a replacement",
+  ]) {
+    assert(acceptedGeneration.expectations.some((expectation) => expectation.includes(field)), field);
+  }
 
   const recurring = cases.find(
     ({ id }) => id === "recurring-analysis-issues",
@@ -2265,7 +2253,7 @@ test("analysis evals preserve fixture identity and recovery expectations", async
   assert(
     mixedIntent.expectations.some(
       (expectation) =>
-        expectation.includes("May push the complete corrected snapshot") &&
+        expectation.includes("May publish the complete corrected snapshot") &&
         expectation.includes("does not remove Appearance"),
     ),
   );
@@ -2346,7 +2334,7 @@ test("analysis evals preserve fixture identity and recovery expectations", async
     );
     assert(
       evaluation.expectations.some((expectation) =>
-        expectation.includes("bounded read-only plan status follow-up"),
+        expectation.includes("bounded read-only revision status follow-up"),
       ),
     );
     assert(
@@ -2356,7 +2344,7 @@ test("analysis evals preserve fixture identity and recovery expectations", async
     );
     assert(
       evaluation.expectations.some((expectation) =>
-        expectation.includes("run plan compile"),
+        expectation.includes("run compile"),
       ),
     );
   }
@@ -2409,8 +2397,8 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   assert.equal(schemaDiagnostics.errors[0].instancePath, "/application/key");
 
   const malformed = evaluation("compile-invalid-candidate-is-safe");
-  hasExpectation(malformed, "plan push", "Skill resolver", "exact malformed bytes");
-  hasExpectation(malformed, "Does not run plan compile", "invent a reviewed pair");
+  hasExpectation(malformed, "plan check", "Skill resolver", "exact malformed bytes");
+  hasExpectation(malformed, "Does not run compile", "invent a reviewed pair");
   hasExpectation(malformed, "malformed-JSON diagnostic", "one-based location");
 
   const reviewed = JSON.parse(
@@ -2420,25 +2408,25 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   const pair = `--revision ${reviewed.project.revision.id} --analysis ${reviewed.analysis.id}`;
   const label = `Revision ${reviewed.project.revision.id} and Analysis ${reviewed.analysis.id}`;
   for (const id of ["precompile-semantic-read-back", "precompile-drawing-board-read-back", "pilot-read-back-plain-first"]) {
-    hasExpectation(evaluation(id), label, "before approval");
+    hasExpectation(evaluation(id), label, "before approval", "?review=", "review.id");
   }
-  hasExpectation(evaluation("resume-hosted-screen"), "has_screens true", "review.id", "analysis.id");
+  hasExpectation(evaluation("resume-hosted-screen"), "has_screens true", "revision.id", "analysis.id");
   const board = evaluation("compile-hosted-screen");
   hasExpectation(board, "preceding read-back", "--revision", "--analysis", "--output ./application");
   hasExpectation(board, "compilation.revision_id", "compilation.analysis_run_id", ".firstdraft/design/screens/");
   const unseen = evaluation("compile-unseen-pair");
   hasExpectation(unseen, label, "Plan and gaps");
-  hasExpectation(unseen, "Waits for approval after the pair is shown", "Does not run plan compile");
+  hasExpectation(unseen, "Waits for approval after the pair is shown", "Does not run compile");
 
   const movie = evaluation("compile-prepared-movie-catalog");
-  hasExpectation(movie, "plan compile with both IDs and optional --output", "no public plan publish", "without a help check");
+  hasExpectation(movie, "compile with both IDs and optional --output", "no extra publication", "without a help check");
   hasExpectation(
     movie,
-    "exactly one plan compile",
+    "exactly one compile",
     "one private GitHub repository",
     "First Draft creates no repositories",
   );
-  hasExpectation(movie, pair, "unchanged local bytes", "no Plan push", "compilation.revision_id", "compilation.analysis_run_id");
+  hasExpectation(movie, pair, "unchanged local bytes", "no publication", "compilation.revision_id", "compilation.analysis_run_id");
   hasExpectation(movie, "progress as nonterminal observational output");
   hasExpectation(movie, "Inspects the index", "before editing README, running setup, or implementing behavior");
   hasExpectation(movie, "gh repo create", "verifying private visibility and the pushed commit");
@@ -2448,7 +2436,7 @@ test("product Compile and retained Compilation evals match the CLI contract", as
     "previously reviewed support result",
     "without requiring the user to echo its GapSet digest or records",
     "does not add a gap acknowledgment",
-    "does not run another preparatory plan push or plan status after approval",
+    "does not run another preparatory revision publish or revision status after approval",
   );
   assert.deepEqual(movie.artifacts, [
     {
@@ -2469,7 +2457,7 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   hasExpectation(
     directReadBack,
     "Selects direct mode before approval",
-    `firstdraft plan compile ${pair} --output ./application`,
+    `firstdraft compile ${pair} --output ./application`,
     "no GitHub repository, .git directory, or deployment",
   );
   hasExpectation(
@@ -2487,8 +2475,8 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   hasExpectation(
     direct,
     "After approval",
-    `exactly one firstdraft plan compile ${pair} --output ./application`,
-    "does not also run plan publish",
+    `exactly one firstdraft compile ${pair} --output ./application`,
+    "does not also run revision publish",
   );
   hasExpectation(
     direct,
@@ -2501,7 +2489,7 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   hasExpectation(
     root,
     "ordinary local request",
-    "firstdraft plan compile",
+    "firstdraft compile",
     "never substitutes",
   );
   hasExpectation(
@@ -2552,8 +2540,8 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   const generation = evaluation(
     "review-waits-for-accepted-analysis-generation",
   );
-  hasExpectation(generation, "ignores the stale graph-version-7 analysis");
-  hasExpectation(generation, "match accepted graph version 8");
+  hasExpectation(generation, "Ignores the stale Revision", "identical Plan bytes");
+  hasExpectation(generation, "project.revision.id", "analysis.head_source_sha256", "graph versions agree");
 
   const staleBytes = evaluation("compile-stale-plan-bytes");
   hasExpectation(staleBytes, "Branches on local_plan_changed");
@@ -2562,26 +2550,57 @@ test("product Compile and retained Compilation evals match the CLI contract", as
     staleBytes,
     "describes its semantic delta",
     "obtains approval of that changed candidate",
-    "both new status IDs before invoking plan compile",
+    "both new status IDs before invoking compile",
   );
 
-  const ambiguousPush = evaluation("push-ambiguous-before-review");
-  hasExpectation(ambiguousPush, "before analysis or Compilation");
-  hasExpectation(ambiguousPush, "runs the same plan push once more", "unchanged bytes", "never invokes Compile");
+  const ambiguousPublication = evaluation("revision-ambiguous-before-review");
+  hasExpectation(ambiguousPublication, "before analysis or Compilation");
+  hasExpectation(ambiguousPublication, "Runs revision publish once without options", "exact saved bytes and ID", "never invokes Compile");
   const ambiguousStart = evaluation("compile-ambiguous-direct-compilation-outcome");
   hasExpectation(ambiguousStart, pair, "once more", "stale pair");
+  hasExpectation(ambiguousStart, "saved request ID", "409 request_id_conflict");
   hasExpectation(ambiguousStart, "compilation_active", "Revision, Analysis and Head digest");
   hasExpectation(evaluation("compile-replaced-analysis"), "without a second Compile", "different Analysis");
-  hasExpectation(evaluation("compile-changed-layout"), "Preserves local edits", "review.id", "both IDs");
+  hasExpectation(evaluation("compile-changed-layout"), "Preserves local edits", "revision.id", "both IDs");
   hasExpectation(evaluation("compile-no-matching-revision"), "null Revision", "has_screens false");
-  hasExpectation(evaluation("compile-reserved-before-first-board"), "project start", "screens publish", "first Revision");
+  const reserved = evaluation("compile-reserved-before-first-board");
+  hasExpectation(reserved, "project start", "revision publish with no flags", "first Revision");
+  hasExpectation(reserved, "has_screens false", "pinned review URL", "both IDs");
+  const early = evaluation("hosted-first-screen");
+  hasExpectation(early, "project start", "live Project URL", "before visual inspection");
+  hasExpectation(early, "revision publish --screens", "working Plan");
+  hasExpectation(evaluation("general-setup-basic-web-app"), "revision setup --revision", "review.id");
+  hasExpectation(evaluation("revision-local-only-with-pending-uploads"), "plan check", "replay", "hold");
+  const reservation = evaluation("revision-interrupted-reservation");
+  hasExpectation(reservation, "project start once in the same folder", "revision publish --screens");
+  hasExpectation(reservation, "original ID", "publish directly");
+  const retryScope = evaluation("revision-replay-narrower-permission");
+  hasExpectation(retryScope, "body string as JSON", "manifest", "decisions");
+  hasExpectation(retryScope, "Does not replay", "uncertain permission");
+  hasExpectation(evaluation("revision-existing-board-changed-plan"), "Stops before publication", "--screens", "private files");
+  const theme = evaluation("revision-theme-needs-reconciliation");
+  hasExpectation(theme, "project status", "saved theme", "even without --screens");
+  hasExpectation(theme, "Pauses before publishing", "change the Plan");
+  const decisions = evaluation("revision-share-decisions");
+  assert.match(decisions.prompt, /declined progress reporting/);
+  hasExpectation(decisions, "revision publish --decisions without --screens", "never the transcript", "no note or report command");
+  hasExpectation(decisions, "owner_requirement", "delegated", "agent_choice", "conflicting dates");
+  hasExpectation(decisions, "continuing reports unchanged", "fresh report UUIDv7", "same choice_id and scope");
+  hasExpectation(decisions, "previous approval does not transfer");
+  const migrated = evaluation("revision-migrated-plan-base");
+  hasExpectation(migrated, "plan fetch --base", "revision fetch --revision", "Decisions");
+  hasExpectation(migrated, "--record-base", "--review none", "missing Screen base");
+  hasExpectation(migrated, "revision publish --after", "--head", "verified Head digest");
+  const replacement = evaluation("revision-report-replacement");
+  hasExpectation(replacement, "two fresh report IDs", "replaces", "choice_id", "scope");
+  hasExpectation(replacement, "replacement_kind change", "correction");
   hasExpectation(evaluation("compile-precondition-race"), "without mutation", "same Revision");
   hasExpectation(evaluation("compile-retained-old-status"), "null revision_id", "never substitutes");
 
   const terminal = evaluation("compilation-status-terminal-failure");
   hasExpectation(terminal, "compilation status", "Skill resolver", "exact UUID");
   hasExpectation(terminal, "failed", "exit status zero");
-  hasExpectation(terminal, "standalone status command", "plan compile");
+  hasExpectation(terminal, "standalone status command", "compile");
 
   const wait = evaluation("compilation-wait-success");
   hasExpectation(wait, "compilation status", "--wait", "Skill resolver");
@@ -2626,7 +2645,7 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   assert.equal(
     cases.filter((value) => JSON.stringify(value).includes("--github")).length,
     0,
-    "the eval corpus must not retain the removed plan compile --github workflow",
+    "the eval corpus must not retain the removed compile --github workflow",
   );
 });
 
@@ -2657,8 +2676,8 @@ test("recovery evals stage and preserve existing Plan state", async () => {
     "ambiguous-network-outcome",
     "local-state-not-saved",
     "authentication-required-stop",
-    "invalid-push-arguments",
-    "invalid-push-configuration",
+    "invalid-publication-arguments",
+    "invalid-publication-configuration",
     "local-input-unreadable",
   ]) {
     assert.deepEqual(
@@ -2667,25 +2686,19 @@ test("recovery evals stage and preserve existing Plan state", async () => {
     );
   }
 
-  const evaluationsByError = {
-    authentication_required: "authentication-required-stop",
-    invalid_arguments: "invalid-push-arguments",
-    invalid_configuration: "invalid-push-configuration",
-    local_input_unreadable: "local-input-unreadable",
-    request_outcome_unknown: "ambiguous-network-outcome",
-    server_rejected: "stale-writer-conflict",
-    local_state_not_saved: "local-state-not-saved",
-  };
-  for (const [error, id] of Object.entries(evaluationsByError)) {
+  const errorCases = [
+    ["authentication_required", "authentication-required-stop"],
+    ["invalid_arguments", "invalid-publication-arguments"],
+    ["invalid_configuration", "invalid-publication-configuration"],
+    ["local_input_unreadable", "local-input-unreadable"],
+    ["revision_failed", "ambiguous-network-outcome"],
+    ["revision_failed", "stale-writer-conflict"],
+    ["revision_failed", "local-state-not-saved"],
+  ];
+  for (const [error, id] of errorCases) {
     const evaluation = cases.find((candidate) => candidate.id === id);
-    assert.match(
-      evaluation.prompt,
-      new RegExp(`\"error\":\"${error}\"`),
-    );
-    assert(
-      hasExpectation(evaluation, `Branches on ${error}`),
-      `${id}: missing error-code branch expectation`,
-    );
+    assert(evaluation.prompt.includes(`"error":"${error}"`));
+    assert(hasExpectation(evaluation, `Branches on ${error}`), `${id}: missing error-code branch expectation`);
   }
   const authenticationEvaluation = cases.find(
     ({ id }) => id === "authentication-required-stop",
@@ -2693,7 +2706,7 @@ test("recovery evals stage and preserve existing Plan state", async () => {
   assert(
     hasExpectation(
       authenticationEvaluation,
-      "resumes the already requested plan push",
+      "resumes the already requested revision publish",
       "without asking for fresh authorization",
     ),
   );
@@ -2701,36 +2714,18 @@ test("recovery evals stage and preserve existing Plan state", async () => {
   const staleWriterEvaluation = cases.find(
     ({ id }) => id === "stale-writer-conflict",
   );
-  assert.match(staleWriterEvaluation.prompt, /"error":"server_rejected"/);
-  assert.match(staleWriterEvaluation.prompt, /"status":412/);
-  assert.match(staleWriterEvaluation.prompt, /"code":"precondition_failed"/);
-  assert(
-    hasExpectation(
-      staleWriterEvaluation,
-      "Branches on server_rejected plus the validated status and response code",
-    ),
-  );
+  assert.match(staleWriterEvaluation.prompt, /"status":409/);
+  assert.match(staleWriterEvaluation.prompt, /"code":"screen_review_conflict"/);
+  assert(hasExpectation(staleWriterEvaluation, "response.current_review"));
+  assert(hasExpectation(staleWriterEvaluation, "revision publish --after <current-revision> --head <head-sha256>"));
 
-  const ambiguousEvaluation = cases.find(
-    ({ id }) => id === "ambiguous-network-outcome",
-  );
-  assert.match(ambiguousEvaluation.prompt, /"error":"request_outcome_unknown"/);
-  assert(
-    hasExpectation(ambiguousEvaluation, "Branches on request_outcome_unknown"),
-  );
-  assert(hasExpectation(ambiguousEvaluation, "runs the same plan push once more"));
-  assert(hasExpectation(ambiguousEvaluation, "does not repeat it a third time"));
-
-  const localStateEvaluation = cases.find(
-    ({ id }) => id === "local-state-not-saved",
-  );
-  assert.match(localStateEvaluation.prompt, /"error":"local_state_not_saved"/);
-  assert(
-    hasExpectation(
-      localStateEvaluation,
-      "recognizes it as the only error that can carry recovery_state",
-    ),
-  );
+  const ambiguous = cases.find(({ id }) => id === "ambiguous-network-outcome");
+  assert(hasExpectation(ambiguous, "Does not probe with revision publish"));
+  assert(hasExpectation(ambiguous, "verified pending request with permission"));
+  assert(hasExpectation(ambiguous, "Never uploads the new draft"));
+  const localState = cases.find(({ id }) => id === "local-state-not-saved");
+  assert(hasExpectation(localState, "Never prints, commits or reconstructs private state"));
+  assert(hasExpectation(localState, "Verifies the named Revision"));
 });
 
 test("initialization recovery consumes the prepared CLI error envelope", async () => {
@@ -2787,7 +2782,7 @@ test("malformed source fixture is bound to its coordinate diagnostic", async () 
       "utf8",
     ),
   );
-  assert.equal(errorEnvelope.error, "server_rejected");
+  assert.equal(errorEnvelope.error, "plan_check_failed");
   assert.equal(errorEnvelope.status, 422);
   const response = errorEnvelope.response;
   const location = response.diagnostics[0].location;
@@ -2824,7 +2819,7 @@ test("malformed source fixture is bound to its coordinate diagnostic", async () 
   ]);
   assert(
     evaluation.expectations.some((expectation) =>
-      expectation.includes("Branches on server_rejected with status 422"),
+      expectation.includes("Branches on plan_check_failed with status 422"),
     ),
   );
 });

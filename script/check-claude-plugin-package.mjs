@@ -288,7 +288,7 @@ try {
     );
     const conflictingEnvironment = spawnSync(
       pluginExecutable(actualInstallation),
-      ["--staging", "plan", "push"],
+      ["--staging", "revision", "publish"],
       {
         cwd: project,
         encoding: "utf8",

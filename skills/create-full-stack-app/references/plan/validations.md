@@ -20,7 +20,7 @@ is a [Policy](policies.md). A fixed list of choices is an [enum Field](enum-fiel
   has the order of work. You also write custom error wording.
 
 Where First Draft leaves a rule out, analysis reports a warning under `foundation_plan.rails_target.validation.*`
-and the gap code `foundation_plan.gap.validation.not_generated` in the result of `plan push`. An `owner` Validation
+and the gap code `foundation_plan.gap.validation.not_generated` in the result of `revision status --wait`. An `owner` Validation
 is your choice, so it has no gap record.
 
 ## Simple example

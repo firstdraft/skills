@@ -17,7 +17,7 @@ another system, such as a device token or an OAuth credential. Sign-in tokens an
 - **You write after Compile:** every page or endpoint that finds a record by its token, regenerating a token, expiry,
   and storing a digest instead of the token.
 
-Every `secure_token` Field reports `foundation_plan.gap.field_kind.partially_generated` in the result of `plan push`:
+Every `secure_token` Field reports `foundation_plan.gap.field_kind.partially_generated` in the result of `revision status --wait`:
 "finding a record by token, regenerating it, and expiring it remain work after compilation." That gap is expected;
 keep the Field. The generated README lists each `secure_token` Field under "Behavior to write", in "Data": the
 entry says Rails fills the token and no lookup, rotation, or expiry flow is generated, and ends with that sentence.

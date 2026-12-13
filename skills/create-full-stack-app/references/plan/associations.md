@@ -26,7 +26,7 @@ code reads it from the target's side.
   `SKILL.md` has the order of work.
 
 Where analysis leaves something out, it reports a gap code such as `foundation_plan.gap.association.not_generated`
-in the result of `plan push`.
+in the result of `revision status --wait`.
 
 ## Simple example
 

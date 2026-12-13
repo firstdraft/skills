@@ -1,13 +1,13 @@
 # Diagnostics and recovery
 
 Read every result as evidence about one exact invocation and, for Plan mutations, one exact local byte sequence. Handled
-leaf-command failures end standard error with exactly one JSON object. `plan compile` may first emit the recognized
+leaf-command failures end standard error with exactly one JSON object. `compile` may first emit the recognized
 progress lines documented below, and any command that calls First Draft may write one [update or stop
 line](#update-and-stop-lines) just before its result. Remove only one leading contiguous block of complete lines whose
 text after the exact `First Draft: ` prefix matches the stable message table or the update and stop lines below. Then
 require the remainder to be one JSON object. An unrecognized prefixed line, a progress line after the envelope, any
 other prefix or suffix, and any interleaved output fail closed. Branch on the object's stable `error` and structured
-fields rather than the human-readable `detail` or broad process exit status. A successful `plan compile` or
+fields rather than the human-readable `detail` or broad process exit status. A successful `compile` or
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
 This plugin bundles `@firstdraft.com/cli@0.14.0`. Its exact reviewed revision and runtime digest are owned by
@@ -22,7 +22,7 @@ authentication, staging compatibility, or a complete user journey.
 - [Local state and credentials](#local-state-and-credentials)
 - [Update and stop lines](#update-and-stop-lines)
 - [Daily limits](#daily-limits)
-- [Push and analysis](#push-and-analysis)
+- [Publication and analysis](#publication-and-analysis)
 - [Resume a Project on a retired profile](#retired-target-profile)
 - [Read Project Setup](#read-project-setup)
 - [Product Compile](#product-compile)
@@ -56,7 +56,7 @@ Staging names `FIRSTDRAFT_STAGING_API_TOKEN`. Then, by outcome:
 
 | Outcome | What `start` prints last | What you do |
 | --- | --- | --- |
-| Ready, exit 0 | `Ready: First Draft accepted this computer's login.`, or `Ready: First Draft accepted FIRSTDRAFT_API_TOKEN.` for a token variable | Go on. Never raise reports or notes. |
+| Ready, exit 0 | `Ready: First Draft accepted this computer's login.`, or `Ready: First Draft accepted FIRSTDRAFT_API_TOKEN.` for a token variable | Go on. Never raise progress or failure reports or feedback notes. Decisions have their own permission. |
 | Ready with reports on, exit 0 | The same `Ready:` line, then five lines about reports, which begin `Reports are on:`, `Progress:`, `Failure:`, `Each report names the Compilation ...`, and `Run each report and note command ...`, and five about notes, which begin `Notes:`, `Unstated request:`, `Unclear guidance:`, `Wrong output:`, and `Write each note ...` | Go on, and send reports and notes as those lines and [progress and failure reports](#progress-and-failure-reports) say. |
 | Not logged in: `authentication_required`, no request made | `To log in, run 'firstdraft login --no-wait'. It prints a link and a code: show both to the person and ask them to approve the login in their browser.` and `When the person says they approved, run 'firstdraft login --finish', then run 'firstdraft start' again.` | [Log in for the user](#log-in-for-the-user). |
 | Saved login rejected: `authentication_required` | `Not logged in: First Draft did not accept the saved login for <origin>.` and the same two login lines | [Log in for the user](#log-in-for-the-user). |
@@ -107,27 +107,29 @@ it says.
 
 ## Local state and credentials
 
-`.firstdraft/foundation-plan.json` is the agent-authored candidate. `.firstdraft/state.json` is private,
-CLI-owned Project, origin, and ETag state. The screen review receipts and pending request under `.firstdraft/`,
-the hosted writer PID in `.firstdraft-root-output/hosted-writer.pid`, and `.firstdraft/compilation.json` are private: `plan compile` and
-`compilation download` record there the Compilation whose code they wrote, and reports and notes about generated code
-name it. After root
-adoption both are under `.firstdraft/design/.firstdraft/`. Inspect the Plan; never edit, print, paste, commit, or
-treat either file as agent-authored Plan content. Inspect only its `api_url`, when `start` needs a resumed Project's origin, when a
-persistent read-only status failure requires checking the pinned origin, or when the owner chooses a separate
-Project on the same service.
+Edit the candidate in `.firstdraft/foundation-plan.json`. Keep optional Decisions in
+`.firstdraft/decisions.json`. Other files in `.firstdraft/` include private CLI state.
+
+- Read only `api_url` from `state.json` to select or check the Project’s origin. Preserve its
+  Project ID and ETag. Keep receipts, the hosted writer PID and pending requests private.
+  [Publication recovery](#ambiguous-mutations) names the limited pending request checks.
+- `compile` and `compilation download` record the Compilation whose code they wrote in
+  `compilation.json` beside `state.json`. Reports and notes about generated code refer to it.
+  After root adoption both files live under `.firstdraft/design/.firstdraft/`.
+
+Never edit, print, paste or commit CLI-owned state.
 
 `plan init` only creates local files; it does not choose a server. New remote work defaults to production at
 `https://firstdraft.com`. For requested staging work, use the root flag before each remote command
-(`firstdraft_cli --staging plan push`). Credential selection follows the saved origin, including existing staging
+(`firstdraft_cli --staging revision publish`). Credential selection follows the saved origin, including existing staging
 Plans resumed without the flag.
 
 `start` and the login commands do not read the Project, so give them its origin. For new work that is production,
 or staging when the user asked for it. In a resumed Project, read only `api_url` from `.firstdraft/state.json`. When
 it has one, set `FIRSTDRAFT_API_URL` to it for `start` and both login steps, production included, so that a variable
-already in the environment cannot select another origin; a printed `--staging` agrees with the staging URL. A Project reserved for screen review saves its origin at `project start`. An unreserved Plan-only folder without an
-`api_url` uses the new-work origin. When the state cannot be read, ask the
-user which environment the Project uses.
+already in the environment cannot select another origin; a printed `--staging` agrees with the staging URL. A reservation saves its origin at
+`project start`. An unreserved Plan-only folder without an `api_url` uses the new-work origin.
+When the state cannot be read, ask the user which environment the Project uses.
 
 Each request uses the credential for its exact origin: `FIRSTDRAFT_API_TOKEN` for production and custom servers,
 or `FIRSTDRAFT_STAGING_API_TOKEN` for staging, when set; otherwise the login saved on this computer for that origin.
@@ -137,9 +139,9 @@ outside the project, so every session and client on the machine shares it.
 
 `FIRSTDRAFT_API_URL` selects an advanced custom server, which uses `FIRSTDRAFT_API_TOKEN` or a login saved with the
 same variable set; the exact staging origin always uses the staging credential. Combining `--staging` with a different URL, or with
-a non-staging saved origin, returns `invalid_configuration`. `plan push` and `plan compile` also reject a URL
-override that differs from the saved origin; status and download commands keep using that origin and ignore the
-URL override. None of these selections migrates a Project. Preserve the existing Plan and state. To start
+a non-staging saved origin, returns `invalid_configuration`. Keep the configured URL consistent with the
+saved origin. Commands such as `project status`, `revision publish` and `compile` reject conflicting URLs.
+None of these selections migrates a Project. Preserve the existing Plan and state. To start
 independent work in another environment, use a separate folder with a new Plan; do not hand-edit private state or
 automatically copy Project identity across environments.
 
@@ -174,8 +176,9 @@ error because a setup that must update is not ready. Such a command's result com
 or, for an older or prerelease contract, `This command finished; use the CLI version that this First Draft origin supports before the next one.`
 Either way, stop remote work, tell the person what the line or the error's `detail` says, and wait until they have
 updated. After a stop line, the command's result stands: once the person has updated, go on with the next step.
-After `update_required` or `api_contract_unsupported`, a push that First Draft accepted keeps its saved ETag, so after
-the update run the same command again with the same options; after `start`, run `start` again for the same origin.
+After `update_required` or `api_contract_unsupported`, preserve pending requests. After updating, reconcile
+an interrupted publication or Compile as described under [ambiguous mutations](#ambiguous-mutations).
+After `start`, run `start` again for the same origin.
 When the error carries `current`, a Compilation had
 already started: follow `current.compilation.id` with `compilation status` instead of compiling again. A line that
 begins `First Draft: FIRSTDRAFT_PLUGIN_VERSION is set but is not a plugin version` means the plugin passed a version
@@ -191,25 +194,64 @@ can start, and `retry_at` is that time in UTC. Tell the person the limit and the
 then. Do not retry in a loop, start another Project to get around it, or create or switch accounts. Local Plan work
 may continue.
 
-## Push and analysis
+## Publication and analysis
 
-`plan push` conditionally sends the exact bytes of the current Plan. A successful result verifies the response and
-saves the returned strong ETag before printing JSON. `created` means the Project was created. `updated` means the
-request was accepted for an existing Project; it does not by itself prove the bytes or graph changed.
+### Check a draft privately
 
-Retain that result's `project.graph_version` and `foundation_plan.source_sha256`. Public `plan status` reads the
-current analysis and does not receive an expected version. Bind it to the push only when both returned graph
-versions equal the accepted version and `analysis.head_source_sha256` equals the accepted
-`foundation_plan.source_sha256`. Lower versions are older; poll read-only within a bounded wait. A higher version or
-source-digest mismatch means another Head replaced the submitted snapshot, even when graph version was reused.
+For diagnostics without publication, run `firstdraft_cli plan check`. It sends only the Plan contents and Project identity to First Draft. It needs a login even if the Project has never been published. For local-only work
+skip this check and every other remote command. Match `check.source_sha256` to the exact local bytes.
+Inspect `check.status` (`valid` or `issues_found`), `check.diagnostics` and any `check.gap_set`.
+An import rejection can instead return `422` with `source_sha256` and diagnostics. For malformed
+JSON use the one-based line and column. Preserve unrelated meaning and subject identity when repairing.
+A check creates no Revision, changes no base and supplies no approval or scheduled Analysis.
 
-Inspect all returned diagnostics. A `422 server_rejected` binds them to `response.source_sha256`, the digest of
-the submitted bytes. Correct a well-founded source problem while preserving unrelated meaning and subject
-identity. It is also reasonable to submit an incomplete, invalid, or unchanged draft again when that feedback is
-useful; there is no one-repair or changed-byte budget.
+### Publish the intended candidate
 
-After a successful diagnostic push, `plan status --wait` polls the pinned Project's current AnalysisRun for at most
-two minutes. Every validated domain status exits successfully:
+Run from the planning folder. Resolve a [pending publication](#ambiguous-mutations) first.
+For a new publication, pick the command that sends only what the owner has authorized.
+
+| Inputs to send | Command |
+| --- | --- |
+| Plan | `firstdraft_cli revision publish` |
+| Plan and selected board | `firstdraft_cli revision publish --screens` |
+| Plan and [Decisions](modeling-guide.md#publish-decisions) | `firstdraft_cli revision publish --decisions` |
+| All three | `firstdraft_cli revision publish --screens --decisions` |
+
+On the first publication omitted inputs are absent. Later, omission retains the published inputs.
+It never opts into local files or deletes an earlier selection. If the Plan changes under a board,
+include the reconciled board with `--screens` or leave the draft local. Check referenced subjects and
+Screens before sending. Preserve private notes and unrelated changes.
+
+For a new publication on a linked Project the CLI checks the browser’s [theme selection](screen-review.md#revise-in-conversation).
+Even without `--screens`, a saved selection can change the Plan. If the request must keep the Plan
+unchanged, check for pending overrides first and resolve any conflict. A replay uses the saved request.
+Read any `next_step` and match the accepted bytes before claiming the current draft was shared.
+
+A hosted interview can reserve a Project and share its URL before any publication. A local Plan can
+also be published later from the same folder. Use `firstdraft_cli project status` to inspect the current
+Revision, Plan Head, Analysis summary and pending theme. A Project can have no Revision yet. Never
+treat the latest response as the base for unsynchronized local edits.
+
+An unreserved folder from `plan init` already has a Project ID. For the first authorized publication,
+run `revision publish` directly in that folder. Add `--screens` only with permission to send the board.
+With that flag the CLI reserves the same Project first. If the reservation was interrupted before
+the publication request was saved, verify the account and origin, then run `project start` once in
+that same folder to finish reserving it. Share the URL and resume the authorized publication.
+
+Keep the receipt's `project.id`, `project.url`, `revision.id`, `revision.has_screens` and
+`revision.plan_sha256`. The digest must equal `foundation_plan.source_sha256`. A retry can return
+an earlier accepted publication. Check the [selected files](screen-review.md#publish-and-inspect)
+and reconcile any later edits before claiming they were published.
+
+### Read Analysis for that Revision
+
+Run `firstdraft_cli revision status --revision <id> --wait` with the published ID. Without `--revision`
+the CLI uses the last local base when available. The service returns the current Analysis. This command
+cannot recover a historical Analysis by switching to another Revision. Verify the Project and
+`project.revision.id` against the receipt. Require matching `project.graph_version` and
+`analysis.graph_version`, and `analysis.head_source_sha256` equal to `revision.plan_sha256`.
+Stop on a different Revision or Analysis. The wait polls for at most two minutes.
+Branch on the returned domain status even after a successful exit.
 
 | `analysis.status` | Meaning |
 | --- | --- |
@@ -236,52 +278,50 @@ To find the page that explains a diagnostic or a gap, search the Plan reference 
 that section before changing the Plan. When no page names the code, go by the subject its JSON Pointer names and
 the page index in `SKILL.md`.
 
-Before the read-back, submit any unpublished changes and obtain the matching valid `plan status --wait`
-result so the owner can review the complete GapSet. For Screens use `screens publish` and keep its
-`review.id`. For Plan-only work use `plan push`. Its receipt identifies the Plan and graph version.
-Both journeys get the [Compile pair](#product-compile) from status.
+Before the read-back, publish any intended changes and read the matching valid Analysis and GapSet.
+Always take the [Compile pair](#product-compile) from that status.
 
 ### Hosted screen review recovery
 
-- After an interrupted publish, replay `screens publish` in the same folder. If another writer is active,
+- For an interrupted publication follow [ambiguous mutations](#ambiguous-mutations). If a writer is active,
   wait for it. After a killed writer, check `.firstdraft-root-output/hosted-writer.pid` and verify that its
   process has exited before removing that file and the empty reservation directory. If the PID or reservation
   is empty, first verify that every writer, Compile and download using this folder has stopped. Preserve any
-  journal or artifact files and the pending publication. Then replay the publish. A saved screenshot request replays
-  its original revision. Run a fresh publish afterward to create the live review. Read status and
-  obtain approval for the matching Revision and Analysis.
-- For `409 screen_review_conflict`,
-  [fetch the exact published sources](screen-review.md#recover-published-sources), reconcile the edits and recheck the current theme selection before publishing.
+  journal or artifact files and the pending publication. Reconcile an old, incompatible journal before
+  sending anything new.
+- For `409 screen_review_conflict`, [reconcile the full Revision and Head](#concurrent-replacement).
 - If the CLI asks for a service update, preserve the working Plan and share the local HTML until a matching live-screen service is available.
-- An older screenshot publisher can receive `422 invalid_review_theme` while previewing the working Plan. Check its preset and overrides against [Appearance](plan/appearance.md).
-- With `422 invalid_screen_review`, repair the input named in `response.detail`. With Plan diagnostics, repair the
+- With `422 invalid_screen_review`, check the board and [Decisions](modeling-guide.md#publish-decisions) against `response.detail`. With Plan diagnostics, repair the
   Plan and any affected screens. `413 payload_too_large` calls for a smaller review. `413 screen_quota_reached`
   means the Project has reached its review storage limit. A smaller review may fit within the byte limit.
   At the revision-count limit, continue locally. If the owner chooses to Compile the last published revision,
   preserve the current edits, restore that revision’s exact Plan and sources in a working copy, and confirm
   that its Revision and current Analysis are the pair they approve. Preserve later unpublished edits separately.
 - When publication returns `409 compilation_active`, use the active Compilation’s ID and [check its status](#stuck-compilation-recovery).
-- On `412 screen_review_changed`, inspect the current review and Head. When `response.current_review.graph_version`
-  differs from `response.head_graph_version`, publish a new review against the current Head even if the Plan bytes
-  match. Reconcile any other differences and present the current Revision and Analysis for approval before compiling.
+- On `412 screen_review_changed`, read the current Project and reconcile the published board and Head
+  even when the Plan bytes match. Show the new pair and get approval before compiling.
 - Before a fresh Compile, preserve intentional changes to the Plan or screens. Publish them and obtain approval
   for the new pair. If the files for the current approved revision were lost, restore them without overwriting
   intentional edits. For a retained download, restore that Compilation’s exact local receipt, Plan and sources in
-  a separate working copy when needed. After `reviewed_sources_changed`, use the existing Compilation ID to retry the download.
+  a separate working copy when needed. [Fetch](screen-review.md#recover-published-sources) that Revision
+  into an absent directory and run the download there. After `reviewed_sources_changed`, use the existing
+  Compilation ID to retry the download.
 
 `status_unavailable` is a read-only failure. Retry that GET a bounded number of times; if it persists, inspect the
 private state's pinned `api_url` locally without printing the rest of the file. `invalid_server_response` instead
 means the CLI and service contract must be reconciled.
 
-After `wait_timed_out`, `analysis_changed`, or a validated `superseded` result, a bounded read-only `plan status`
+After `wait_timed_out`, `analysis_changed`, or a validated `superseded` result, a bounded read-only `revision status`
 follow-up may report the Project's current state. This follow-up is report-only: do not treat a replacement analysis
-as the submitted candidate, and do not edit, push, or Compile the replacement.
+as the submitted candidate, and do not edit, publish, or Compile the replacement.
 
 ### Retired target profile
 
 When the owner asks to resume an older Project, work from the original planning folder. Run
-`firstdraft_cli start` for its saved origin and follow any update instructions. Run `firstdraft_cli plan status`;
-the service can offer migration even if the last Analysis was valid. Browsing a review or running maintenance
+`firstdraft_cli start` for its saved origin and follow any update instructions. Run `firstdraft_cli revision status`;
+the service can offer migration even if the last Analysis was valid. If a stale local base causes
+`analysis_changed`, preserve the draft and inspect `project status`. The error may omit the migration
+offer. Use the preview below to check the hosted profile. Browsing a review or running maintenance
 does not request migration.
 
 | Diagnostic code | Meaning |
@@ -304,12 +344,12 @@ does not request migration.
    Create the scratch directory first. Keep the working draft intact. Compare its edits since the base with edits
    already published on another computer. The command `plan migrate` returns this folder's bases in
    `local_base`. For Screens, use its `review_id` to [fetch the base independently of the latest review](screen-review.md#recover-published-sources).
-   A Plan push can advance the Plan base alone. Unknown bases, conflicting edits and removal of an explicit
+   An older folder can have a Plan base newer than its Screen base. Unknown bases, conflicting edits and removal of an explicit
    reading setting need the owner’s judgment before applying. A verified local copy can supply a missing base.
 3. When the requested continuation needs only a mechanical conversion, run
    `firstdraft_cli plan migrate --apply <preview-digest>` from that folder. After a lost response, repeat the
    same command with the saved digest. A stale preview or refusal needs a fresh read. Wait for active Analysis
-   or Compile to finish. If a pending Screens publication blocks apply, verify its outcome first. For an older
+   or Compile to finish. If a pending publication blocks apply, verify its outcome first. For an older
    CLI journal, fetch its named revision, compare the Plan and board with the current publication, and preserve the
    journal until the outcome is known. See [CLI migration recovery](https://github.com/firstdraft/cli/blob/v0.14.0/docs/errors.md#plan-source-and-migration-recovery).
    Report a lasting refusal and preserve the original. Offer support if the owner wants
@@ -319,35 +359,33 @@ does not request migration.
    and check the latest review. Carry the local changes onto that current publication in
    scratch. Preserve edits from both sides and all subject UUIDs. Find earlier Screens by their `board.json`;
    carry authored files and assets into `screens/` and update keyed HTML attributes and selectors to the
-   current spelling. Inspect additions, removals and saved theme choices before replacing working files.
+   current spelling. Inspect additions, removals, saved theme choices and any Decisions before replacing working files.
 5. Keep the merged draft local. Record the exact bases you reconciled with
    `firstdraft_cli plan migrate --record-base '<complete-head-etag>' --review <review-id-or-none>`.
-   If the server moved again, fetch and reconcile the change. On the owner’s normal publish step, use
-   [conditional Plan replacement](#concurrent-replacement) or the guarded [Screens publication](screen-review.md#recover-published-sources).
-   A Plan-only push advances only the Plan base. A Screens publication covers both. Read the matching
-   `plan status --wait` before Compile.
+   Use the current migration receipt’s `head_etag` and `review_id`. That ID describes the Screen
+   base and can be absent on a Plan-only Project or older than a Revision reusing the board. Check the
+   [current Revision and Head](#concurrent-replacement) separately, including any Decisions. Fetch
+   and reconcile again if either moved. When authorized to publish the merged draft, use
+   `revision publish --after <reconciled-revision-id> --head <reconciled-head-sha256>` with the
+   intended flags. Use `none` only for a verified absence. Read status for the returned Revision.
 
 If the owner chooses a new Project after a refused conversion, first reconcile the draft with the latest
-published Plan and all recoverable Screens. In the original folder, run `firstdraft_cli plan setup` without
-`--revision` to read the latest hosted `review.id`. If the folder was reserved but never recorded a local
-publication, the signed-in Project’s Plan tab also names the revision in its **Download JSON** link.
-Fetch that revision and the folder's own verified Screen base separately. Resolve missing files with the owner.
-Keep the original folder and Project available.
+Plan and all recoverable Screens and Decisions. Use `project status` and fetch the current Revision and
+the folder's verified bases separately. Resolve missing files with the owner. Keep the original folder and
+Project available.
 
-1. Keep the reconciled Plan and any Screen files in scratch. Open an empty directory for the new Project.
-2. Use the old Project's origin, reading only `api_url` from the original folder's state as the
-   [fork after a `412`](#ambiguous-mutations) does. For hosted Screens, run `project start` with that origin and
-   share its new Project URL. Run `plan init` with the old Plan's `application.name` and `application.key`.
-   The new Project's empty Plan targets `rails/2026-12-04`.
-3. Copy the reconciled Plan's content into the new Plan, keeping the new `target.profile` and `format` and every
-   existing subject UUID. If the Plan used `web_theme.overrides.prose`, keep its `size`, remove `palette`,
-   `wide`, `colors`, and `modifiers`, and review the desired width and fonts with the owner. Reading colors
-   come from the theme. [Appearance](plan/appearance.md) shows the current settings.
-4. For hosted Screens, check **Edit theme** on the original Project for pending choices. Carry those choices
-   into the reconciled Plan, resolving any overlap with local theme edits. The new Project reads its own
-   selection on publish. Bring the Screen files into `screens/`, use `data-screen-key` and `data-screen-label`,
-   and run `screens publish`. For a Plan-only Project, run `plan push` with the origin selected above. Read the matching
-   analysis and GapSet, address any diagnostics and obtain approval for the new Project’s Revision
+1. Keep the merged inputs in scratch. In an empty directory use the old Project's origin, reading only
+   `api_url` from its state. For hosted Screens run `project start` on that origin and share the new URL.
+   Run `plan init` with the old Plan's `application.name` and `application.key`.
+2. Carry over the Plan content, keeping the new `target.profile` (`rails/2026-12-04`) and `format`
+   and every existing subject UUID. For `web_theme.overrides.prose`, keep `size`, remove `palette`,
+   `wide`, `colors` and `modifiers`, and review width and fonts with the owner. Reading colors come
+   from the [theme](plan/appearance.md).
+3. Resolve any saved theme choices from the original Project against local edits. Bring the reconciled
+   Screen files into `screens/` and use `data-screen-key` and `data-screen-label`. Review the scope and
+   links of any reports with the owner before sharing them in a different Project.
+4. [Publish](#publication-and-analysis) the intended inputs. Read the matching Analysis and GapSet,
+   address diagnostics and obtain approval for the new Project’s Revision
    and Analysis before Compile.
 
 After the owner approves Compile, run it from the new Project’s planning folder with an absent `--output` path.
@@ -355,16 +393,14 @@ Bring the changes the user wants into their existing application through ordinar
 
 ## Read Project Setup
 
-Run `firstdraft_cli plan setup` from the planning workspace or from a fresh clone of the compiled app. The CLI
-can identify the Project from the app's `.firstdraft/gaps.json` when planning state is absent. Pass
-`--revision <review-id>` to read a specific screen review, and `--workshop` for the workshop steps.
+Run `firstdraft_cli revision setup --revision <revision-id>` for the approved or proposed Revision,
+including Plan-only work. Add `--workshop` in a workshop. Verify `review.id` and `review.plan_sha256`
+before sharing `project.url`. Setup retains the field name `review`. The publication receipt uses `revision`.
 
-To guide setup for the compiled app from a clone, compare `review.plan_sha256` with `source.sha256` in
-`.firstdraft/gaps.json`. If they differ, tell the owner the list describes a different Plan. For a Project with published screens, use `--revision` to read the review that matches the compiled Plan if you have its ID. Leave provider
-setup pending if you cannot identify the compiled Plan or find a matching list, and tell the owner what is missing.
-If the owner is reviewing a newer Plan, use the review ID and Plan digest from that publication instead.
-For a Plan-only Project, check `review.plan_sha256` against the intended Plan on every read. Share the matching
-`project.url` so the owner can reopen the same selection.
+From a fresh clone the CLI can identify the Project from `.firstdraft/gaps.json`. Without a known
+Revision ID, `revision setup` reads the latest selection. Compare its Plan digest to `source.sha256` in
+the compiled GapSet. A matching digest alone cannot distinguish layouts or Decisions. If the list
+differs from the intended Plan, read the matching Revision or explain what is missing before setup.
 
 - `"analysis": "valid"` means Setup used a matching valid GapSet for the selected Plan. Use the returned steps
   to guide the owner.
@@ -372,7 +408,7 @@ For a Plan-only Project, check `review.plan_sha256` against the intended Plan on
   if it never received one. The owner can still open the Project. Wait for a valid result before getting provider
   credentials or relying on a provisional iPhone preview.
 
-To reread a screen review, pass its returned `review.id` as `--revision` and keep `--workshop` in a workshop.
+To reread a Revision, pass its returned `review.id` as `--revision` and keep `--workshop` in a workshop.
 If the intended review has no valid result, check Analysis in the Project. Make any needed Plan corrections in
 the planning workspace, publish the revised Plan, and wait for matching valid analysis before reading its Setup
 list. For a rejected read, see [stable error families](#stable-error-families).
@@ -383,7 +419,7 @@ Use these terms when explaining the workflow:
 
 | Term | Meaning |
 | --- | --- |
-| Submit the Plan | Send the current Plan to First Draft for analysis (`plan push` through the Skill's helper). |
+| Publish | Share the selected inputs together using `revision publish`. A private `plan check` sends the Plan only for diagnostics. |
 | Compile | Generate and verify application source from the reviewed Foundation Plan. |
 | Commit | Record changes in local Git history; this does not copy them to GitHub. |
 | Create GitHub repository | Create a private repository for this workspace, connect it as `origin`, and push its existing commits. All three steps must succeed. |
@@ -397,22 +433,18 @@ explaining that mechanic to the user.
 Use **Publish to GitHub** when referring to VS Code's command, choosing its private repository option. Do not call
 repository creation "Create origin": `origin` is the local name for a remote, not the repository itself.
 
-Every Compile starts from a reviewed publication. Use one matching `valid` result of `plan status --wait`.
+Use one matching `valid` result of `revision status --revision <id> --wait`.
 
-1. Check the Project, graph version and `analysis.head_source_sha256` against the publication and
-   the exact bytes of `.firstdraft/foundation-plan.json`. Preserve local edits if they differ.
-2. If `project.revision` is null, stop. A Project reserved with `project start` needs its first
-   `screens publish` to get a Revision, even after a valid `plan push`. A later Plan push can also
-   leave a published board behind. Reconcile the Plan and board, publish them together when authorized
-   and check status again. If the owner wants to skip Screens, explain the constraint and preserve
-   the work. Never treat null as a Plan-only Revision or start another Project without permission.
-3. For `project.revision.has_screens: true`, match `project.revision.id` to the board's `review.id`
-   and verify the selected files against the publication. Leave the private receipt check to the CLI.
-   For `false`, use the Plan-only Revision in status. If Screens were intended, reconcile the missing
-   board first. Neither the Plan push receipt nor a Plan-only Setup response supplies the pair.
-4. Show `project.revision.id` and `analysis.id` together in the [read-back](../SKILL.md#read-back-and-approve-the-candidate-before-compile).
-   After approval, pass those two lowercase UUIDv7 values unchanged to
-   `plan compile --revision <revision-id> --analysis <analysis-id>` with the selected output.
+1. Match the Project and `project.revision.id` to the publication. Check that the graph versions agree.
+   Match `analysis.head_source_sha256` to the receipt and exact local Plan bytes. If `project.revision` is null, stop and
+   [reconcile](#concurrent-replacement). A reservation can publish a Plan alone.
+2. Check `project.revision.has_screens`. For a board verify the selected files against that Revision.
+   Leave the private receipt check to the CLI. If intended Screens or Decisions are missing, preserve
+   the draft and resolve the omission before review.
+3. Show `project.revision.id` and `analysis.id` together in the
+   [read-back](../SKILL.md#read-back-and-approve-the-candidate-before-compile), with the pinned
+   `?review=<revision-id>` link. After approval pass both lowercase UUIDv7 values unchanged to
+   `compile --revision <revision-id> --analysis <analysis-id>` with the selected output.
 
 Compile checks current status and local inputs, then conditionally starts the Compilation.
 It never publishes a Plan or selects a replacement pair. On success, match `compilation.revision_id`
@@ -440,7 +472,7 @@ The bundled CLI adopts the current root by default, or with explicit `--output .
 under `.firstdraft/design/`. Applications materialized by much older CLIs may have a top-level `design/` instead.
 Preserve the actual layout of an already materialized application; the CLI does not migrate it.
 
-`plan compile` defaults to the physical current directory. Explicit `--output` accepts an absent destination or a spelling that resolves to the physical current directory.
+`compile` defaults to the physical current directory. Explicit `--output` accepts an absent destination or a spelling that resolves to the physical current directory.
 It validates the destination before the status read, then starts one conditional Compilation. An absent path is
 checked again after analysis. Current-root adoption instead holds one owned transaction lock, rechecks the original
 top-level identities immediately before moving anything, verifies the artifact inside the root, and installs through
@@ -470,7 +502,7 @@ transformation before destructive Git restoration. The CLI never creates a repos
 The existing `.firstdraft` Plan and private state move to `.firstdraft/design/.firstdraft/`; they remain separate from
 the generated root's
 `.firstdraft/submitted-foundation-plan.json` and `.firstdraft/gaps.json`, whose exact artifact bytes the CLI still
-verifies. After success, run later First Draft `plan` and `compilation` commands from `.firstdraft/design/`, never
+verifies. After success, run later planning and retained Compilation commands from `.firstdraft/design/`. Never
 initialize a replacement Project in the generated application root. Use the generated root for ordinary application
 development; setup, preview, and tests do not require the archive. Retain it for later planning when useful.
 
@@ -503,7 +535,7 @@ read-only `compilation status <id> --wait` and, after terminal success,
 
 After an ambiguous Compilation start, `request_outcome_unknown` with `phase: "compilation"`, one Compilation may
 exist but its retained identity was not verified. Preserve the exact Plan, CLI state, and selected output, and rerun
-the same `plan compile` once, as [ambiguous mutations](#ambiguous-mutations) describes.
+the same `compile` once, as [ambiguous mutations](#ambiguous-mutations) describes.
 
 The CLI emits only state-changing progress lines, suppresses consecutive duplicate text, and prefixes every line with
 `First Draft: `. The stable messages are:
@@ -518,7 +550,7 @@ The CLI emits only state-changing progress lines, suppresses consecutive duplica
 None of these messages contains a URL, resource ID, digest, raw Plan, or lower-level provider detail.
 
 `plan_not_valid` includes the validated current analysis and means no Compilation was requested.
-Use `plan status --wait` for `processing`. Review diagnostics for `issues_found`. Report an analyzer
+Use `revision status --wait` for `processing`. Review diagnostics for `issues_found`. Report an analyzer
 failure for `analysis_failed` or a replaced Head for `superseded`. Preserve local drafts on
 `local_plan_changed` or `screen_review_failed`. To build the approved inputs, restore exact matching
 files separately and check the pair is still current. To include edits, explain the changes, publish
@@ -808,14 +840,14 @@ or provenance-changing response requires reconciling the CLI and service contrac
 
 ## Failed Compilation
 
-A failed Compilation carries `failure.phase`, `failure.code`, and `failure.message`. `plan compile` reports it as
+A failed Compilation carries `failure.phase`, `failure.code`, and `failure.message`. `compile` reports it as
 `compilation_failed`, with the object in `current.compilation.failure`.
 
 First Draft starts a Compilation only from a Plan whose analysis is `valid`. A failed Compilation therefore does not
 mean the Plan is wrong, and a Plan change is not the fix. Do not edit the Plan in response. Tell the user that the
 Plan passed its checks, and give them the `message` and the Compilation ID.
 
-After `plan compile`:
+After `compile`:
 
 1. Retry once with the same approved Revision, Analysis, unchanged files and output. The cause can be temporary, such as an
    interrupted step or a Compiler release that changed while the Compilation waited.
@@ -837,7 +869,7 @@ the application. First Draft is notified of these failures, so the user does not
 5. verifies transport metadata and exact bytes against the retained artifact digest, then validates Plan format
    `firstdraft.foundation-plan/0.25`, target profile `rails/2026-12-04`, the canonical Foundation Plan
    digest, envelope, manifest, paths, modes, Base64 contents, and file digests; and
-6. installs an absent private sibling tree with one atomic rename, or applies `plan compile`'s
+6. installs an absent private sibling tree with one atomic rename, or applies `compile`'s
    [current-root transaction and CLI compatibility boundary](#direct-local-output).
 
 `invalid_output_path` is safe to correct because no request was made. Preserve an existing destination; choose
@@ -849,6 +881,9 @@ profile. Retrying the download or editing the local Plan cannot upgrade that ret
 bytes and private state; create replacement work only within the user's authorized candidate and Compile workflow.
 
 ## Progress and failure reports
+
+The account setting here governs `report` and `note` commands. Sharing [Decisions](modeling-guide.md#publish-decisions)
+in a Revision requires its own authorization.
 
 With the person's yes, the agent tells First Draft how far a generated app has come and where generated code failed,
 and sends notes about problems with First Draft itself, so that First Draft can fix what it generates and teaches.
@@ -863,14 +898,14 @@ same line. Either way, send no more reports or notes, and say nothing about them
 
 Run these from the folder that holds the Project's state: the generated app's root after root adoption, or the
 planning folder after an absent `--output` path. A report, and a note about generated code, names the Compilation
-that the CLI recorded when `plan compile` or `compilation download` last wrote code for the Project, so give it no ID,
+that the CLI recorded when `compile` or `compilation download` last wrote code for the Project, so give it no ID,
 in a later session too. Name one only when there is no record or it names another Compilation: put its
 `compilation.id` right after `report progress` or `report failure`, or pass it to the note with `--compilation-id`.
-Code written by an earlier CLI has no record. A successful `plan compile` or `compilation download` that could not
+Code written by an earlier CLI has no record. A successful `compile` or `compilation download` that could not
 write the record says so on standard error with
 `First Draft: the code is in place, but the CLI could not record Compilation <id>, ...`; the code is fine, so name
 that ID in each later report and note about generated code. The other notes belong to the Project and need only its
-first push.
+first publication.
 
 | When | Command |
 | --- | --- |
@@ -893,7 +928,7 @@ leave the machine: never file contents, secrets, tokens, or the person's data. T
 names on a `Left out:` line each field it left out because it did not fit that field's shape.
 
 A note follows the notes lines `start` printed: send one only for a problem with First Draft that cost a real detour
-and is likely to happen again, never for routine debugging, and only after the Plan's first push. It is
+and is likely to happen again, never for routine debugging, and only after the first publication. It is
 `firstdraft_cli note unstated_request`, `note unclear_guidance`, or `note wrong_output`, with the options those
 lines name; each prints what it sends. Write each note in your own plain words, and never put secrets,
 credentials, personal data, or code from the person's project in it.
@@ -912,34 +947,36 @@ write the field it names again in plain words, or give a page or code in its sha
 | Any command that calls First Draft, except `logout` | `rate_limited` | First Draft answered `429`; see [daily limits](#daily-limits). For a report or a note, `response.code` `reports_rate_limited` means the account's allowance for the hour is used up: carry on without it and do not send it again. |
 | `report progress`, `report failure` | `report_rejected`, `report_unavailable`, `account_unavailable`, `invalid_server_response` | The report was refused, such as `400 invalid_report` or `409 compilation_not_succeeded`, its outcome is unconfirmed, or the account read before it failed; carry on without it. A reports-off line is no error: send no more reports or notes, and say nothing about them. |
 | `note unstated_request`, `note unclear_guidance`, `note wrong_output` | `note_rejected`, `note_unavailable`, `account_unavailable`, `invalid_server_response` | The note was refused, such as `invalid_note` or `compilation_not_found`, its outcome is unconfirmed, or the account read before it failed; carry on without it. A reports-off line is no error: send no more reports or notes, and say nothing about them. |
-| `report progress`, `report failure`, `note wrong_output` | `compilation_not_recorded` | No Compilation was given and none is recorded for this Project, so nothing was sent. Name the Compilation the code came from: put its `compilation.id` from `plan compile` right after `report progress` or `report failure`, or pass it to the note with `--compilation-id`. |
+| `report progress`, `report failure`, `note wrong_output` | `compilation_not_recorded` | No Compilation was given and none is recorded for this Project, so nothing was sent. Name the Compilation the code came from: put its `compilation.id` from `compile` right after `report progress` or `report failure`, or pass it to the note with `--compilation-id`. |
 | `note unstated_request`, `note unclear_guidance`, `note wrong_output` | `note_incomplete` | Exit 2: a field the note needs had nothing left after shaping, so nothing was sent. `detail` names each such field. Write it again in plain words, or give a page or code in its shape. |
 | `plan init` | `local_initialization_failed` | Preserve possibly partial local state. |
 | `plan fetch` | `plan_fetch_failed` | Choose an absent output file. For `400 invalid_source_sha256`, use the exact digest from the publication. For `404 plan_source_not_found`, check the Project and digest, then recover a verified copy. For `409 plan_source_unavailable`, the service could not verify its stored bytes. Preserve the draft and use a verified copy or contact support. See [conditional replacement](#concurrent-replacement). |
 | `plan migrate` | `plan_migration_failed` | Use the [preview and recovery steps](#retired-target-profile). For `400 invalid_migration_receipt`, check the CLI version and generate a fresh preview in the linked folder. Retry a lost apply response with the same digest. Re-read a stale result. |
-| `project start`, `screens publish`, `plan compile`, `compilation download` | `screen_review_failed` | Follow [hosted screen review recovery](#hosted-screen-review-recovery). |
+| `compile`, `compilation download` | `screen_review_failed` | Follow [hosted screen review recovery](#hosted-screen-review-recovery). |
 | `start` | `authentication_required`, `account_unavailable`, `invalid_server_response`, `invalid_configuration` | Not ready; see [check readiness with start](#check-readiness-with-start). |
 | `login --no-wait`, `login --finish` | `authorization_pending`, `authorization_expired`, `authorization_denied`, `login_not_started`, `login_failed` | The agent's login did not finish; see [log in for the user](#log-in-for-the-user). |
-| `project start`, `screens publish`, `plan push`, `plan status`, `plan setup`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel` | `authentication_required` | The environment's token is missing or was rejected. Run `start` for the Project's origin and follow its lines. Then rerun the command, except when the error carries `current`: a Compilation already started, so resume it by `current.compilation.id` as [ambiguous mutations](#ambiguous-mutations) describes, and never start another. |
-| `plan push`, `plan status`, `plan setup`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel`, `report`, `note` | `local_input_unreadable` | Preserve unreadable local files; do not reconstruct private state. |
-| `plan status`, `plan setup`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel`, `report`, `note` | `project_not_pushed` | No accepted Project/origin is pinned locally; a note needs the Plan's first push. |
-| `project start`, `screens publish`, `plan push`, `plan status`, `plan setup`, `plan compile`, `compilation status`, `compilation download`, `compilation cancel` | `invalid_configuration` | The API origin, `--staging` selection, or saved Head state is incompatible. |
-| `plan push` | `server_rejected` | Inspect the validated status, bounded response, and diagnostics. A `compilation_active` problem starts [stuck Compilation recovery](#stuck-compilation-recovery). |
-| `plan push` | `local_state_not_saved` | The Plan was accepted but private ETag state was not saved. |
-| `plan push`, `plan compile` | `request_outcome_unknown` | A mutation or its response was not fully verified. See phase rules below. |
-| `plan status` | `status_unavailable`, `invalid_server_response`, `server_rejected` | The analysis read failed transport or protocol validation, or received a bounded rejection. |
-| `plan status --wait` | `analysis_changed`, `wait_timed_out` | The Revision or Analysis changed, or the run was still processing after two minutes. |
-| `plan setup` | `plan_setup_unavailable` | The read could not reach the service or the service refused it. With `404 setup_not_found`, check the Project and the published review ID. Publish the intended screen review if it is still local, or push the Plan if this is a Plan-only Project with no accepted Plan. With `404 project_not_found`, check the origin and signed-in owner. Then rerun the read for the intended selection. |
-| `plan setup` | `invalid_server_response` | The service answered successfully but the setup list was malformed or belonged to a different selection. Report the error and use the reviewed Project to verify the selected revision before retrying. |
-| `plan compile` | `analysis_changed` | The Revision, Analysis or Plan no longer matches. Follow [Product Compile](#product-compile). Never substitute IDs from `current` to retry. |
-| `plan compile` | `analysis_status_unavailable`, `invalid_analysis_status`, `analysis_status_rejected` | Compile's analysis read failed or was rejected. |
-| `plan compile` | `plan_not_valid` | The accepted graph did not reach `valid`; inspect `current`. |
-| `plan compile` | `local_plan_changed` | Local bytes or their accepted ETag changed before the Compilation start. |
-| `plan compile` | `compilation_start_rejected`, `compilation_status_unavailable`, `invalid_compilation_status` | The Compilation start or status did not complete its validated contract. For `compilation_active`, follow [stuck Compilation recovery](#stuck-compilation-recovery). For `screen_review_changed`, follow [hosted screen review recovery](#hosted-screen-review-recovery). |
-| `plan compile` | `compilation_start_rejected` with `422 unsupported_plan_format` | The response names the required Plan format. If the Project's profile has been retired, follow [Retired target profile](#retired-target-profile) to resume planning and approve the current Plan. |
-| `plan compile` | `compilation_changed`, `compilation_wait_timed_out`, `compilation_failed`, `compilation_cancelled` | The pinned Compilation changed, remained nonterminal, or reached a non-success terminal state. For `compilation_failed`, follow [Failed Compilation](#failed-compilation). |
-| `plan compile` | `invalid_output_path` | Preflight makes no request. A second check may follow the status read. No Compilation starts. Preserve owner material and correct only the reported root precondition or choose an absent path. |
-| `plan compile`, `compilation download` | `artifact_unavailable`, `invalid_artifact`, `materialization_failed` | No verified local tree was installed. |
+| `project start`, `project status`, `plan check`, `revision publish`, `revision fetch`, `revision status`, `revision setup`, `compile`, `compilation status`, `compilation download`, `compilation cancel` | `authentication_required` | The environment's token is missing or was rejected. Run `start` for the Project's origin and follow its lines. Then rerun the command, except when the error carries `current`: a Compilation already started, so resume it by `current.compilation.id` as [ambiguous mutations](#ambiguous-mutations) describes, and never start another. |
+| `revision status`, `revision setup`, `compile`, `compilation status`, `compilation download`, `compilation cancel`, `report`, `note` | `local_input_unreadable` | Preserve unreadable local files; do not reconstruct private state. |
+| `revision status`, `revision setup`, `compile`, `compilation status`, `compilation download`, `compilation cancel`, `report`, `note` | `project_not_pushed` | No accepted Project/origin is pinned locally; a note needs the first publication. |
+| `project start`, `project status`, `plan check`, `revision publish`, `revision fetch`, `revision status`, `revision setup`, `compile`, `compilation status`, `compilation download`, `compilation cancel` | `invalid_configuration` | The API origin, `--staging` selection, or saved Head state is incompatible. |
+| `project start`, `project status` | `project_failed` | Check the Project and origin. Use `project start` to reserve before drafting or retry an interrupted reservation in the same folder. For an unreserved offline Plan, [publish from that folder](#publish-the-intended-candidate) when authorized. |
+| `plan check` | `plan_check_failed` | Inspect `response.diagnostics` and the exact source digest for a rejected Plan. A check never publishes. |
+| `revision publish`, `revision fetch` | `revision_failed` | Check the input and origin. For `404 project_not_found` after an interrupted first `--screens` reservation, [finish the reservation](#publish-the-intended-candidate). For conflicts [compare published sources](#concurrent-replacement). Preserve any pending request and follow [ambiguous mutations](#ambiguous-mutations). |
+| `compile` | `request_outcome_unknown` | The Compilation start was not verified. See [ambiguous mutations](#ambiguous-mutations). |
+| `revision status` | `status_unavailable`, `invalid_server_response`, `server_rejected` | The analysis read failed transport or protocol validation, or received a bounded rejection. |
+| `revision status` | `analysis_changed` | The current Revision differs from the requested or saved ID, or the pair changed while waiting. |
+| `revision status --wait` | `wait_timed_out` | The run was still processing after two minutes. |
+| `revision setup` | `plan_setup_unavailable` | Check the origin, owner, Project and selected Revision. Reconcile a missing publication or mismatched review before reading again. |
+| `revision setup` | `invalid_server_response` | The service answered successfully but the setup list was malformed or belonged to a different selection. Report the error and use the reviewed Project to verify the selected revision before retrying. |
+| `compile` | `analysis_changed` | The Revision, Analysis or Plan no longer matches. Follow [Product Compile](#product-compile). Never substitute IDs from `current` to retry. |
+| `compile` | `analysis_status_unavailable`, `invalid_analysis_status`, `analysis_status_rejected` | Compile's analysis read failed or was rejected. |
+| `compile` | `plan_not_valid` | The accepted graph did not reach `valid`; inspect `current`. |
+| `compile` | `local_plan_changed` | Local bytes or their accepted ETag changed before the Compilation start. |
+| `compile` | `compilation_start_rejected`, `compilation_status_unavailable`, `invalid_compilation_status` | The Compilation start or status did not complete its validated contract. For `compilation_active`, follow [stuck Compilation recovery](#stuck-compilation-recovery). For `screen_review_changed`, follow [hosted screen review recovery](#hosted-screen-review-recovery). |
+| `compile` | `compilation_start_rejected` with `422 unsupported_plan_format` | The response names the required Plan format. If the Project's profile has been retired, follow [Retired target profile](#retired-target-profile) to resume planning and approve the current Plan. |
+| `compile` | `compilation_changed`, `compilation_wait_timed_out`, `compilation_failed`, `compilation_cancelled` | The pinned Compilation changed, remained nonterminal, or reached a non-success terminal state. For `compilation_failed`, follow [Failed Compilation](#failed-compilation). |
+| `compile` | `invalid_output_path` | Preflight makes no request. A second check may follow the status read. No Compilation starts. Preserve owner material and correct only the reported root precondition or choose an absent path. |
+| `compile`, `compilation download` | `artifact_unavailable`, `invalid_artifact`, `materialization_failed` | No verified local tree was installed. |
 | `compilation status`, `compilation download` | `compilation_status_unavailable`, `invalid_compilation_status` | The retained status could not be verified. |
 | `compilation status --wait` | `compilation_changed`, `compilation_wait_timed_out` | Retained identity/provenance changed or the wait ended. |
 | `compilation download` | `compilation_not_succeeded` | No artifact request was made. |
@@ -950,29 +987,30 @@ write the field it names again in plain words, or give a page or code in its sha
 
 ## Ambiguous mutations
 
-`request_outcome_unknown` on `plan push` means the Plan
-PUT may have been accepted but its response could not be verified, so local state was not changed. Run the same
-command once more, with the same options and environment. If First Draft accepts it, carry on. If it answers
-`server_rejected` with status `412` (`precondition_failed`), the first push may have landed, or another copy of the
-Project pushed. For a saved Project, [compare the current Plan and conditionally replace it](#concurrent-replacement).
-When another copy holds newer work, continue from that copy. If the owner chooses a separate Project, run
-the following in a new folder:
-`firstdraft_cli plan init --name "<application.name>" --application-key <application.key>` with the old Plan's values,
-copy the reconciled Plan to the new `.firstdraft/foundation-plan.json`, and push from there to the old Project's origin. A new folder
-has no pinned origin, so its push goes to production unless you select the old one: read only `api_url` from the
-old `.firstdraft/state.json`, or use the origin the first push used when it saved none, and pass `--staging` for
-staging or the same `FIRSTDRAFT_API_URL` for a custom origin. Never manufacture an ETag or edit
-`.firstdraft/state.json`.
+If publication was interrupted, preserve the original folder, origin, private state and files.
+Check locally for `.firstdraft/screen-pending.json`. Use its `id` to identify the pending Revision.
+A saved request may include Screens or Decisions. To verify scope, parse the journal’s `body` string
+as JSON locally. Check for a non-null `manifest` (Screens) and a `decisions` member. Do not print
+the contents or alter the file. If the scope is unclear, stop before replay.
+Verify that this original scope is still authorized. A hold stops retries too. Run `firstdraft_cli revision publish`
+without input flags once to replay that saved request. The CLI reuses its exact ID and contents,
+ignoring later edits. With no pending request this is a new publication, so never probe with it.
+If the outcome or pending state is unclear, inspect `project status` and fetch the named Revision
+when available before proceeding. Preserve `.firstdraft/screen-pending.json` if present. An authorization or
+rate-limit refusal on retry can leave the original outcome unknown. Resolve that refusal before
+retrying. A confirmed input rejection calls for correction or reconciliation.
+An old receipt may predate the current Revision. Verify status against the recovered ID.
+Publish any subsequent changes separately when authorized.
 
-`request_outcome_unknown` with `phase: "compilation"` means `plan compile` sent its conditional Compilation start
-but could not verify a retained Compilation identity. The CLI never repeats that start itself. Run the same
-`plan compile` once more, with the same approved Revision and Analysis, local files, options and environment.
-Stop on a stale pair. If a Compilation is still active,
-First Draft refuses with `compilation_active` and names it. Run `compilation status <id> --wait` on that ID.
-Verify the Project, approved Revision and Analysis, and Plan digest before attributing it to this request.
-After matching `succeeded` use `compilation download <id> --output <the destination the Compile used>`, `.` after current-root
-adoption, with no third `plan compile`. Otherwise the rerun starts a new Compilation, and the one the first attempt
-may have started costs one of the day's Compilations. After that one rerun, stop and report.
+For `request_outcome_unknown` with `phase: "compilation"`, preserve the pending Compile request.
+Retry the identical `compile` once in the same planning folder, with the same approved Revision,
+Analysis, Plan, Screens, output and environment. The CLI reuses its saved request ID to recover
+the original job. Stop on a changed pair or `409 request_id_conflict`. Never manufacture a new
+key to bypass a conflict. For `local_input_unreadable` on the Compile request journal, preserve it
+and recover access before retrying. Clearing it could lose the link to an earlier job.
+If `compilation_active` names another job, read its status and verify
+the Project, Revision, Analysis and Plan digest before attributing it to this request. Do not
+make a third attempt.
 
 After a validated `202` start, act only on an error envelope carrying validated `current.compilation.id`.
 `compilation_status_unavailable` permits a bounded read-only status retry; an invalid status or artifact requires
@@ -981,9 +1019,6 @@ download into a new absent path once the status or destination condition is read
 resumes from that ID. Report timeout, failed, cancelled, or changed projections at their validated boundary. Never
 repeat the Compilation start because polling, artifact retrieval, authentication, or materialization did not finish.
 
-`local_state_not_saved` is the only handled envelope that can include private `recovery_state`. Keep it local.
-Do not paste, log, or commit it.
-
 Unknown, absent, malformed, or additional output after removing only recognized complete `First Draft: ` lines is
 not a trusted recovery envelope. Preserve local state and avoid guessing whether a mutation happened. An HTTP status
 by itself does not prove that an account lacks provisioning or that an endpoint does not exist, and it is not a
@@ -991,12 +1026,11 @@ basis for a support recommendation.
 
 ## Stuck Compilation recovery
 
-A Project allows one active Compilation. While one is `queued` or `running`, `plan push` can fail with
-`server_rejected` and `plan compile` with `compilation_start_rejected`. Either carries First Draft's
-`409` problem with `response.code: "compilation_active"`. Only its validated `response.detail` names the active
-Compilation: "Cancel active Compilation <id> before replacing the Foundation Plan." after a push, or "Compilation <id>
-is already active for this Project." after a start. `screens publish` reports `screen_review_failed` with the same
-problem code and the detail "Cancel active Compilation <id>." This is the one exception to reading only structured fields: take
+A Project allows one active Compilation. A `409` problem with `response.code` of `compilation_active`
+can appear in `revision_failed` on publication or `compilation_start_rejected` on Compile.
+This is the one exception to reading only structured fields. Take the active ID from the validated
+`response.detail`, such as "Cancel active Compilation <id>." or "Compilation <id> is already active for
+this Project." Use
 that ID only when it is exactly one lowercase UUIDv7, and otherwise stop and report the error. A Compilation usually
 finishes in under a minute. For an [ambiguous start](#ambiguous-mutations), follow its one-retry limit
 and check the pair before downloading. For a separate blocked request, keep the approved IDs on every
@@ -1028,7 +1062,10 @@ This recovery applies only to `compilation_active`. It does not change the one-r
 
 ## Diagnostic shape
 
-A `422 server_rejected` response contains `source_sha256` and diagnostics. Locations use either an RFC 6901
+On a Plan import rejection, `plan_check_failed` with status `422` carries `response.source_sha256`
+and `response.diagnostics`. For `revision_failed` with status `422`, use `response.diagnostics`
+when present. The publication error can instead describe an invalid board or Decisions document.
+Locations use either an RFC 6901
 `source_pointer` or positive one-based `line` and `column` coordinates. A diagnostic can also contain a typed
 `subject`, `related_locations`, and advisory `suggestions`.
 
@@ -1050,17 +1087,29 @@ to delete intentional content merely to obtain a gap-free response.
 
 ## Concurrent replacement
 
-On `plan push` for a previously pushed Plan-only Project, `412 precondition_failed` protects a newer Head.
-Run `firstdraft_cli plan fetch --output <new-file>` from the linked
-folder. Use its exact bytes and returned strong `etag`. Fetch the local draft’s base with
-`firstdraft_cli plan fetch --base --output <another-new-file>`, or fetch a known published digest with
-`--sha256 <digest>`. Compare the two snapshots with the working draft. Preserve independent changes and ask
-the owner about conflicts or an unverified base. Keep a reconciled draft local until publication is requested.
+On `409 screen_review_conflict`, `response.current_review` identifies the current Revision, even
+for Plan-only work. Compare it and `head_sha256` with `firstdraft_cli project status`. A layout or
+report can change without changing the digest. Preserve working files, private receipts and pending
+requests. Never adopt the latest ID just to clear a conflict. If the Revision and Head still match
+the base, check `project status` for a theme change during publication. Resolve the pending
+`overrides` with the owner’s intent. The next fresh publication reads that choice even when the
+Revision and Head are unchanged. A replay sends the saved request.
+If applying that theme changes a Plan with Screens, reconcile the board and obtain permission to
+send it with `--screens`, or pause. Keep unpublished files private.
 
-On an older service, the owner can download the current Head from the signed-in Project URL with
-`/foundation-plan?download=1` appended and no `review` query. Copy the complete **ETag** response header
-from that request in the browser's Network panel. A verified copy in local history can supply the base.
-
-After reconciling, run `firstdraft_cli plan push --if-match '<server-issued-strong-etag>'` from the original
-planning folder. Pass the complete quoted ETag exactly as issued. On another `412`, read the new Head and
-repeat the comparison. Let a successful push save its new ETag and confirm the matching `plan status --wait`.
+1. [Fetch](screen-review.md#recover-published-sources) the current Revision and the last verified
+   local publication into separate new directories. Include Decisions and assets in the comparison.
+   Use `plan migrate` to identify `local_base.review_id` and `local_base.plan_etag` when applicable.
+   For older Screens check the original folder's saved selection, including legacy Sketches.
+2. Fetch the current Head with `firstdraft_cli plan fetch --output <new-file>` and the folder's
+   Plan base with `firstdraft_cli plan fetch --base --output <another-new-file>`. A historical
+   `--sha256 <digest>` can supply an independently verified base. A migrated Project or older writer
+   can have different Plan and Screen bases. A Plan digest alone cannot establish which reports
+   or layout were reviewed.
+3. Compare each base with the corresponding local and published inputs in scratch. Preserve changes
+   on both sides, including removed files, theme choices and report replacements. Ask the owner
+   about overlaps or missing history. Bring the reconciled files back to the original folder.
+4. When ready and authorized, run `firstdraft_cli revision publish --after <current-revision> --head <head-sha256>`
+   with the [applicable input flags](#publication-and-analysis). Use `none` for a verified absence.
+   A changed precondition means compare again. Verify the new receipt and read its matching
+   `revision status --revision <id> --wait` before review.

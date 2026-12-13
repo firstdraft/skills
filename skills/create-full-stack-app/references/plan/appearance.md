@@ -21,7 +21,7 @@ colors, type, and shape. See [Native apps](native-apps.md) for native clients an
   and an in-app Light / Dark / System control in a native client.
 
 Where analysis leaves something out, it reports a gap code such as
-`foundation_plan.gap.appearance.native_theme_preference.not_generated` in the result of `plan push`.
+`foundation_plan.gap.appearance.native_theme_preference.not_generated` in the result of `revision status --wait`.
 
 ## Simple example
 

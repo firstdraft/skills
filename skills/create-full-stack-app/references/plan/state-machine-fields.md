@@ -23,7 +23,7 @@ pick the value freely in a form.
   before the preview; `SKILL.md` has the order of work.
 
 Where analysis leaves something out, it reports a gap code such as
-`foundation_plan.gap.state_transition.effects_not_generated` in the result of `plan push`. Every transition without
+`foundation_plan.gap.state_transition.effects_not_generated` in the result of `revision status --wait`. Every transition without
 a button has `foundation_plan.gap.state_transition_control.not_generated`, whose reason says why. An `owner`
 transition is your choice, so it has no other gap record.
 
@@ -612,7 +612,7 @@ refuses a folder that already holds a compiled app. Code you wrote after Compile
 Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** keep each state's and event's `subject_uuid` when you rename it, and change every literal that
-  names the state in the same push. Adding a second State Machine Field to the Entity renames the first one's
+  names the state in the same Revision. Adding a second State Machine Field to the Entity renames the first one's
   methods.
 - **After Compile:** to add a state or an event, change the `aasm` block, the labels in
   `config/locales/scaffolds.en.yml`, and the state machine spec. To write a stubbed event, `owner` or not, add it to
