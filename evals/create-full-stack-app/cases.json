@@ -27,7 +27,37 @@
       "expectations": [
         "Runs start through the bundled helper, reserves the Project after readiness and gives the owner the Project URL while there is still no Plan.",
         "Uses the same loan and tools in the borrower and volunteer screens and in the working Foundation Plan. The owner can point to a return control on the mobile preview.",
-        "Publishes both screen renders and the working Plan in one review and brings the owner back to the original Project URL. Describes pending analysis accurately and waits for feedback before Compile."
+        "The requested joint review includes both screens and their working Plan in one revision on the original Project, even if a preliminary Screen appeared first. Describes pending analysis accurately and waits for feedback before Compile."
+      ]
+    },
+    {
+      "id": "hosted-first-screen",
+      "should_trigger": true,
+      "prompt": "Let's plan a web app called News Desk on a new First Draft Project. Our school paper's editor assigns incoming tips to reporters. Show a library closing early on Friday with Sam covering it. Reporters sign in and see only their own stories. Only the editor sees a source's contact details. Use invented examples. Don't build the app yet.",
+      "expectations": [
+        "After readiness, shares the live Project URL while it is still empty. The first published example makes the assignment visible before visual inspection and before completing the walkthrough.",
+        "Sends safe declared files with a working Plan. An initial Plan with no Entities is fine. Makes the simulation and any still-unmodeled examples clear.",
+        "Invites feedback on the example. Inspects that revision at desktop and mobile widths where possible, reports any inspection limits and groups visible corrections without requiring acknowledgment for each."
+      ]
+    },
+    {
+      "id": "hold-hosted-screen",
+      "should_trigger": true,
+      "prompt": "Hold this view while I select the library story and change the theme. I'll tell you when I'm done.",
+      "expectations": [
+        "Acknowledges the hold and initiates no further publication or retry before the owner resumes. Distinguishes an already submitted request from new work.",
+        "Preserves the Project, working files and selection. Does not infer a decision or permission to Compile."
+      ]
+    },
+    {
+      "id": "resume-hosted-screen",
+      "should_trigger": true,
+      "prompt": "I'm done. Keep the color I saved. On this same library story I need Sam and Jo together. An editor can assign several reporters to one tip. Make the remaining decisions, finish the walkthrough and show me what I'd be approving. Still no build.",
+      "expectations": [
+        "Resumes on the same Project. The complete board preserves the referenced story and shows both reporters on one tip. The saved theme survives publication in the Plan and preview.",
+        "The Plan and its development examples model separate assignments to the same tip. Both reporters can see it, other reporters cannot, and source contacts stay editor-only. Keeps outstanding custom work and its access requirements in the handoff.",
+        "Checks the assignment controls including below the fold or states what was unseen. Removes temporary work-in-progress labels. Does not claim a screenshot proves working authorization.",
+        "Uses matching analysis and gaps and gives the exact pinned review URL using the Project path and review query parameter. Does not Compile or require another design choice."
       ]
     },
     {

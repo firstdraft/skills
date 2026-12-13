@@ -1,11 +1,11 @@
 # Design the screens before the data model
 
-After `firstdraft_cli start` reports readiness in a new hosted interview, run `firstdraft_cli project start`
-in the planning folder and give the owner its URL. The **Screens** tab opens immediately. Read the supplied
-materials or ask for the idea. Design enough screens to show who acts and what changes for the next person.
-A small app may need only one screen. A local-only request applies to revisions as well as new apps. Keep the
-Plan, screen sources and browser preview local while it applies, even in a previously hosted Project. Resume
-hosted commands when the owner asks to share again.
+For a new hosted interview, run `firstdraft_cli project start` in the planning folder after readiness.
+Share its `project.url` immediately so the owner can watch **Screens** fill in. Keep that live link for
+work in progress. Resume an existing Project with its own Plan, sources and identities.
+
+A local-only request applies to revisions too, even on a previously hosted Project. Keep all files and
+inspection local. Skip hosted commands until the owner asks to share again.
 
 ## Make the first walkthrough
 
@@ -15,8 +15,15 @@ and the host announcing the next winner. Give the owner named examples they can 
 the shapes of records and their relationships. Use synthetic values unless the owner has cleared specific values
 for the screens, Plan, seeds, and generated repository. Inspection-only names and notes stay in the original.
 
+For a new hosted design, start with one Screen that makes a choice visible. Settle the target profile
+before the first import, which pins it. In a newly reserved folder, the working Plan from `plan init` can
+still have zero Entities. Use plain example text until the records exist. Leave unavailable actions labeled
+as examples and link only to destinations already on the board. Mark the early example as work in progress
+and tell the owner that its actions are simulated. Explain that Data and Access will fill in as you model them.
+
 Build the app's screens in the planning folder's `screens/`. First Draft supplies the shared canvas and device
-controls. Create `screens/board.json` with the named screens in reading order and their shared assets. For example:
+controls. List the current screens in reading order with their shared assets in `screens/board.json`.
+After adding the host's desk, the board might look like this.
 
 ```json
 {
@@ -65,20 +72,36 @@ For records and subjects the screen represents, include their `subject_uuid` val
   For inspection-only originals already inside a planning folder, agree how to exclude them before root
   adoption archives that folder, or use a separate output and carry the selected files there. Preserve originals.
 
-When you can design the screens, initialize a small working Plan in the reserved Project and populate both the
-screens and Data with its examples. For an imported design or a Plan with local theme overrides, publish
-the authored baseline before inviting the owner to edit the blank board. If the owner already saved a browser
+## Publish and inspect
+
+For an imported design or a Plan with local theme overrides, publish the authored baseline before
+inviting the owner to edit the theme. If the owner already saved a browser
 selection, keep a private copy of the authored `web_theme` before publishing. The CLI replaces the local
 override set with that selection on acceptance. Compare both sets, restore the authored choices the owner
 wants to keep, and resolve conflicting values with them. Publish the reconciled Plan and review that revision.
 
-Run `firstdraft_cli screens publish` from the planning folder. The service
-stores the declared screen HTML, styles, images and fonts together with the reviewed Plan. Keep inspection-only
-exports and other private material out of the published board. Give the owner the Project URL and check desktop and mobile together.
+1. **Check the upload.** Read the working Plan, board and declared files. Check references, asset paths,
+   licenses and privacy before sending. Exclude private records, secrets and inspection-only originals.
+   For a layout edit, compare the Plan digest with the last receipt. If the base or a change is unclear,
+   [fetch and compare](#recover-published-sources) first. Preserve unpublished edits. Never send unrelated
+   work just to show a layout change.
+2. **Publish the whole board so far.** Run `firstdraft_cli screens publish` from the planning folder.
+   Send the first useful example with its working Plan before inspecting the layout. Tell the owner where
+   to look on the live Project. On a hold, acknowledge it and pause publications and retries until the owner
+   resumes. Report anything already in flight.
+3. **Inspect that revision.** Keep the Project path from `project.url` and add the returned `review.id`
+   as a query parameter, as in `/projects/<project-id>?review=<review-id>`. For a workshop use
+   `/projects/<project-id>?context=workshop&review=<review-id>`. Use an authorized browser on this pinned
+   review without moving the owner's view. Check desktop and mobile, scrolling to important controls.
+   If hosted inspection is unavailable, check the local files where possible. Say which views or controls
+   you couldn't check. A successful upload alone says nothing about the layout.
+4. **Show meaningful changes.** Group related edits. Republish corrections, new steps and owner changes
+   with the other screens intact. Announce what changed and recheck the affected views. Keep screen order
+   stable during inspection. Let the owner respond to the first example before deciding an open question
+   that changes the rest of the walkthrough.
 
-At the first walkthrough, show **Edit theme** on the current Project’s Screens tab. Colors, fonts and spacing
-update the actual screens as the owner edits. They can also ask you to make a change in chat. Use a pinned
-review URL to show what was published. Its files and theme belong to that revision.
+Show **Edit theme** on the live Project’s Screens tab. A pinned review keeps its published files and theme.
+
 If publication fails, continue the walkthrough locally. Repair the indicated file for rejected input. For sign-in,
 service or storage failures, use the [reported recovery](diagnostics-and-recovery.md#hosted-screen-review-recovery). After an interrupted publication,
 rerun the same command to recover its outcome. If it replays a screenshot publication from an older CLI, publish again
@@ -149,18 +172,21 @@ related projections, and Policies accordingly. A related list need not have its 
 entry points, compositions, and acceptance examples in implementation notes. Keep every rule the Plan can state
 in the Plan. [Retaining implementation requirements](modeling-guide.md#retain-implementation-requirements)
 
-Use the Plan's development examples to populate the walkthrough once they exist. If fixtures and the Plan disagree
-about who picked the winner, reconcile the records and re-render the affected screens. A change to the number of
-allowed picks can alter the ballot, a Validation, the examples, and a user story. A selected web theme and the requested light/dark mode belong in
+Use the Plan's development examples to populate the walkthrough once they exist. For a specific record,
+recheck that its JSON Pointer still resolves to the intended record and field after a reorder. If fixtures and
+the Plan disagree about who picked the winner, reconcile the records and re-render the affected screens.
+A change to the number of allowed picks can alter the ballot, a Validation, the examples, and a user story.
+A selected web theme and the requested light/dark mode belong in
 [Appearance](plan/appearance.md). Screen layout stays in the reviewed HTML and CSS.
 
 Keep the selected screen and stylesheet paths and any unresolved assumptions in `implementation-notes.md`. Identify
 the selected files by a local Git revision when available or a SHA-256 digest per file. Include shared partials
 and assets the design uses. Record the published `review.id`, its Plan digest, and the matching analysis. On a revision,
 work from the current selection, update all affected representations, and present the revised set together.
-For hosted reviews, publish each complete correction with `firstdraft_cli screens publish`, including layout edits.
+Remove work-in-progress labels and keep simulation limits clear. For hosted reviews,
+[publish and inspect](#publish-and-inspect) the complete candidate. Check the whole journey in both layouts.
 After a recovered publication, compare its `review.id` with **Screen revision** in the current Project’s Details.
-Use the Project URL with `?review=<id>` to show that exact layout. A matching Plan digest can belong to several layouts.
+Use the pinned link for the read-back. A matching Plan digest can belong to several layouts.
 If another layout has become current, reconcile the changes before asking for Compile approval.
 Until the service analysis matches a changed Plan, show the review as updating. On resume, recheck the selected
 source and the Plan against what the user last saw. An old agent turn may have the same Plan digest and a different

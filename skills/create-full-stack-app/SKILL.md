@@ -6,8 +6,8 @@ license: "MIT"
 
 # Create a Full-Stack App with First Draft
 
-For a new hosted app with screens, share the Project URL. Design the screens together and publish them with a
-working Foundation Plan. Refine both until the owner is ready to Compile.
+For a new hosted app with screens, share the live Project URL immediately. Publish the first useful Screen
+with a working Foundation Plan before inspecting the layout. Show corrections as you work.
 Develop locally. A Codespace, GitHub repository, and native preview are optional outside the workshop.
 Continue through the first working preview in the same session unless the owner requests less. To resume a
 materialized app's first preview, start at [Hand off the result](#hand-off-the-result).
@@ -171,13 +171,15 @@ Inspect private state only for a named check, such as `api_url` for `start`. For
 
 ## Interview and author incrementally
 
-Follow the [interview](references/interview.md#interview-flow). For a new app with a UI, publish
-[screens](references/screen-review.md) and a working Plan together, using the same examples. Refine both
-in chat. Explain custom work from matching analysis.
+Follow the [interview](references/interview.md#interview-flow) and read [screen review](references/screen-review.md)
+before designing screens. For a new hosted design, show one simulated example as soon as it can inform a choice.
+Inspect it while the owner can see it. Respect requests to pause. Build up the main journeys on the same Project,
+reconcile the screens with the Plan's examples and explain custom work from matching analysis.
 
-Resume existing work in the same planning folder. A Project started with `plan init` can add hosted Screens after
-its first successful Plan push. An empty Plan still needs the opening interview. Honor direct Plan, diagnostic or Compile requests and model a headless app directly. Delegation
-ends questions. Choose the design and include it in the read-back without waiting for design selection.
+Resume in the same folder. Even with an empty Plan, continue from existing Screens or prior answers.
+Start the interview only for new work. A Project begun with `plan init` can add hosted Screens after its first successful
+Plan push. Honor direct Plan, diagnostic or Compile requests. Model headless apps directly. On delegation,
+stop asking and include your design in the read-back.
 [Compile approval](#read-back-and-approve-the-candidate-before-compile) still applies.
 
 State the access boundary precisely: Web pages may be public or use Accounts and Policies, and iPhone and Android
