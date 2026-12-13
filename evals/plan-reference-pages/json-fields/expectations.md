@@ -5,8 +5,7 @@
 - Analysis status is `valid`, and the Compile succeeded.
 - The products migration has a `t.jsonb` column for the specifications (any key) with `null: false`.
 - The products migration has a second `t.jsonb` column for the supplier record (any key) with no `null: false`.
-- `app/models/product.rb` has `validates :<specifications key>, presence: true` and no presence validation for the
-  supplier record column.
+- `app/models/product.rb` rejects `nil` specifications and accepts `{}` and `[]`. The supplier record may be `nil`.
 - `app/models/product.rb` has `attr_readonly :<supplier record key>`.
 - `app/views/products/_new_form.html.erb` has a `form.text_area` for the specifications and one for the supplier
   record.

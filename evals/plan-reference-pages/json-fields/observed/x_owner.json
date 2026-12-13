@@ -1,6 +1,6 @@
 {
-  "analyzer_release": "foundation-plan-rails/application-2026-12-04-email-and-slug-fields",
-  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-04-email-and-slug-fields",
+  "analyzer_release": "foundation-plan-rails/application-2026-12-12-seed-validation",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-12-seed-validation",
   "status": "valid",
   "diagnostics": [],
   "gaps": [
@@ -9,7 +9,7 @@
       "pointer": "/application/entities/0/fields/1",
       "readable_path": "order.shipping_preferences",
       "reason": "The Field is stored as jsonb, but no document structure is validated.",
-      "consequence": "Generated forms edit the document as JSON text, and any well-formed JSON document is accepted; key structure and schema validation remain work after compilation."
+      "consequence": "Generated forms edit the document as JSON text, and any well-formed non-null JSON document is accepted; key structure and schema validation remain work after compilation."
     },
     {
       "code": "foundation_plan.gap.field_kind.partially_generated",

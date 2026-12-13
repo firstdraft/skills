@@ -101,6 +101,19 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-12: Allow empty documents in required JSON Fields
+
+**Compiler, Analysis and Skills — unreleased.**
+
+- Existing apps: check whether empty objects and arrays are valid for each required JSON Field. If they are,
+  replace the Rails presence check with the [generated nil check](skills/create-full-stack-app/references/plan/json-fields.md#generates).
+  Update the model spec to accept `{}` and `[]` and reject `nil`. Restore any missing example records. For seeds
+  that look up a record by a JSON array, [compare the whole array](skills/create-full-stack-app/references/plan/json-fields.md#full-example).
+  Run the seeds twice in a disposable database and check that the same records remain.
+
+An empty object or array satisfies a required JSON Field. Blank input and JSON `null` still fail. Example records
+take objects or arrays directly. Keep any application-specific rules that require particular keys.
+
 ## 2026-12-12: Check sample records before Plan review
 
 **Skills and Analysis — unreleased.**

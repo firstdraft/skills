@@ -1,0 +1,65 @@
+{
+  "analyzer_release": "foundation-plan-rails/application-2026-12-12-seed-validation",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-12-seed-validation",
+  "status": "valid",
+  "diagnostics": [
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/development_data/2",
+      "readable_path": "order.lin"
+    },
+    {
+      "stage": "analysis",
+      "code": "foundation_plan.development_data.seed_omitted",
+      "severity": "warning",
+      "pointer": "/application/development_data/2/fields/1/value",
+      "readable_path": "order.lin"
+    }
+  ],
+  "gaps": [
+    {
+      "code": "foundation_plan.gap.development_data.record.not_generated",
+      "pointer": "/application/development_data/2",
+      "readable_path": "order.lin",
+      "reason": "Required Field order.shipping_preferences has no target-compatible seed value.",
+      "consequence": "The generated development seed omits this record and dependent links."
+    },
+    {
+      "code": "foundation_plan.gap.development_data.field_assignment.not_generated",
+      "pointer": "/application/development_data/2/fields/1/value",
+      "readable_path": "order.lin",
+      "reason": "The assigned value does not fit this json Field.",
+      "consequence": "The generated development seed omits this Field value."
+    },
+    {
+      "code": "foundation_plan.gap.field_kind.partially_generated",
+      "pointer": "/application/entities/0/fields/1",
+      "readable_path": "order.shipping_preferences",
+      "reason": "The Field is stored as jsonb, but no document structure is validated.",
+      "consequence": "Any well-formed non-null JSON document is accepted; key structure and schema validation remain work after compilation."
+    }
+  ],
+  "compile": "succeeded",
+  "readme": [
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`order.lin`",
+      "file": "db/seeds/development.rb"
+    },
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`order.lin`",
+      "file": "db/seeds/development.rb"
+    },
+    {
+      "section": "Behavior to write",
+      "group": "Data",
+      "title": "`order.shipping_preferences`",
+      "file": "app/models/order.rb"
+    }
+  ]
+}
