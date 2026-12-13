@@ -34,7 +34,7 @@ reuse one.
   work. You also write who may see a single Field, which the Plan cannot say.
 
 Sign-in and sign-up pages need no authorization; [Accounts](accounts.md) covers them. Where analysis leaves something
-out, it reports a gap code such as `foundation_plan.gap.policy.not_generated` in the result of `plan push`.
+out, it reports a gap code such as `foundation_plan.gap.policy.not_generated` in the result of `revision status --wait`.
 
 ## Simple example
 
@@ -610,7 +610,7 @@ belongs to another Entity, or in a Plan with no Account Entity
 (`foundation_plan.expression.reference_record_not_reference_data`,
 `foundation_plan.expression.reference_record_not_found`), since a rule may name only a [reference
 data](reference-data.md) record. Each message names the one edit that fixes it, such as the names that exist or the
-operation to rename; make that edit and push again. For two Policies on one operation, give one its own operation, or
+operation to rename; make that edit and recheck the Plan. For two Policies on one operation, give one its own operation, or
 join their conditions with `or` in one Policy.
 
 ## Decisions to raise
@@ -633,7 +633,7 @@ refuses a folder that already holds a compiled app. Code you wrote after Compile
 Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** renaming a Policy's `key` means updating every `authorization` and `matches_policy` that names it
-  in the same push. Changing a rule regenerates its class, its scope, and their specs; nothing in the database
+  in the same Revision. Changing a rule regenerates its class, its scope, and their specs; nothing in the database
   changes.
 - **After Compile:** change a rule and its `relation_scope` together in `app/policies/<entity>_policy.rb`; the policy
   spec fails when they admit different records. To write an `owner` Policy such as "the author, within an hour of

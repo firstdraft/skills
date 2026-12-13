@@ -14,7 +14,7 @@ import {
 } from "./config.mjs";
 import { sha256 } from "./harness.mjs";
 
-// The Plan the journeys push. An analysis binds to its exact bytes, so the default digest follows the fixture.
+// The Plan the journeys publish. An analysis binds to its exact bytes, so the default digest follows the fixture.
 const moviePlanSha256 = sha256(
   readFileSync(
     new URL("../../evals/create-full-stack-app/fixtures/application-intent.foundation-plan.json", import.meta.url),
@@ -24,22 +24,23 @@ const moviePlanSha256 = sha256(
 const startedAt = "2026-08-04T12:00:01.000000Z";
 const completedAt = "2026-08-04T12:00:02.000000Z";
 
-export function acceptedPlanProjection(planSource, graphVersion = 1) {
-  return {
-    project: { id: projectId, graph_version: graphVersion },
-    foundation_plan: {
-      format: foundationPlanFormat,
-      source_sha256: sha256(planSource),
-    },
-    diagnostics: [],
-  };
-}
-
-export function acceptedPlanResponse(planSource, graphVersion = 1) {
+export function publishedRevision(
+  planSource,
+  { hasScreens = false, status = 201, projectIdentifier = projectId } = {},
+) {
   const digest = sha256(planSource);
-  return jsonResponse(acceptedPlanProjection(planSource, graphVersion), 201, {
-    ETag: `"sha256:${digest}"`,
-  });
+  return (input) => {
+    const url = new URL(input);
+    const id = url.pathname.split("/").at(-1);
+    return jsonResponse({
+      project: { id: projectIdentifier, url: `${url.origin}/projects/${projectIdentifier}` },
+      revision: { id, plan_sha256: digest, has_screens: hasScreens },
+      foundation_plan: { source_sha256: digest },
+    }, status, {
+      ETag: `"sha256:${digest}"`,
+      "Content-Encoding": "identity",
+    });
+  };
 }
 
 export function analysisProjection(

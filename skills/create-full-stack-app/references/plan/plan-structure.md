@@ -284,7 +284,7 @@ included, is rejected with a `foundation_plan.link.*_not_found` code at its JSON
 Reference default that names a missing record still passes; see [Reference data](reference-data.md). The message
 names the path, where it is written, and the names that exist there, such as "The only Field of "book" is
 "book.title"": change the path to one of them, or add what it means. Diagnostics locate problems by JSON pointer into
-the file you pushed.
+the submitted file.
 
 ## What analysis reports
 
@@ -298,8 +298,9 @@ the file you pushed.
   preview waits for "Behavior to write" and not for "What you supply"; `SKILL.md` has the order of work. A request
   that is not generated and has no gap is in neither list, so add it to your own; the page for that part says when
   this happens.
-- **Skipped at import:** a part that First Draft does not import generates nothing, and `plan push` warns about
-  it; the status stays `valid`. `foundation_plan.import.unsupported_capability` marks a part this release cannot
+- **Skipped at import:** a part that First Draft does not import generates nothing. `plan check` includes
+  the import warnings. For a valid published Plan, `revision status --wait` lists each skip in the GapSet.
+  `foundation_plan.import.unsupported_capability` marks a part this release cannot
   import, such as a nonempty `delivery`, a sum or average `derivation`, or an Association's `cardinality`; keep a
   real request in the Plan. `foundation_plan.import.skipped_dependent` marks a part skipped because it names a
   skipped part or a name that names nothing; beside a `foundation_plan.link.*_not_found` error, fixing the name
@@ -519,7 +520,7 @@ Plan change reaches that app only when you copy it across.
 - **`name`:** changes `app_name`, the README heading, and, if the first character changes, the icons.
 - **`key`:** changes the module name, the database names in `config/database.yml`, and the Render service name. An
   existing checkout then uses a new, empty development database. Recommend keeping it.
-- **An Entity or Field `key`:** keep its `subject_uuid` and update every path that names it in the same push.
+- **An Entity or Field `key`:** keep its `subject_uuid` and update every path that names it in the same Revision.
   Generated class, table, and route names follow the new key; moving existing rows is a migration you write.
 - **A new part:** mint a new `subject_uuid` with `firstdraft_cli generate uuid --count <n>`; never copy one from an
   example. A UUID used twice anywhere in the Plan is rejected (`foundation_plan.identity.subject_uuid_duplicate`).

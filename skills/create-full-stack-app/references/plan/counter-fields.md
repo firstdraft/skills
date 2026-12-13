@@ -22,7 +22,7 @@ not generated in this release; see [Sums, averages, minimums, and maximums](#sum
   the order of work.
 
 Where analysis leaves something out, it reports a gap code such as
-`foundation_plan.gap.field_kind.partially_generated` in the result of `plan push`.
+`foundation_plan.gap.field_kind.partially_generated` in the result of `revision status --wait`.
 
 ## Simple example
 

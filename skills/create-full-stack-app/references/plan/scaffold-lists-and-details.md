@@ -21,7 +21,7 @@ person's own `/account` page. A list filters with a [Predicate](predicates.md) a
   preview; `SKILL.md` has the order of work.
 
 Where analysis leaves something out, it reports a gap code such as
-`foundation_plan.gap.scaffold.projection.not_generated` in the result of `plan push`.
+`foundation_plan.gap.scaffold.projection.not_generated` in the result of `revision status --wait`.
 
 ## Simple example
 
@@ -375,7 +375,7 @@ Predicate, the Ordering, or the related list.
 
 ## Analysis does not catch
 
-These pass analysis as `valid`. Read the gap list after every push.
+These pass analysis as `valid`. Read the gap list after every publication.
 
 - **A gate naming a Policy of an Entity other than the Account Entity**, such as
   `{"policy": "project.read_own", "record": {"kind": "environment", "name": "current_account"}}` on `index`. The
@@ -431,7 +431,7 @@ Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** routes, controllers, and view folders are named after the Entity's `key` (`project` gives
   `/projects` and `ProjectsController`), so renaming the key renames them. Removing `index` removes the navigation
-  link; remove a `home_index` that names it in the same push, or analysis rejects the Plan.
+  link; remove a `home_index` that names it in the same Revision, or analysis rejects the Plan.
 - **After Compile:** the page size is `PAGE_LIMIT = 24` in the controller and the preview size is `limit: 5` in
   `show`. Labels and titles are in `config/locales/scaffolds.en.yml`. Navigation order is in
   `app/views/shared/_main_navigation.html.erb`. Rows are `app/views/<plural>/_list_item.html.erb` and the details

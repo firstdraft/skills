@@ -41,12 +41,12 @@ is usually the opening turn:
   iPhone and Android projects. Those projects are Hotwire Native shells around the web app that show its pages,
   sign-in included; device features are code added there.
 - **Plan only:** the user will build in another stack, or won't use the generated code. The Foundation Plan and its
-  analysis still help design the data model. Push it as authorized, use the analysis to check the model, and
-  give the model read-back. The user is taking the implementation into their own stack.
+  analysis still help design the data model. When hosted diagnostics are authorized, use `plan check`.
+  Publish a Revision only if requested. Give the model read-back. The user is taking the implementation into their own stack.
 - **Not at all:** First Draft doesn't help with the core, and the core is the app, such as a first-person shooter.
   Say First Draft isn't the right tool and name what is, such as a game engine like Unity, Unreal, or Godot. Say
   First Draft could later build a part it fits, such as accounts, leaderboards, or a website, if the user wants.
-  Do not initialize or push a Plan unless the user asks for that part.
+  Do not initialize or publish a Plan unless the user asks for that part.
 
 Then continue with whichever applies; the interview below covers the First Draft part. Keep the
 [three lists](modeling-guide.md#retain-implementation-requirements) in the notes and the read-back.
@@ -87,17 +87,16 @@ Plan operation, skips the screens, or is modeling a system without screens can g
    [meaning and implementation](#meaning-and-implementation) describes. Hosting is a supplied default:
    the app is set up for Render's free plan with a free Neon database, and a paid option is planned.
 5. **Review one candidate.** Reconcile the full walkthrough with the Plan's records, relationships, access and
-   development examples. Publish the complete set and read its matching analysis and GapSet. Show how its
-   available diagram, data, decisions and access views relate to the chosen screens. Review custom action access
-   in the screens and notes as well. Explain each actual gap in terms of the journey. Keep the user's requested meaning even
-   when the deployed Compiler leaves work to do. Each push replaces the Project's current Plan, so push only
-   the user's candidate. Apply revisions from any view to all affected artifacts before presenting the updated
-   review. See [screen review](screen-review.md) for keeping a design selection and Plan analysis together.
+   development examples. Include [Decisions](modeling-guide.md#publish-decisions) when authorized.
+   Publish the complete candidate and read its matching Analysis and GapSet. Show how the available diagram,
+   data, decisions and access views relate to the chosen screens. Review custom action access in the screens
+   and notes as well. Explain each gap in terms of the journey. Keep the user's requested meaning even when
+   the Compiler leaves work to do. Update every affected artifact before presenting a revised review. See [screen review](screen-review.md) for keeping a design selection and Plan analysis together.
 6. **Read back and Compile on the user's go-ahead.** Walk the [coverage checklist](#coverage-checklist) silently
    and write the [after-Compile checklist](#after-compile-checklist) into the notes. During work that takes more
    than about two minutes, give the user a line of progress. Before every Compile show the
-   Revision and Analysis IDs together from the matching valid `plan status`. Link the
-   [pinned review](screen-review.md#publish-and-inspect) for Screens, the Project for a hosted Plan alone,
+   Revision and Analysis IDs together from the matching valid `revision status`. Link the
+   [pinned review](screen-review.md#publish-and-inspect) for every hosted Revision,
    or the local files for a local-only walkthrough.
    For a planning-only request, give the read-back and stop.
 
@@ -111,16 +110,15 @@ wrong, such as deleting records or widening access. These are the only questions
 
 At the end of a hosted interview, use the published candidate and wait for matching `valid` analysis. Show the
 participant the result and the relevant gaps before they open any provider accounts. Then open Setup for that
-same Plan. In the workshop, use the review ID from `screens publish`:
+same Revision using the publication’s `revision.id`.
 
 ```sh
-firstdraft_cli plan setup --revision <review-id> --workshop
+firstdraft_cli revision setup --revision <revision-id> --workshop
 ```
 
-Use `plan setup --revision <review-id>` for a general screen review and `plan setup` for a general Plan-only
-Project. Setup's `review.id` selects a Screen review. Always take the Compile pair from `plan status`,
-including for Plan-only work. Match `review.plan_sha256` against the Plan digest from that publication
-or push. Share the returned `project.url`. If the list describes a different Plan, reconcile the review before walking it
+Omit `--workshop` outside the workshop. For every Project, including Plan-only work, check that Setup's
+`review.id` and `review.plan_sha256` match the published Revision and its Plan. Take the Compile pair
+from `revision status`. Share the matching `project.url`. Reconcile discrepancies before walking the list
 through. Begin provider setup when the reply reports `"analysis": "valid"`. For a preliminary list or a failed
 read, follow [Project Setup recovery](diagnostics-and-recovery.md#read-project-setup). Honor a local-only request
 and discuss known prerequisites without calling the service.
@@ -130,7 +128,7 @@ steps they can do now. Let them complete account steps at the provider. If the a
 such as an API key or a public booking link, have the owner enter it there when the integration is ready. Keep those
 values out of the requirement metadata. Leave later steps on the Project's list and return when they are needed.
 Keep credentials, private links, and implementation notes out of publication. If the Plan changes, revise it and
-publish it with its screens, or push it for Plan-only work. Show the matching `valid` analysis before
+publish a new Revision with any required Screens. Show the matching `valid` analysis before
 reopening Setup for that Plan.
 Keep delivery integration work in the implementation plan even when Setup lists its provider accounts. Leave
 store release identity and enrollment for the stage the list gives them.

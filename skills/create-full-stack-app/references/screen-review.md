@@ -85,13 +85,14 @@ wants to keep, and resolve conflicting values with them. Publish the reconciled 
    For a layout edit, compare the Plan digest with the last receipt. If the base or a change is unclear,
    [fetch and compare](#recover-published-sources) first. Preserve unpublished edits. Never send unrelated
    work just to show a layout change.
-2. **Publish the whole board so far.** Run `firstdraft_cli screens publish` from the planning folder.
+2. **Publish the whole board so far.** Run `firstdraft_cli revision publish --screens` from the planning folder.
+   Add `--decisions` only to send [authorized reports and highlights](modeling-guide.md#publish-decisions).
    Send the first useful example with its working Plan before inspecting the layout. Tell the owner where
    to look on the live Project. On a hold, acknowledge it and pause publications and retries until the owner
    resumes. Report anything already in flight.
-3. **Inspect that revision.** Keep the Project path from `project.url` and add the returned `review.id`
-   as a query parameter, as in `/projects/<project-id>?review=<review-id>`. For a workshop use
-   `/projects/<project-id>?context=workshop&review=<review-id>`. Use an authorized browser on this pinned
+3. **Inspect that revision.** Keep the Project path from `project.url` and add the returned `revision.id`
+   as a query parameter, as in `/projects/<project-id>?review=<revision-id>`. For a workshop use
+   `/projects/<project-id>?context=workshop&review=<revision-id>`. Use an authorized browser on this pinned
    review without moving the owner's view. Check desktop and mobile, scrolling to important controls.
    If hosted inspection is unavailable, check the local files where possible. Say which views or controls
    you couldn't check. A successful upload alone says nothing about the layout.
@@ -103,41 +104,30 @@ wants to keep, and resolve conflicting values with them. Publish the reconciled 
 Show **Edit theme** on the live Project’s Screens tab. A pinned review keeps its published files and theme.
 
 If publication fails, continue the walkthrough locally. Repair the indicated file for rejected input. For sign-in,
-service or storage failures, use the [reported recovery](diagnostics-and-recovery.md#hosted-screen-review-recovery). After an interrupted publication,
-rerun the same command to recover its outcome. If it replays a screenshot publication from an older CLI, publish again
-with the matching live-screen CLI and service to create a new revision from the declared files.
+service or storage failures, use the [reported recovery](diagnostics-and-recovery.md#hosted-screen-review-recovery). After an interrupted
+publication, [verify the pending request and permission](diagnostics-and-recovery.md#ambiguous-mutations)
+before any replay. Preserve later edits. Compare the named publication with the current Project if
+the CLI cannot replay an older request.
 
 ### Recover published sources
 
-From the original planning folder, fetch the revision you want to compare into a new directory:
+From the original planning folder fetch the selected Revision into an absent directory.
 
 ```sh
-firstdraft_cli screens fetch --review <review-id> --output ../published-review
+firstdraft_cli revision fetch --revision <revision-id> --output ../published-review
 ```
 
-The export contains the accepted `.firstdraft/foundation-plan.json` and the exact HTML, stylesheets, images,
-fonts and other assets sent with that revision. The CLI reconstructs `screens/board.json` from the published
-manifest. Compare its Screen entries and assets by value. The earlier board's JSON formatting was local.
+Check the Project and Revision. The export contains the exact accepted `.firstdraft/foundation-plan.json`,
+the Revision’s Decisions in `.firstdraft/decisions.json` when present and, for a board, the published HTML, stylesheets, images,
+fonts and other assets. Compare the ordered entries and assets in the reconstructed `screens/board.json`
+by value. Compare Decisions as JSON values too. Original formatting was local. Leave working files
+and private receipts intact. The new folder includes its own state and receipt for that Revision.
+It can support a retained download. A fetched copy cannot approve a Compile.
 
-On `screen_review_conflict`, fetch the current review named in the response. Run
-`firstdraft_cli plan migrate` and read `local_base.review_id` for this folder’s Screen base. This includes
-any reconciliation saved since its last publication. Fetch that ID into a second new directory when it differs.
-If the service refuses migration or predates the command, use the folder’s verified receipt for its last
-published Screens. If the base is unknown, preserve the draft and resolve it with the owner.
-The Plan has its own base, which can be newer than the Screens. Use
-[`plan fetch` for the current Head and Plan base](diagnostics-and-recovery.md#concurrent-replacement).
-Compare the snapshots with the working draft, including added or removed assets. Merge in scratch, check
-the saved theme selection, then bring the reconciled files into the original working folder. When publishing,
-use the identities you reconciled:
-
-```sh
-firstdraft_cli screens publish --after <current-review> --head <current-plan-sha256>
-```
-
-If either changed again, fetch and compare again. Use `none` for a missing identity.
-On `screen_review_not_found`, check the origin, Project and
-revision ID. On `screen_review_source_unavailable`, keep the local sources and receipt. A capture-only
-review has no published HTML sources. The author's original files can still establish the base.
+On `screen_review_conflict`, [reconcile the complete Revision](diagnostics-and-recovery.md#concurrent-replacement).
+Check removed files and pending theme changes too. For `screen_review_not_found`, verify the origin,
+Project and Revision ID. For `screen_review_source_unavailable` preserve local sources and receipts.
+A capture-only review has no editable HTML. Recover the original from verified local history if available.
 
 ## Revise in conversation
 
@@ -152,11 +142,15 @@ stylesheet, such as `var(--primary)` and `var(--primary-foreground)` for a butto
 
 The current Project also lets the owner choose a theme before the first screens arrive. If the owner has
 just edited or switched themes in the browser, let them see **Saved for next publish** before publishing.
-The next publish copies that selection to `application.appearance.web_theme.overrides` in the working Plan.
+The next new publication on that Project applies the selection to `application.appearance.web_theme.overrides`
+even with no Screen upload. If the Plan omits the preset, the CLI also uses the Project’s preset.
+This can change the Plan. With an existing board, reconcile it and use
+`--screens` only when authorized. If the board must stay local, pause publication.
 If they then ask for a different theme in chat, first publish their pending selection, make the requested changes
 to that updated Plan, and publish the result. Check the final values in the Plan and the actual screens.
-An interrupted publish retries the saved revision. Publish again to include later choices.
-If the working Plan changed during publication, reconcile the returned `published_web_theme` with that draft and publish the reconciled Plan.
+A permitted retry replays the saved Revision. Publish again to include later choices.
+On a `next_step`, compare the receipt and working inputs. If `published_web_theme` is present,
+reconcile it with the draft before the next authorized publication.
 Share the pinned review URL. It selects a layout. Compile also needs the exact Analysis reviewed with it.
 
 Call out what looks like a standard generated list, detail, or form, and which visible actions will need app
@@ -181,12 +175,12 @@ A selected web theme and the requested light/dark mode belong in
 
 Keep the selected screen and stylesheet paths and any unresolved assumptions in `implementation-notes.md`. Identify
 the selected files by a local Git revision when available or a SHA-256 digest per file. Include shared partials
-and assets the design uses. Record the published `review.id`, its Plan digest and the matching `analysis.id`. On a revision,
+and assets the design uses. Record the published `revision.id`, its Plan digest and the matching `analysis.id`. On a revision,
 work from the current selection, update all affected representations, and present the revised set together.
 Remove work-in-progress labels and keep simulation limits clear. For hosted reviews,
 [publish and inspect](#publish-and-inspect) the complete candidate. Check the whole journey in both layouts.
-Check `plan status --wait` even after a recovered publication. Require `project.revision.has_screens`
-to be true and `project.revision.id` to equal the published `review.id`. Use the pinned link and show
+Check `revision status --revision <id> --wait` even after a recovered publication. Require `project.revision.has_screens`
+to be true and `project.revision.id` to equal the published `revision.id`. Use the pinned link and show
 the Revision and Analysis IDs together in the read-back. A matching Plan digest can belong to several
 layouts, and one layout can have several Analyses. If either ID changes, reconcile and review the new pair.
 Until the service analysis matches a changed Plan, show the review as updating. On resume, recheck the selected

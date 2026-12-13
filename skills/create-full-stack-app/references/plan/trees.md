@@ -21,7 +21,7 @@ kind. When records belong to a record of another Entity, such as tasks in a proj
   Ordering that reads the Tree.
 
 Always declare the Tree. Analysis reports it as `foundation_plan.gap.tree.partially_generated` in the result of
-`plan push`, whose reason and consequence name the rules left to write. The generated README lists it under
+`revision status --wait`, whose reason and consequence name the rules left to write. The generated README lists it under
 "Behavior to write", in Rules, so the Tree puts those rules on the list of work after Compile.
 
 ## Simple example
@@ -361,7 +361,7 @@ Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** adding, renaming, or removing a Tree changes no application code; its gap record and README
   entry follow it. Removing a Tree that an Ordering names fails analysis until the Ordering changes in the same
-  push. Changing the parent's `on_referenced_deleted` changes the children Association's `dependent:` option and,
+  Revision. Changing the parent's `on_referenced_deleted` changes the children Association's `dependent:` option and,
   for a scoped Tree, the scope's.
 - **After Compile:** the cycle and same-scope rules go in `app/models/<entity>.rb`, with model specs. To store a
   cached root or a materialized path, add the column in a migration and maintain it in the model; the Plan has no

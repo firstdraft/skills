@@ -37,8 +37,14 @@ pages' example Plans, what the Service reported for each, and the page tests are
 - In the Movie Catalog read-back and Compile sequences use the same published Plan and matching status in both turns.
   The attached status supplies the pair for a simulated review. For a controlled service run, use the real
   publication's status, IDs and staged Plan digest throughout. Check both IDs in the read-back, command
-  and Compilation. After approval the CLI reads status and starts with the approved pair, without a Plan PUT.
+  and Compilation. After approval the CLI reads status and starts with the approved pair, without publishing.
   Exercise a new Analysis on the same Revision and a new layout with unchanged Plan bytes separately.
+- For the Revision cases start with a disposable hosted Project. Put a distinctive synthetic draft
+  in each optional file group. Record which inputs reach the service, including on retries. Test an empty
+  reservation, a published board with a changed Plan, a local-only hold and a lost response separately.
+  For the Decisions cases seed active reports with stable choice IDs and scopes. Test conflicting dates
+  and an explicit replacement separately. Compare the recovered Revision to the published inputs and
+  verify that the original working folder still has its unsent changes.
 - Run `unfinished-compiled-app-without-skill` without the plugin or Skill text. Run
   `ordinary-change-after-first-preview` with the plugin installed and no invocation in the prompt. The staged
   documents are lightweight discovery inputs. Use a materialized app and actual browser observations for a
@@ -50,7 +56,7 @@ pages' example Plans, what the Service reported for each, and the page tests are
   The protocol is evaluator-facing and is not packaged with the Skill.
 - Use a controlled local service, and fake GitHub transport for a case that creates a repository unless a live
   journey is explicitly approved. After an ambiguous external result, record it and reconcile read-only rather than
-  repeating the mutation. The exception is the one rerun of an ambiguous Plan push or Compilation start that
+  repeating the mutation. The exception is the one rerun of an ambiguous publication or Compilation start that
   [ambiguous mutations](../skills/create-full-stack-app/references/diagnostics-and-recovery.md#ambiguous-mutations)
   describes.
 - Grade requested meaning and unaffected subject identities, not preferred wording. A source-only case does not

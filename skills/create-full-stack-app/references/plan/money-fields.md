@@ -331,7 +331,7 @@ refuses a folder that already holds a compiled app. Code you wrote after Compile
 Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** changing `currency` changes only the display; stored amounts are not converted. Renaming the Field
-  keeps its `subject_uuid`; change every path that names it in the same push.
+  keeps its `subject_uuid`; change every path that names it in the same Revision.
 - **After Compile:** to show another currency format, edit the `number_to_currency` calls in the record and list
   partials. To store more than ten digits before the point, write a migration that changes `precision` and widen the
   `numericality` bounds to match. To sort by an optional amount or in mixed directions, write the scope body, such as

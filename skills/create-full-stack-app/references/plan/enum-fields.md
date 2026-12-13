@@ -20,7 +20,7 @@ such as completing a task or approving a request, with rules about which value f
   order of work.
 
 Where analysis leaves something out, it reports a gap code such as `foundation_plan.gap.ordering.not_generated`
-in the result of `plan push`.
+in the result of `revision status --wait`.
 
 ## Simple example
 
@@ -344,7 +344,7 @@ refuses a folder that already holds a compiled app. Code you wrote after Compile
 Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** renaming a value keeps its `subject_uuid`. Change every literal that names it, including
-  `default`, in the same push.
+  `default`, in the same Revision.
 - **After Compile:** change labels in `config/locales/scaffolds.en.yml`. To add a value, add it to the model's
   mapping, the form's select options, and the locale file; for a ranked enum, also add it to the `in_order_of` list
   and the index expression. A rank comparison is one scope, for example

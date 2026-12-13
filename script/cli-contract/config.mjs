@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 
-export const cliRevision = "a75422d78ce118ced0217615b4c6a213ba358ce2";
+export const cliRevision = "57639fe6047bae475728d6de9ec924bef4544ce9";
 export const cliRuntimeSha256 =
-  "11d24c6d1ee2b830843c0d959db971bcbb5d5bb3cd18d9340ba51b29551e60cb";
+  "d233808703e9fd511ae60bf8d19ad4d7ca07134a66b5f679a665cdbcbad9c79a";
 export const cliPackageName = "@firstdraft.com/cli";
 export const cliPackageVersion = "0.14.0";
 
@@ -32,7 +32,7 @@ export const unrelatedId = "01900000-0000-7000-8000-000000000984";
 export const analysisId = "01900000-0000-7000-8000-000000000991";
 export const staleAnalysisId = "01900000-0000-7000-8000-000000000992";
 export const revisionId = "01900000-0000-7000-8000-000000000995";
-export const compileArgs = ["plan", "compile", "--revision", revisionId, "--analysis", analysisId];
+export const compileArgs = ["compile", "--revision", revisionId, "--analysis", analysisId];
 
 export const storedApiUrl = "http://127.0.0.1:1";
 export const configuredApiUrl = "http://127.0.0.1:2";
@@ -72,16 +72,16 @@ export const packedFileAllowlist = [
   "src/commands/logout.js",
   "src/commands/maintain.js",
   "src/commands/note.js",
+  "src/commands/plan-check.js",
   "src/commands/plan-compile.js",
   "src/commands/plan-fetch.js",
   "src/commands/plan-init.js",
   "src/commands/plan-migrate.js",
-  "src/commands/plan-push.js",
   "src/commands/plan-setup.js",
   "src/commands/plan-status.js",
   "src/commands/report.js",
-  "src/commands/screens-fetch.js",
-  "src/commands/screens.js",
+  "src/commands/revision-fetch.js",
+  "src/commands/revision-publish.js",
   "src/commands/start.js",
   "src/compilation-artifact.js",
   "src/credentials.js",

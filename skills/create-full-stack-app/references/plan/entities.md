@@ -353,7 +353,7 @@ refuses a folder that already holds a compiled app. Code you wrote after Compile
 Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** renaming a key keeps its `subject_uuid`; change every readable path that starts with the old key,
-  and every `targets`, `home_index`, `topics`, and `development_data` entry, in the same push.
+  and every `targets`, `home_index`, `topics`, and `development_data` entry, in the same Revision.
 - **After Compile:** a new Compile writes a fresh set of migrations. A renamed key gives `create_club_members` in
   place of `create_members`, not a rename migration, and adding an Entity earlier in the list renumbers every
   later migration. Migrations assume a fresh database, so once the app holds data, rename tables with your own

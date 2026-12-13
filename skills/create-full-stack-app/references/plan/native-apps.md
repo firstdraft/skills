@@ -20,7 +20,7 @@ the person asks (see [Used elsewhere in the Plan](#used-elsewhere-in-the-plan)).
   Bridge components, signing, and store submission.
 
 Where analysis leaves something out, it reports a gap code such as `foundation_plan.gap.native_client.not_generated`
-in the result of `plan push`.
+in the result of `revision status --wait`.
 
 ## Simple example
 

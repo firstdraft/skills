@@ -20,7 +20,7 @@ other side when a page or rule needs to read the records that point back, such a
   generated. Write the filters before the preview; `SKILL.md` has the order of work.
 
 Where analysis leaves something out, it reports a gap code such as
-`foundation_plan.gap.reference.deletion_not_generated` in the result of `plan push`.
+`foundation_plan.gap.reference.deletion_not_generated` in the result of `revision status --wait`.
 
 ## Simple example
 
@@ -458,7 +458,7 @@ refuses a folder that already holds a compiled app. Code you wrote after Compile
 Plan change reaches that app only when you copy it across.
 
 - **In the Plan:** renaming a Reference's `key` keeps its `subject_uuid`. The column and reader follow the key, so
-  every `<entity>.<key>` path that names it changes too; update those paths in the same push.
+  every `<entity>.<key>` path that names it changes too; update those paths in the same Revision.
 - **After Compile:** the database refuses a delete the Plan did not plan for, so change an outcome on the target
   model's `has_many … dependent:` line and its model spec together. To allow changing an immutable Reference, remove
   `attr_readonly` and add the input to the edit form and `update_<entity>_params`.

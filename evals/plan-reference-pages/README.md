@@ -51,7 +51,7 @@ An observed result is the service's output for the example, described in its
 ```
 
 - `status` is `import_rejected` when import refuses the Plan, or the analysis status: `valid` or `issues_found`.
-- `diagnostics` holds what `plan push` reports (`"stage": "import"`) and then what analysis reports
+- `diagnostics` holds what the Plan importer reports (`"stage": "import"`) and then what analysis reports
   (`"stage": "analysis"`). `pointer` is the JSON Pointer into the Plan, or `null` for a position in malformed JSON.
 - `gaps` holds the GapSet's records in order. `compile` is `succeeded`, or `null` when analysis did not find the Plan
   valid.

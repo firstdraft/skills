@@ -101,6 +101,17 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-12: Review one Revision at a time
+
+**Skills — released in plugin 0.14.0.**
+
+- Existing apps: nothing to do. For a planning folder, update the plugin and keep the existing files.
+
+A [Revision](skills/create-full-stack-app/references/diagnostics-and-recovery.md#publication-and-analysis)
+can include the Plan alone, selected Screens and optional reports of what you decided. You can share one
+link to the exact design. Your agent can also check a Plan privately with First Draft before publishing.
+Local-only work stays on your computer. Compile still requires the Revision and Analysis you reviewed.
+
 ## 2026-12-12: Preserve the limits of delegated choices
 
 **Skills — unreleased.**
