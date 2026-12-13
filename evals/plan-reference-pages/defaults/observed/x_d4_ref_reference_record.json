@@ -1,6 +1,6 @@
 {
-  "analyzer_release": "foundation-plan-rails/application-2026-12-12-seed-warnings",
-  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-12-seed-warnings",
+  "analyzer_release": "foundation-plan-rails/application-2026-12-12-seed-validation",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-12-seed-validation",
   "status": "valid",
   "diagnostics": [
     {

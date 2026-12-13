@@ -1,0 +1,120 @@
+{
+  "format": "firstdraft.foundation-plan/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails/2026-12-04"
+  },
+  "application": {
+    "key": "orders",
+    "name": "Orders",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a26cf4-e82b-75c2-b973-1e3aa32ea475",
+        "key": "order",
+        "name": "Order",
+        "primary_descriptor": {
+          "system_field": "id"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a26cf4-e82b-7d1e-93c9-87fbf2a0f292",
+            "key": "customer_name",
+            "name": "Customer name",
+            "type": "short_text",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a26cf4-e82b-7903-a3c0-719f126479f2",
+            "key": "shipping_preferences",
+            "name": "Shipping preferences",
+            "type": "json",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "development_data": [
+      {
+        "subject_uuid": "01a26cf4-e82b-7d0f-825b-f2aa26789840",
+        "key": "ada",
+        "entity": "order",
+        "fields": [
+          {
+            "field": "order.customer_name",
+            "value": {
+              "kind": "literal",
+              "value": "Ada"
+            }
+          },
+          {
+            "field": "order.shipping_preferences",
+            "value": {
+              "kind": "literal",
+              "value": {}
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a26cf4-e82b-70a0-aa0e-b645edb6ee95",
+        "key": "grace",
+        "entity": "order",
+        "fields": [
+          {
+            "field": "order.customer_name",
+            "value": {
+              "kind": "literal",
+              "value": "Grace"
+            }
+          },
+          {
+            "field": "order.shipping_preferences",
+            "value": {
+              "kind": "literal",
+              "value": []
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a26cf4-e82b-770e-a84a-f09f51620289",
+        "key": "lin",
+        "entity": "order",
+        "fields": [
+          {
+            "field": "order.customer_name",
+            "value": {
+              "kind": "literal",
+              "value": "Lin"
+            }
+          },
+          {
+            "field": "order.shipping_preferences",
+            "value": {
+              "kind": "literal",
+              "value": null
+            }
+          }
+        ]
+      },
+      {
+        "subject_uuid": "01a26cfb-a1cd-78ae-9eca-80d8c2138d54",
+        "key": "unnamed",
+        "entity": "order",
+        "fields": [
+          {
+            "field": "order.shipping_preferences",
+            "value": {
+              "kind": "literal",
+              "value": [
+                {}
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -222,7 +222,7 @@ Every place a Plan names a record writes `{"kind": "reference_record", "record":
 
 | Where | Generates | Does not generate |
 | --- | --- | --- |
-| A [development record](development-data.md)'s `references[]` | `billing = Category.find_by!(code: "billing")` in `db/seeds/development.rb`, then `Task.find_or_create_by!(…, category: billing)` with every value of the record in the lookup. | |
+| A [development record](development-data.md)'s `references[]` | In the [full example](#full-example), `db/seeds/development.rb` finds Billing by its code and uses `category: billing` in the Task lookup. [Development data](development-data.md#used-elsewhere-in-the-plan) explains how a uniqueness rule changes the lookup. | |
 | Another reference record's `references[]` | `topic.category = billing` in `db/seeds.rb`. | A link to a development record: the reference record is left out (`foundation_plan.gap.reference_data.record.not_generated`). |
 | A Reference input in a [Scaffold form](scaffold-forms.md) | A searchable select of every row of the target table. | A way to offer only some rows, such as active ones. |
 | A [Reference](references.md) `default`, such as new tasks starting in General (shape below) | The column, `belongs_to`, a failing spec, and a README entry under "Behavior to write", in Data. | The default (`foundation_plan.gap.reference.default_not_generated`). Until you write it, a record saved without the Reference fails `must exist`. |

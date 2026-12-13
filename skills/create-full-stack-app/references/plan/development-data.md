@@ -12,9 +12,9 @@ carries a known email and password. Use [reference data](reference-data.md) inst
 every environment, such as a fixed list of categories that a form offers. Account settings are on
 [Accounts](accounts.md).
 
-- **First Draft generates:** `db/seeds/development.rb`, one `find_or_create_by!` per record with parents created
-  first; demo Accounts with their passwords; State Machine events fired to reach an authored state; a placeholder
-  file on each required upload (an optional upload stays empty); a README section that lists the demo logins.
+- **First Draft generates** `db/seeds/development.rb` with parents created first, demo Accounts with their
+  passwords, State Machine events to reach an authored state, and a placeholder file on each required upload.
+  An optional upload stays empty. The README lists the demo logins.
 - **You write after Compile:** uploaded files, records for production or a hosted demo, generated bulk data such as
   Faker loops, and every record analysis left out.
 
@@ -71,7 +71,7 @@ rejected.
 | `subject_uuid` | yes | UUIDv7 | | Nothing; identity. |
 | `key` | yes | lower snake case, unique among the records of one Entity | | The Ruby local that holds the record when another record or an event needs it: `launch = Project.find_or_create_by!(…)`. A record nothing points at gets no local. A key that is a Ruby keyword gets a `the_` prefix: `end` becomes `the_end`. Two Entities may share a key. |
 | `entity` | yes | an Entity's `key` | | The model the record is created in. |
-| `fields` | no | one or more Field assignments | none | The attributes of `find_or_create_by!`. An omitted Field is left out of the lookup and gets its default, or stays empty. A State Machine Field is never in the lookup. |
+| `fields` | no | one or more Field assignments | none | The seed finds or creates a record with these values. It compares a [JSON array](json-fields.md#full-example) as a whole. An omitted Field gets its default or stays empty. A State Machine Field is never in the lookup. |
 | `references` | no | one or more Reference assignments | none | `project: launch` in the same call. |
 | `account` | on a record of the Account Entity | `{"identifiers": […], "credentials": […]}` | | `find_or_initialize_by(email:)` and a password; see [Demo Accounts](#demo-accounts). |
 
@@ -120,7 +120,7 @@ in one Entity (`foundation_plan.identity.readable_path_duplicate`), a `record` t
 | `enum` | a value's `key`, `"high"` | a key not in the list |
 | `state_machine` | a state's `key`; see [Used elsewhere](#used-elsewhere-in-the-plan) | a state that no transition, or only a stub, reaches |
 | `time_zone`, `language_code` | `"America/Chicago"`, `"en"` | |
-| `json` | an object or an array with an entry: `{"a": [1, 2]}` → `JSON.parse("{\"a\":[1,2]}")` | a string, number, or boolean; `{}` or `[]` on a required Field |
+| `json` | an object or array, including `{}` or `[]` even when required. `{"a": [1, 2]}` → `JSON.parse("{\"a\":[1,2]}")` | a string, number, or boolean, or `null` on a required Field |
 | `secure_token` | any string; omit it to let `has_secure_token` make one | |
 | `position` | a number; omit it to take the next one | |
 | `counter` | | every value; the counter cache keeps it |

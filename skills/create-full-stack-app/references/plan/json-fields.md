@@ -5,8 +5,8 @@ description: The json Field type: a jsonb document stored, edited, and shown who
 
 # JSON Fields
 
-A `json` Field stores one JSON document in a `jsonb` column. Forms accept any well-formed JSON; example records accept
-an object or an array. The Plan says nothing about the keys inside it: First Draft stores, edits, and shows the
+A `json` Field stores one JSON document in a `jsonb` column. Forms take JSON text. Example records take an object
+or an array. A required Field accepts `{}` and `[]` and rejects `null`. First Draft stores, edits, and shows the
 document as a whole. Use it for a document the app keeps but does not act on, such as a payment gateway's response or
 attributes that differ from record to record. Make any value that a page filters, sorts, checks, or shows in a list
 its own Field of another type, such as `short_text`, `integer`, `decimal`, or `enum` ([Fields](fields.md)): a
@@ -14,16 +14,15 @@ Predicate, an Ordering, a Policy, and a Validation cannot read inside a `json` F
 document, describe the behavior in an `owner` subject instead; see [Not generated](#not-generated).
 Use [Reference data](reference-data.md) or an Entity when people pick from a list of values.
 
-- **First Draft generates:** the `jsonb` column; a model writer that parses JSON text and reports malformed text as
-  an error; presence validation when required; a textarea on forms; the formatted document on list and details
-  pages; example records.
+- **First Draft generates** the `jsonb` column, a model writer that reports malformed JSON, a nil check when
+  required, a textarea on forms, the formatted document on list and details pages, and example records.
 - **You write after Compile:** the checks and queries you describe in `owner` Validations and Predicates, a
   default, and encryption.
 
 Every `json` Field reports `foundation_plan.gap.field_kind.partially_generated` in the result of `plan push`. That
 gap is expected; keep the Field. The generated README lists each `json` Field under "Behavior to write", in
-"Data": forms edit the document as JSON text and accept any well-formed document, and key structure and schema
-validation are not generated.
+"Data". Forms edit the document as JSON text. The model checks syntax and requiredness. You supply any checks on
+keys or structure.
 
 ## Simple example
 
@@ -43,7 +42,7 @@ Mint every `subject_uuid` with `firstdraft_cli generate uuid --count <n>`; never
 t.jsonb "shipping_preferences", null: false
 
 # app/models/order.rb
-validates :shipping_preferences, presence: true
+validate { errors.add(:shipping_preferences, :blank) if self[:shipping_preferences].nil? }
 
 validate { errors.add(:shipping_preferences, :invalid) if @shipping_preferences_unparsable }
 
@@ -57,8 +56,8 @@ end
 ```
 
 The writer parses every String it is given. Assign a Hash or an Array from Ruby code; a String is read as JSON
-text, and text that does not parse makes the record invalid. A blank String becomes nil. A required Field uses
-Rails `presence`, so `{}`, `[]`, and `false` count as missing and the record does not save.
+text, and text that does not parse makes the record invalid. Blank input and JSON `null` become `nil`. A required
+Field rejects `nil`. An empty object, an empty array, and the JSON text `false` all supply a value.
 
 ## Keys
 
@@ -68,7 +67,7 @@ Rails `presence`, so `{}`, `[]`, and `false` count as missing and the record doe
 | `key` | yes | lower snake case, unique in the Entity | | The column and attribute name. |
 | `name` | yes | text | | The form label and page heading for the Field. |
 | `type` | yes | `"json"` | | A `jsonb` column and the parsing writer above. There is no `jsonb` type; analysis rejects it (`foundation_plan.schema.enum`). |
-| `required` | yes | `true`, `false` | | `true`: `null: false`, `validates … presence: true`, a model spec, and `required: true` on the textarea. `false`: a nullable column, a spec that allows nil, and the app's missing-value text ("Not set") on pages. |
+| `required` | yes | `true`, `false` | | `true` gives `null: false`, a nil check, model specs, and `required: true` on the textarea. `false` gives a nullable column, a spec that allows nil, and the app's missing-value text ("Not set") on pages. |
 | `notes` | no | text | none | Nothing; shown to people reviewing the Plan. Describe the document's expected shape here. |
 | `immutable` | no | `true`, `false` | `false` | `attr_readonly :<field>`. List it in `create.inputs` only. Analysis accepts it in `update.inputs` but leaves it off the Edit form (`foundation_plan.gap.scaffold.input.not_generated`). Once a record is saved, assigning the Field raises `ActiveRecord::ReadonlyAttributeError`, even when it is nil. |
 | `redact_from_logs` | no | `true`, `false` | `false` | `self.filter_attributes += [:<field>]`. Rails then hides the value in `inspect` and adds `<model>.<field>` to the filtered request parameters. |
@@ -145,7 +144,7 @@ self.filter_attributes += [:gateway_response]
 attr_readonly :gateway_response
 
 validates :customer_name, presence: true
-validates :shipping_preferences, presence: true
+validate { errors.add(:shipping_preferences, :blank) if self[:shipping_preferences].nil? }
 # … then the parsing writer and its validate block, once per json Field
 
 # app/controllers/orders_controller.rb
@@ -171,11 +170,13 @@ end
 ```ruby
 # db/seeds/development.rb
 Order.find_or_create_by!(customer_name: "Ada Lovelace", shipping_preferences: JSON.parse("{\"carrier\":\"ups\",\"signature\":true}"), gateway_response: JSON.parse("{\"id\":\"ch_123\",\"status\":\"succeeded\"}"))
-Order.find_or_create_by!(customer_name: "Grace Hopper", shipping_preferences: JSON.parse("[{\"carrier\":\"dhl\"},{\"carrier\":\"fedex\"}]"))
+Order.where(Order.arel_table[:shipping_preferences].eq(JSON.parse("[{\"carrier\":\"dhl\"},{\"carrier\":\"fedex\"}]"))).find_or_create_by!(customer_name: "Grace Hopper")
 ```
 
-When a form is submitted with text that does not parse, the form shows it again with the error "is invalid". Specs:
-the model spec checks presence (or allows nil), and request and system specs submit `{"note" => "sample"}.to_json`.
+The seed compares the whole array so running it again finds the same order. If arrays make up the entire lookup,
+the scope calls `first_or_create!`. A form submitted with malformed text shows it again with the error "is invalid".
+The model specs reject `nil` and accept `{}` and `[]` for a required Field. An optional Field's spec allows `nil`.
+Request and system specs submit `{"note" => "sample"}.to_json`.
 No spec covers malformed text, `attr_readonly`, or the log filter. A `jsonb` column does not keep key order or
 whitespace; keep the original bytes in a `long_text` Field if they matter.
 
@@ -185,7 +186,7 @@ whitespace; keep the original bytes in a `long_text` Field if they matter.
 | --- | --- | --- |
 | Form input, in [Scaffold forms](scaffold-forms.md) | A 6-row textarea that shows the document formatted, as above. | A structured editor. |
 | Page column, in [Scaffold lists and details](scaffold-lists-and-details.md) | `JSON.pretty_generate` of the whole document, on list pages as on details pages. Leave the Field out of `index.projection` unless the document is short. | One value from inside the document. |
-| [Development data](development-data.md) | A non-empty object or array, nested to any depth: `JSON.parse("…")` in `db/seeds/development.rb`. On an optional Field, `{}`, `[]`, and `null` also seed. | A string, number, or Boolean literal, JSON text in a string, or `{}` or `[]` on a required Field: the record is dropped (`foundation_plan.gap.development_data.record.not_generated` and `….field_assignment.not_generated`). A record that omits a required `json` Field is dropped too. |
+| [Development data](development-data.md) | Objects and arrays, including `{}` and `[]`, become `JSON.parse("…")` in `db/seeds/development.rb`. An optional Field also accepts `null`. | A string (even JSON text), number, or Boolean loses the assignment (`foundation_plan.gap.development_data.field_assignment.not_generated`). A missing, `null`, or unusable value on a required Field drops the record (`foundation_plan.gap.development_data.record.not_generated`). |
 | [Reference data](reference-data.md), records the app needs in every environment (example records are Development data) | `<record>.<field> = JSON.parse("…")` inside the record's `find_or_create_by!` block in `db/seeds.rb`. | |
 | [Predicate](predicates.md) reading the Field, with `equals`, `not_equals`, `in`, `contains`, or `is_null` | | Analysis rejects it (`foundation_plan.expression.field_not_queryable`, an error). Write an `owner` Predicate instead; see [Not generated](#not-generated). |
 | [Validation](validations.md) `when` reading the Field | | Analysis rejects it (`foundation_plan.expression.field_not_queryable`). Write an `owner` Validation instead. |
@@ -198,7 +199,7 @@ whitespace; keep the original bytes in a `long_text` Field if they matter.
 
 ## Not generated
 
-- **Checks on the document's shape,** such as "must have a `weight` key". Any well-formed JSON is accepted
+- **Checks on the document's shape,** such as "must have a `weight` key". Even an empty object passes
   (`foundation_plan.gap.field_kind.partially_generated`). Write the check as an `owner` Validation on the Field
   ([Validations](validations.md)). The model gets `validate :<key>` and an empty private method, the README lists
   it under "Behavior to write", in "Rules", and the model spec has a placeholder example that fails until you replace it. Or
@@ -254,7 +255,7 @@ The README lists both under "Behavior to write" with their descriptions: `ships_
 These pass analysis as `valid`:
 
 - **A required `json` Field that `create.inputs` does not list.** The New page and its Create action are generated,
-  but every save fails presence validation (`foundation_plan.gap.scaffold.route.partially_generated`). A default
+  but every save fails the nil check (`foundation_plan.gap.scaffold.route.partially_generated`). A default
   cannot fill it. List the Field in `create.inputs`, or write the code that fills it before the preview.
 - **A required `json` Field on the Account Entity.** Sign-up fails until you write what fills it; see the table
   above.
@@ -262,15 +263,15 @@ These pass analysis as `valid`:
   an `owner` Policy instead ([Policies](policies.md)).
 - **An Ordering, a uniqueness Validation, or a `primary_descriptor` on a `json` Field.** Each is a stub or a
   fallback, listed above.
-- **An example record whose value is a string, number, Boolean, or empty document on a required Field.** The record
-  is dropped.
+- **A missing or unusable example value on a required Field.** Analysis warns with
+  `foundation_plan.development_data.seed_omitted`. Supply the intended object or array and check the record again.
 
 ## Decisions to raise
 
 - **Ask:** which values inside the document the app will filter, sort, check, or show in a list. Recommend a Field
   for each of those, and a `json` Field only for the rest.
 - **Ask:** whether every record has the document from the start. Recommend `required: false` when some records
-  arrive without one, since `{}` and `[]` do not satisfy a required Field.
+  arrive without one. Use `{}` or `[]` when the document exists and starts empty.
 - **Tell:** the form is a plain textarea for JSON text; a structured editor is written after Compile, and shape
   checks are `owner` Validations you write before the preview. Set `immutable` without asking when the person says the document is a record of what was received, and
   tell them a record saved without the document can never be given one.
