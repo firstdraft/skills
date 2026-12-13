@@ -10,6 +10,7 @@ import {
   compilerRelease,
   foundationPlanFormat,
   projectId,
+  revisionId,
 } from "./config.mjs";
 import { sha256 } from "./harness.mjs";
 
@@ -46,6 +47,7 @@ export function analysisProjection(
   {
     graphVersion = 1,
     identifier = analysisId,
+    revision = { id: revisionId, has_screens: false },
     headSourceSha256 = moviePlanSha256,
     gaps = [],
   } = {},
@@ -56,7 +58,7 @@ export function analysisProjection(
       ? gapSetDocument({ graphVersion, headSourceSha256, gaps })
       : null;
   return {
-    project: { id: projectId, graph_version: graphVersion },
+    project: { id: projectId, graph_version: graphVersion, revision },
     analysis: {
       id: identifier,
       graph_version: graphVersion,
@@ -124,6 +126,7 @@ export function compilationProjection(
     project: { id: projectIdentifier, graph_version: graphVersion },
     compilation: {
       id: compilationId,
+      revision_id: revisionId,
       analysis_run_id: analysisRunId,
       graph_version: graphVersion,
       head_source_sha256: retainedHead,

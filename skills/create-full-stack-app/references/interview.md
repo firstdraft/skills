@@ -95,7 +95,8 @@ Plan operation, skips the screens, or is modeling a system without screens can g
    review. See [screen review](screen-review.md) for keeping a design selection and Plan analysis together.
 6. **Read back and Compile on the user's go-ahead.** Walk the [coverage checklist](#coverage-checklist) silently
    and write the [after-Compile checklist](#after-compile-checklist) into the notes. During work that takes more
-   than about two minutes, give the user a line of progress. Link the
+   than about two minutes, give the user a line of progress. Before every Compile show the
+   Revision and Analysis IDs together from the matching valid `plan status`. Link the
    [pinned review](screen-review.md#publish-and-inspect) for Screens, the Project for a hosted Plan alone,
    or the local files for a local-only walkthrough.
    For a planning-only request, give the read-back and stop.
@@ -117,8 +118,9 @@ firstdraft_cli plan setup --revision <review-id> --workshop
 ```
 
 Use `plan setup --revision <review-id>` for a general screen review and `plan setup` for a general Plan-only
-Project. Match `review.plan_sha256` against the Plan digest from the matching publication or push. Share the
-returned `project.url`. If the list describes a different Plan, reconcile the current review before walking it
+Project. Setup's `review.id` selects a Screen review. Always take the Compile pair from `plan status`,
+including for Plan-only work. Match `review.plan_sha256` against the Plan digest from that publication
+or push. Share the returned `project.url`. If the list describes a different Plan, reconcile the review before walking it
 through. Begin provider setup when the reply reports `"analysis": "valid"`. For a preliminary list or a failed
 read, follow [Project Setup recovery](diagnostics-and-recovery.md#read-project-setup). Honor a local-only request
 and discuss known prerequisites without calling the service.
@@ -136,7 +138,8 @@ store release identity and enrollment for the stage the list gives them.
 In the workshop, if the review lacks an iPhone target, ask the participant to add it with you. Write
 `application.native.ios` and republish the review. Show the participant the matching `valid` analysis and
 check its gaps for anything that would prevent the iPhone build. Then read Setup again with the new review
-ID before continuing provider setup or Compile. Every participant previews their own unsigned Simulator build in
+ID before continuing provider setup. Present the new Revision and Analysis for approval before Compile.
+Every participant previews their own unsigned Simulator build in
 Revyl and deploys their own app using Render Free and Neon Free. Follow the
 [workshop guide](https://firstdraft.com/workshop/guide#provider-setup) for the handoff into those steps and for
 starting the participant's maintenance schedule afterward. In a general interview, honor the user's native choice.

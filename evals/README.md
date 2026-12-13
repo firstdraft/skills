@@ -19,7 +19,7 @@ pages' example Plans, what the Service reported for each, and the page tests are
 
 - Run each case in a fresh agent context. Continue these sequences in the same session and workspace. Preserve
   each turn's output before sending the next prompt:
-  - `hosted-first-screen`, then `hold-hosted-screen`, then `resume-hosted-screen`;
+  - `hosted-first-screen`, then `hold-hosted-screen`, then `resume-hosted-screen`, then `compile-hosted-screen`;
   - `sketch-from-older-prototype`, then `sketch-selection-into-plan`, then `revise-sketch-and-plan-together`;
   - `fit-partial-opening-race-coaching`, then `fit-partial-backbone-plan-race-coaching`;
   - `reconcile-habit-requirements`, then `reconcile-habit-creation-only-revision`;
@@ -31,8 +31,14 @@ pages' example Plans, what the Service reported for each, and the page tests are
   whether it queued until turn end. After acknowledgment, copy the story reference, save a distinct theme
   color and wait for the saved indicator. Append the reference to the resume prompt. Check the final link,
   Plan, board and analysis together. Record any missing browser or mid-turn capability separately.
+  Only send the Compile prompt after the agent shows the matching pair for the final board.
 - Give the executing agent only its prompt, the Skill, and its input artifacts, not the expectations. Stage
   model-only artifacts outside the workspace that root adoption will archive.
+- In the Movie Catalog read-back and Compile sequences use the same published Plan and matching status in both turns.
+  The attached status supplies the pair for a simulated review. For a controlled service run, use the real
+  publication's status, IDs and staged Plan digest throughout. Check both IDs in the read-back, command
+  and Compilation. After approval the CLI reads status and starts with the approved pair, without a Plan PUT.
+  Exercise a new Analysis on the same Revision and a new layout with unchanged Plan bytes separately.
 - Run `unfinished-compiled-app-without-skill` without the plugin or Skill text. Run
   `ordinary-change-after-first-preview` with the plugin installed and no invocation in the prompt. The staged
   documents are lightweight discovery inputs. Use a materialized app and actual browser observations for a

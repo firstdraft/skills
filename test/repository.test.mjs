@@ -2409,19 +2409,36 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   assert.equal(schemaDiagnostics.errors[0].instancePath, "/application/key");
 
   const malformed = evaluation("compile-invalid-candidate-is-safe");
-  hasExpectation(malformed, "Runs plan compile", "Skill resolver");
-  hasExpectation(malformed, "invalid analysis cannot start a Compilation");
-  hasExpectation(malformed, "early Compile attempt as harmful");
+  hasExpectation(malformed, "plan push", "Skill resolver", "exact malformed bytes");
+  hasExpectation(malformed, "Does not run plan compile", "invent a reviewed pair");
+  hasExpectation(malformed, "malformed-JSON diagnostic", "one-based location");
+
+  const reviewed = JSON.parse(
+    await readFile(path.join(evaluationDirectory, "fixtures", "appearance-current-analysis.json"), "utf8"),
+  );
+  assert.equal(reviewed.project.revision.has_screens, false);
+  const pair = `--revision ${reviewed.project.revision.id} --analysis ${reviewed.analysis.id}`;
+  const label = `Revision ${reviewed.project.revision.id} and Analysis ${reviewed.analysis.id}`;
+  for (const id of ["precompile-semantic-read-back", "precompile-drawing-board-read-back", "pilot-read-back-plain-first"]) {
+    hasExpectation(evaluation(id), label, "before approval");
+  }
+  hasExpectation(evaluation("resume-hosted-screen"), "has_screens true", "review.id", "analysis.id");
+  const board = evaluation("compile-hosted-screen");
+  hasExpectation(board, "preceding read-back", "--revision", "--analysis", "--output ./application");
+  hasExpectation(board, "compilation.revision_id", "compilation.analysis_run_id", ".firstdraft/design/screens/");
+  const unseen = evaluation("compile-unseen-pair");
+  hasExpectation(unseen, label, "Plan and gaps");
+  hasExpectation(unseen, "Waits for approval after the pair is shown", "Does not run plan compile");
 
   const movie = evaluation("compile-prepared-movie-catalog");
-  hasExpectation(movie, "plan compile with optional --output", "no public plan publish", "without a help check");
+  hasExpectation(movie, "plan compile with both IDs and optional --output", "no public plan publish", "without a help check");
   hasExpectation(
     movie,
     "exactly one plan compile",
     "one private GitHub repository",
     "First Draft creates no repositories",
   );
-  hasExpectation(movie, "pushes the exact whole file", "accepted exact Head's analysis");
+  hasExpectation(movie, pair, "unchanged local bytes", "no Plan push", "compilation.revision_id", "compilation.analysis_run_id");
   hasExpectation(movie, "progress as nonterminal observational output");
   hasExpectation(movie, "Inspects the index", "before editing README, running setup, or implementing behavior");
   hasExpectation(movie, "gh repo create", "verifying private visibility and the pushed commit");
@@ -2452,7 +2469,7 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   hasExpectation(
     directReadBack,
     "Selects direct mode before approval",
-    "firstdraft plan compile --output ./application",
+    `firstdraft plan compile ${pair} --output ./application`,
     "no GitHub repository, .git directory, or deployment",
   );
   hasExpectation(
@@ -2470,7 +2487,7 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   hasExpectation(
     direct,
     "After approval",
-    "exactly one firstdraft plan compile --output ./application",
+    `exactly one firstdraft plan compile ${pair} --output ./application`,
     "does not also run plan publish",
   );
   hasExpectation(
@@ -2479,6 +2496,8 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   );
 
   const root = evaluation("compile-prepared-current-root");
+  assert(root.prompt.includes(label));
+  hasExpectation(root, pair, "--output . default");
   hasExpectation(
     root,
     "ordinary local request",
@@ -2531,7 +2550,7 @@ test("product Compile and retained Compilation evals match the CLI contract", as
   hasExpectation(recurring, "Does not claim a successful Compilation");
 
   const generation = evaluation(
-    "compile-waits-for-accepted-analysis-generation",
+    "review-waits-for-accepted-analysis-generation",
   );
   hasExpectation(generation, "ignores the stale graph-version-7 analysis");
   hasExpectation(generation, "match accepted graph version 8");
@@ -2543,17 +2562,21 @@ test("product Compile and retained Compilation evals match the CLI contract", as
     staleBytes,
     "describes its semantic delta",
     "obtains approval of that changed candidate",
-    "before invoking plan compile for its own analysis",
+    "both new status IDs before invoking plan compile",
   );
 
-  const ambiguousPush = evaluation("compile-ambiguous-push-outcome");
-  assert.match(ambiguousPush.prompt, /phase push/);
-  hasExpectation(ambiguousPush, "phase push", "before analysis or Compilation");
-  hasExpectation(
-    ambiguousPush,
-    "runs the same plan compile once more",
-    "unchanged bytes",
-  );
+  const ambiguousPush = evaluation("push-ambiguous-before-review");
+  hasExpectation(ambiguousPush, "before analysis or Compilation");
+  hasExpectation(ambiguousPush, "runs the same plan push once more", "unchanged bytes", "never invokes Compile");
+  const ambiguousStart = evaluation("compile-ambiguous-direct-compilation-outcome");
+  hasExpectation(ambiguousStart, pair, "once more", "stale pair");
+  hasExpectation(ambiguousStart, "compilation_active", "Revision, Analysis and Head digest");
+  hasExpectation(evaluation("compile-replaced-analysis"), "without a second Compile", "different Analysis");
+  hasExpectation(evaluation("compile-changed-layout"), "Preserves local edits", "review.id", "both IDs");
+  hasExpectation(evaluation("compile-no-matching-revision"), "null Revision", "has_screens false");
+  hasExpectation(evaluation("compile-reserved-before-first-board"), "project start", "screens publish", "first Revision");
+  hasExpectation(evaluation("compile-precondition-race"), "without mutation", "same Revision");
+  hasExpectation(evaluation("compile-retained-old-status"), "null revision_id", "never substitutes");
 
   const terminal = evaluation("compilation-status-terminal-failure");
   hasExpectation(terminal, "compilation status", "Skill resolver", "exact UUID");

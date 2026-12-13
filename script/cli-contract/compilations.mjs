@@ -141,6 +141,7 @@ async function verifyHistoricalDownload(context, cwd) {
   const succeeded = compilationProjection("succeeded", {
     headSourceSha256: retainedHead,
     artifact,
+    changes: { revision_id: null },
   });
   const output = path.join(cwd, "movie-catalog");
   const calls = [];
@@ -169,6 +170,7 @@ async function verifyHistoricalDownload(context, cwd) {
     "class Movie < ApplicationRecord\nend\n",
   );
   const body = JSON.parse(result.stdout);
+  assert.equal(body.compilation.revision_id, null);
   assert.equal(body.compilation.head_source_sha256, retainedHead);
   assert.deepEqual(body.output, {
     path: output,

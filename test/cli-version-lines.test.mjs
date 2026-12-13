@@ -62,9 +62,9 @@ test("an error envelope follows at most one version line, after any progress", (
   const envelope = `${JSON.stringify({ error: "plan_not_valid", detail: "Analysis did not reach valid." })}\n`;
   const execution = (stderr) => ({ status: 1, stdout: "", stderr });
 
-  assertErrorEnvelope(execution(`First Draft: Analyzing Foundation Plan...\n${update}\n${envelope}`), "plan_not_valid");
+  assertErrorEnvelope(execution(`First Draft: Checking the approved Revision and Analysis...\n${update}\n${envelope}`), "plan_not_valid");
   assert.throws(() => assertErrorEnvelope(execution(`${update}\n${update}\n${envelope}`), "plan_not_valid"));
   assert.throws(() =>
-    assertErrorEnvelope(execution(`${update}\nFirst Draft: Analyzing Foundation Plan...\n${envelope}`), "plan_not_valid"),
+    assertErrorEnvelope(execution(`${update}\nFirst Draft: Checking the approved Revision and Analysis...\n${envelope}`), "plan_not_valid"),
   );
 });
