@@ -46,9 +46,10 @@ column. A counter or secure token listed as a form input gets no control and a
 ## Interview toward one coherent candidate
 
 Follow the [interview flow](interview.md#interview-flow) for the order of questions. Treat the interview as an
-incremental design conversation. Design the principal screens first. For hosted review, publish them with a small
-working Plan. As answers arrive, submit both together with `screens publish`. Use `plan push` for Plan-only work. Prioritize
-answers that change the graph, access model, or requested clients.
+incremental design conversation. A new hosted review can start with one useful Screen and a working Plan
+with no Entities. As answers arrive, model the records, align the examples and publish the complete board
+with that Plan using `screens publish`. Use `plan push` for Plan-only work. Prioritize answers that change the
+graph, access model, or requested clients.
 
 When modeling a collection, distinguish one uniquely identified object, a quantity of interchangeable goods, and a
 mixed product that needs both meanings. Uniquely identified objects are records of their own Entity, such as a Unit

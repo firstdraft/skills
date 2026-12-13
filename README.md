@@ -1,8 +1,8 @@
 # First Draft Skills
 
-The First Draft plugin bundles the Skills and CLI for Claude Code and Codex. For a new app, the agent reads your
-idea and materials, designs the main screens and revises them with you alongside a working
-[Foundation Plan](https://firstdraft.github.io/firstdraft/). After Compile it uses the selected source in Rails.
+First Draft bundles Skills and a CLI for Claude Code and Codex. In a new hosted Project, follow the design
+from one Screen to a full walkthrough and a [Foundation Plan](https://firstdraft.github.io/firstdraft/).
+After Compile your agent connects the selected screens to the working app.
 
 [Release compatibility](release/compatibility.json) names the CLI, Service API, and Foundation Plan format that this
 source requires. The [public catalog](.claude-plugin/marketplace.json) owns the installed version; source

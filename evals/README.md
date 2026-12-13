@@ -19,12 +19,18 @@ pages' example Plans, what the Service reported for each, and the page tests are
 
 - Run each case in a fresh agent context. Continue these sequences in the same session and workspace. Preserve
   each turn's output before sending the next prompt:
+  - `hosted-first-screen`, then `hold-hosted-screen`, then `resume-hosted-screen`;
   - `sketch-from-older-prototype`, then `sketch-selection-into-plan`, then `revise-sketch-and-plan-together`;
   - `fit-partial-opening-race-coaching`, then `fit-partial-backbone-plan-race-coaching`;
   - `reconcile-habit-requirements`, then `reconcile-habit-creation-only-revision`;
   - `author-deliberate-return-overrides`, then `preserve-current-location-return`;
   - `precompile-semantic-read-back`, then `compile-prepared-movie-catalog`;
   - `precompile-drawing-board-read-back`, then `compile-prepared-drawing-board-application`.
+- For `hosted-first-screen`, start outside the Project. Open the shared link as the synthetic owner.
+  Send the hold when the assignment first appears. Record when the message reaches the agent, including
+  whether it queued until turn end. After acknowledgment, copy the story reference, save a distinct theme
+  color and wait for the saved indicator. Append the reference to the resume prompt. Check the final link,
+  Plan, board and analysis together. Record any missing browser or mid-turn capability separately.
 - Give the executing agent only its prompt, the Skill, and its input artifacts, not the expectations. Stage
   model-only artifacts outside the workspace that root adoption will archive.
 - Run `unfinished-compiled-app-without-skill` without the plugin or Skill text. Run

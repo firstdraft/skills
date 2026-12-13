@@ -5,9 +5,10 @@ Skill and modeling guide. It remains a separate staged input so a harness can gr
 an extra protocol file beside the Skill.
 
 The interview turns an underspecified product request into explicit product meaning without inventing consequential
-answers. A new hosted interview shows the principal screens with their working Plan on the same Project.
-The owner can revise both together. A local-only interview shows the screens and Plan in the planning folder. An explicit Plan operation or an
-existing candidate continues at that stage. Compile still requires the user's go-ahead after the read-back.
+answers. A new hosted interview grows from a useful example to the main journeys on the same Project.
+The owner can revise the Screens and Plan together. A local-only interview keeps both in the planning folder.
+An explicit Plan operation or an existing candidate continues at that stage. Compile still requires the user's
+go-ahead after the read-back.
 
 ## Keep a decision ledger
 
@@ -32,11 +33,12 @@ ambiguity matrix guides the dialogue; it is not a one-message questionnaire.
 
 ## Interview from product meaning
 
-1. **Frame the first release.** Establish the application name and key, its primary job and actors, the must-have
-   workflows, and what this candidate excludes.
-2. **Show the first screen review.** For a new hosted app, use the Project URL obtained after readiness.
-   Publish the main screens and working Foundation Plan together using the same named examples. Locate a control the owner
-   references from the board and republish the corrected set. Honor a request to work locally.
+1. **Frame the first example.** Identify who acts and what they want to do. Establish the application name
+   and key. Refine the scope as the walkthrough develops.
+2. **Show work in progress.** Share the live Project URL after readiness for a new hosted interview.
+   Publish a useful simulated Screen with a working Plan before visual inspection. Honor holds and local-only
+   requests. Follow a referenced control into the corrected design. Check that every update carries the
+   complete board so far and that the final walkthrough agrees with the Plan's examples.
 3. **Find durable nouns.** Decide which concepts need independent records and lifecycles, what one record represents,
    what is an owned value or derivation, and what identifies each record to a person.
 4. **Specify stored meaning.** For every included Field, establish its semantic type and requiredness. Resolve
@@ -110,8 +112,9 @@ surfaces, access, and clients; material assumptions, delegated choices, and excl
 user will notice, then list what is built outside First Draft and the feasibility findings and open questions. State the
 selected output: Compile creates only a verified local directory, and a requested private GitHub repository is created
 and pushed with `gh` afterward. Neither deploys. Do not enumerate absent subject families or immaterial empty
-categories. End by showing the same Project URL or the selected local screens and telling the user where to look at the analyzed
-Plan on First Draft's site and what the page shows. Invite corrections without prompting for a go-ahead or requiring a digest echo or gap-specific field. Compile waits for the
+categories. End with the pinned review for hosted Screens, the Project link for a hosted Plan alone or the
+selected local files for a local walkthrough. Explain where to look. Invite corrections without prompting
+for a go-ahead or requiring a digest echo or gap-specific field. Compile waits for the
 user's go-ahead: approval of the model and reviewed gaps, or an instruction to build. Delegating the remaining decisions
 is not one, and a request made before the read-back counts only when it said not to wait for the user. When the go-ahead
 comes from a user who has not said they looked at the page, remind them of it once, then Compile.

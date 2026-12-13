@@ -66,17 +66,18 @@ Plan operation, skips the screens, or is modeling a system without screens can g
    no materials, ask the user to describe the idea, or use the description already given. Restate the goal and
    propose a name. Ask at most two opening questions.
    [Learn from the materials](modeling-guide.md#learn-from-examples-and-artifacts).
-2. **Learn enough to design screens for the whole app.** Find who uses it, what each person is trying to do, where
-   they start, what changes after an action, and what they still do outside the tools they brought. Ask one
-   consequential question per turn. For a watch-party ballot, a host still taking picks on paper might tell you that
-   late guests should be able to pick unannounced awards. Raise access or data-loss choices as soon as a journey makes
-   them concrete. Use [ask, tell, or decide](#ask-tell-or-decide).
-3. **Publish the first review.** Follow [screen review](screen-review.md). Design the principal screens and
-   author a working Plan with the records, relationships and access choices that explain them. Use its examples
-   to populate the screens. Rebuild an imported design with the components intended for the app. Publish once
-   and invite the user to point at a screen or element in their Project. They can paste the reference into chat.
-   On the first walkthrough, distinguish likely standard record pages from work you expect to write, such as a
-   host's announcement or correction button. Qualify this estimate until the actual Plan analysis is available.
+2. **Find one choice worth showing.** Who acts, what do they need to do, and what still happens outside the
+   tools they brought? Follow [screen review](screen-review.md). For a new hosted design, publish the first
+   useful Screen with a small working Plan before visual inspection. A host still taking picks on paper might
+   recognize a late guest's ballot with one award closed and another open. Tell the owner what is simulated
+   and where to look. They can paste a Screen or element reference into chat while you work.
+3. **Grow the walkthrough together.** Inspect the published example and show corrections on the same Project.
+   Ask the first consequential question while the choice is visible. “Can late guests still pick the remaining
+   awards?” Wait if the answer matters to the next step. Otherwise keep working without requiring a response
+   to each update. Honor a request to hold the view until the owner resumes. Ask one decision at a time using
+   [ask, tell, or decide](#ask-tell-or-decide). Raise access or data-loss choices as soon as they matter.
+   Follow the same examples through the main journeys, including what changes for the next person. Distinguish
+   likely standard pages from custom work, such as announcing a winner, pending matching analysis.
 4. **Refine the Plan.** Once the reviewed screens and remaining assumptions are clear, model what they
    imply. Choose routes and projections from what each person sees and does. Ask about expensive choices the
    screens leave open, including [access](#access), deletion, and requested clients. For a transition such as
@@ -85,7 +86,8 @@ Plan operation, skips the screens, or is modeling a system without screens can g
    owner prerequisite the Plan cannot already account for. Make implementation choices as
    [meaning and implementation](#meaning-and-implementation) describes. Hosting is a supplied default:
    the app is set up for Render's free plan with a free Neon database, and a paid option is planned.
-5. **Review one candidate.** Publish the revised screens and Plan and read their matching analysis and GapSet. Show how its
+5. **Review one candidate.** Reconcile the full walkthrough with the Plan's records, relationships, access and
+   development examples. Publish the complete set and read its matching analysis and GapSet. Show how its
    available diagram, data, decisions and access views relate to the chosen screens. Review custom action access
    in the screens and notes as well. Explain each actual gap in terms of the journey. Keep the user's requested meaning even
    when the deployed Compiler leaves work to do. Each push replaces the Project's current Plan, so push only
@@ -93,8 +95,10 @@ Plan operation, skips the screens, or is modeling a system without screens can g
    review. See [screen review](screen-review.md) for keeping a design selection and Plan analysis together.
 6. **Read back and Compile on the user's go-ahead.** Walk the [coverage checklist](#coverage-checklist) silently
    and write the [after-Compile checklist](#after-compile-checklist) into the notes. During work that takes more
-   than about two minutes, give the user a line of progress. Link the hosted Project for a published review or Plan, or the
-   local screens and Plan for a local-only walkthrough. For a planning-only request, give the read-back and stop.
+   than about two minutes, give the user a line of progress. Link the
+   [pinned review](screen-review.md#publish-and-inspect) for Screens, the Project for a hosted Plan alone,
+   or the local files for a local-only walkthrough.
+   For a planning-only request, give the read-back and stop.
 
 At any point the user may say “make the rest of the decisions for me.” End the questions and choose for them.
 If screens are in scope, produce or complete them and include the selected version with the read-back.
@@ -104,7 +108,7 @@ wrong, such as deleting records or widening access. These are the only questions
 
 ## Walk through Project Setup
 
-At the end of a hosted interview, publish the candidate and wait for matching `valid` analysis. Show the
+At the end of a hosted interview, use the published candidate and wait for matching `valid` analysis. Show the
 participant the result and the relevant gaps before they open any provider accounts. Then open Setup for that
 same Plan. In the workshop, use the review ID from `screens publish`:
 

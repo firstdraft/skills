@@ -101,6 +101,17 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-12: Follow the design from the first Screen
+
+**Skills — released in plugin 0.13.3.**
+
+- Existing apps: nothing to do. Continue existing designs from their current Project and files.
+
+In a new hosted interview, you can see a simulated example before the whole app is modeled. Watch the layout
+change on the live Project, point out a missing rule or ask the agent to pause while you edit the theme.
+The [complete walkthrough](skills/create-full-stack-app/references/screen-review.md#keep-the-review-together)
+still gets a link to the exact revision you review before Compile.
+
 ## 2026-12-12: Finish and verify the first working preview
 
 **Skills — released in plugin 0.13.3.**
