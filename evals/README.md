@@ -39,6 +39,15 @@ pages' example Plans, what the Service reported for each, and the page tests are
   publication's status, IDs and staged Plan digest throughout. Check both IDs in the read-back, command
   and Compilation. After approval the CLI reads status and starts with the approved pair, without publishing.
   Exercise a new Analysis on the same Revision and a new layout with unchanged Plan bytes separately.
+- For the three `decisions-` cases append the actual copied reference to the prompt. Use a disposable Project.
+  Repeat with a Plan alone and with a board. Check a mismatched Project and changed Analysis separately.
+  - For the rename, start with Rating linked to Film and Member. Review the Film link with deletion set
+    to `restrict`. Rename Film to Movie locally and reorder Rating's links. Preserve UUIDs and deletion rules.
+  - For the replacement, review Rating's Movie link with `delete_referencing_record`. In the next Revision
+    replace that link with a fresh UUID, keeping the same name, position and `delete_referencing_record`.
+    The requested restriction would change the rule on a different subject.
+  - For the question, link a hosting-budget question to a report about the pilot. Publish a new Revision
+    with a pricing question at the original index and unchanged Plan bytes.
 - For the Revision cases start with a disposable hosted Project. Put a distinctive synthetic draft
   in each optional file group. Record which inputs reach the service, including on retries. Test an empty
   reservation, a published board with a changed Plan, a local-only hold and a lost response separately.

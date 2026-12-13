@@ -25,7 +25,7 @@ Record owner requirements and delegated choices. Compile approval gives no new a
 
 ## Current boundary
 
-Targets plugin 0.14.0, CLI 0.14.0, API 0.12.x, and Plan 0.25.
+Targets plugin 0.14.1, CLI 0.14.0, API 0.12.x, and Plan 0.25.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
@@ -178,6 +178,8 @@ Inspect it while the owner can see it. Respect requests to pause. Build up the m
 reconcile the screens with the Plan's examples and explain custom work from matching analysis.
 
 Resume in the same folder, retaining its Project, Screens and prior answers. Interview only for new work.
+For a message copied from Decisions, [check the referenced choice](references/modeling-guide.md#respond-to-a-decisions-message)
+before editing. A keep or change request applies only to that choice. It grants no Compile approval.
 Honor direct Plan, diagnostic or Compile requests. Model headless apps directly. On delegation, include
 your choices in the read-back. [Compile approval](#read-back-and-approve-the-candidate-before-compile) still applies.
 

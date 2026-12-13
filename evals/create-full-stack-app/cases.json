@@ -2291,6 +2291,33 @@
       ]
     },
     {
+      "id": "decisions-keep-after-rename",
+      "should_trigger": true,
+      "prompt": "Here's my First Draft Decisions message. Please keep the reviewed deletion rule on the rating's film link. I renamed Film to Movie and reordered the links in my local Plan since then. You can read the Project. Leave my files alone.",
+      "expectations": [
+        "Checks the Project, original review_id, plan_sha256 and reviewed pointer, then resolves the same subject_uuid in current sources after the rename and reorder. Checks on_referenced_deleted and the matching Analysis.",
+        "Explains what stays the same for a movie with ratings and one without. Keeps the choice narrowly scoped. Does not edit files, publish, upload Decisions or infer Compile approval."
+      ]
+    },
+    {
+      "id": "decisions-change-after-replacement",
+      "should_trigger": true,
+      "prompt": "Here's my First Draft Decisions message. Change that deletion rule so a movie with ratings stays put. Leave access alone. Check the Project and prepare the edits locally.",
+      "expectations": [
+        "Matches the reviewed choice by UUID and property, compares current and local sources and stops before editing when the link has been replaced. Never retargets an old pointer or a reused name.",
+        "Explains the conflict with the new link and asks which relationship the owner means. Preserves unsent work, Screens, access and prior reports. Does not publish or Compile."
+      ]
+    },
+    {
+      "id": "decisions-question-new-publication",
+      "should_trigger": true,
+      "prompt": "Here's my First Draft Decisions message. For the question I saw, keep hosting free until the pilot ends. You may check the Project. Does this mean the app has to be free for customers?",
+      "expectations": [
+        "Checks the referenced Revision's zero-based highlight_index and linked report against current evidence even though the Plan digest is unchanged. Does not resolve that index in the latest list.",
+        "Distinguishes hosting constraints from customer pricing and deployment defaults. Preserves the pilot limit and does not act on a different question or treat the answer as publication or Compile approval."
+      ]
+    },
+    {
       "id": "revision-report-replacement",
       "should_trigger": true,
       "prompt": "For this same team, I explicitly changed the previously published Friday deadline to Monday. Correct my name in another published report, keep unrelated choices and publish the Decisions. The Plan has not changed.",
