@@ -59,7 +59,8 @@ publication and hosted analysis steps below apply when the owner wants a hosted 
 Use this flow for a new app. Resume an existing Plan or screens at their current step. A user who requests a specific
 Plan operation, skips the screens, or is modeling a system without screens can go directly to that work.
 
-1. **Start the Project and invite materials.** For a new hosted interview with screens, share the Project URL
+1. **Start the Project and invite materials.** For a new hosted interview with screens,
+   [share and open the Project URL](screen-review.md#open-the-project-for-the-owner)
    from `project start` on the first turn. For an explicit workshop, add `?context=workshop` to the first link and
    preserve that context when sharing review links. Invite design exports, screenshots, sample spreadsheets, forms or
    reports. Read what is already there, including an old Lovable, Claude Design or Figma prototype. If there are
@@ -95,9 +96,9 @@ Plan operation, skips the screens, or is modeling a system without screens can g
 6. **Read back and Compile on the user's go-ahead.** Walk the [coverage checklist](#coverage-checklist) silently
    and write the [after-Compile checklist](#after-compile-checklist) into the notes. During work that takes more
    than about two minutes, give the user a line of progress. Before every Compile show the
-   Revision and Analysis IDs together from the matching valid `revision status`. Link the
-   [pinned review](screen-review.md#publish-and-inspect) for every hosted Revision,
-   or the local files for a local-only walkthrough.
+   Revision and Analysis IDs together from the matching valid `revision status`. For hosted work,
+   open and link the [pinned review](screen-review.md#publish-and-inspect).
+   For a local-only walkthrough, link the local files.
    For a planning-only request, give the read-back and stop.
 
 At any point the user may say “make the rest of the decisions for me.” End the questions and choose for them.

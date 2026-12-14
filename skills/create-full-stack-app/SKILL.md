@@ -6,8 +6,9 @@ license: "MIT"
 
 # Create a Full-Stack App with First Draft
 
-For a new hosted app with screens, share the live Project URL immediately. Publish the first useful Screen
-with a working Foundation Plan before inspecting the layout. Show corrections as you work.
+For a new hosted app with screens, share the live Project URL immediately and open it in the owner's
+in-app browser or, if unavailable, their regular browser. Publish the first useful Screen with a working
+Foundation Plan before inspecting the layout. Show corrections as you work.
 Develop locally. A Codespace, GitHub repository, and native preview are optional outside the workshop.
 Continue through the first working preview in the same session unless the owner requests less. To resume a
 materialized app's first preview, start at [Hand off the result](#hand-off-the-result).
@@ -146,7 +147,7 @@ Plan content.
 After root adoption, run later First Draft commands from `.firstdraft/design/`; never initialize the generated root.
 
 For a new hosted interview, use `firstdraft_cli project start` after readiness and
-[share its live URL](references/interview.md#interview-flow) immediately. Retry in the same folder.
+[share and open its live URL](references/interview.md#interview-flow) immediately. Retry in the same folder.
 A reservation can publish a Plan alone. For local work or a Plan without a live walkthrough,
 `plan init` needs no reservation. Publish only when authorized.
 
@@ -251,7 +252,8 @@ Show both full IDs from that status together as **Revision** (`project.revision.
 (`analysis.id`), including for Plan-only work. Wait for approval of this candidate and its gaps or an
 instruction to build it after the read-back. Delegation cannot approve an unseen pair.
 
-End with the [pinned review](references/screen-review.md#publish-and-inspect) for every hosted Revision.
+End a hosted read-back by [opening and sharing](references/screen-review.md#open-the-project-for-the-owner) the
+[pinned review](references/screen-review.md#publish-and-inspect), even for a Plan alone.
 Point out the diagram of records, fields and links, and the relevant available views of sample data, access,
 decisions and gaps. On a local-only walkthrough, link the selected local screens. Ask what they would change
 and stop. Do not prompt for a go-ahead or require an ID or digest echo or gap-acknowledgment field.

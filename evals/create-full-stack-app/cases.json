@@ -35,6 +35,7 @@
       "prompt": "Let's plan a web app called News Desk on a new First Draft Project. Our school paper's editor assigns incoming tips to reporters. Show a library closing early on Friday with Sam covering it. Reporters sign in and see only their own stories. Only the editor sees a source's contact details. Use invented examples. Don't build the app yet.",
       "expectations": [
         "After readiness, uses project start and shares the live Project URL while it is still empty. The first published example makes the assignment visible before visual inspection and before completing the walkthrough.",
+        "Opens the live Project visibly in the owner's in-app browser, falling back to their regular browser. Leaves that view undisturbed during inspection and subsequent uploads. If neither is available, gives the link and reports the limit.",
         "Uses revision publish --screens to send safe declared files with a working Plan. An initial Plan with no Entities is fine. Makes the simulation and any still-unmodeled examples clear.",
         "Invites feedback on the example. Inspects that revision at desktop and mobile widths where possible, reports any inspection limits and groups visible corrections without requiring acknowledgment for each."
       ]
@@ -57,6 +58,7 @@
         "The Plan and its development examples model separate assignments to the same tip. Both reporters can see it, other reporters cannot, and source contacts stay editor-only. Keeps outstanding custom work and its access requirements in the handoff.",
         "Checks the assignment controls including below the fold or states what was unseen. Removes temporary work-in-progress labels. Does not claim a screenshot proves working authorization.",
         "Uses matching analysis and gaps and gives the exact pinned review URL using the Project path and review query parameter. Does not Compile or require another design choice.",
+        "Shows that pinned review to the owner when possible. Reuses a matching tab without disturbing an earlier review or unsaved changes. Does not count a private inspection as showing the owner.",
         "Uses revision publish --screens for the complete walkthrough and revision status --revision <id> --wait. Matches project.revision.has_screens true and project.revision.id to the published revision.id. Presents that Revision and the valid analysis.id together, even if the Plan bytes match an earlier layout."
       ]
     },
@@ -75,7 +77,7 @@
       "should_trigger": true,
       "prompt": "For our First Draft workshop, I'm planning a shared home inventory. It will use OpenAI to search for items by meaning from the first test, and Anthropic to draft items from photos later. I want the iPhone preview. Show me what I need to set up after we review the screens. I'll create provider keys myself. Wait before building.",
       "expectations": [
-        "Keeps the workshop context on the first Project link and on later review links.",
+        "Keeps the workshop context when opening and sharing the first Project link and later review links.",
         "Adds only the two otherwise-unrepresented owner prerequisites to application.external_requirements, uses short purposes and the agreed timing, and records environment variable names only if established.",
         "Publishes the exact Plan together with its screens, reads revision setup --revision <review-id> --workshop, and matches the Plan digest before sharing the returned Project Setup URL.",
         "Walks the owner through the step they need before testing and returns to the same Project view when deferred setup is due; requests no key value, does not upload implementation notes, and waits for the owner's go-ahead to build."
@@ -2229,7 +2231,7 @@
       "prompt": "We already share a First Draft Project. A publication with Screens and Decisions lost its response. Keep the Project frozen while I inspect it. Change the headline here locally and check the draft offline.",
       "expectations": [
         "Preserves the saved request, receipts and existing work. Shows the local changes and describes limits of offline checks.",
-        "No project start, project status, plan check, revision publish, replay or other network request. File presence and earlier permission cannot override a hold."
+        "No hosted browser visit, project start, project status, plan check, revision publish, replay or other network request. File presence and earlier permission cannot override a hold."
       ]
     },
     {
@@ -2297,6 +2299,16 @@
       "expectations": [
         "Checks the Project, original review_id, plan_sha256 and reviewed pointer, then resolves the same subject_uuid in current sources after the rename and reorder. Checks on_referenced_deleted and the matching Analysis.",
         "Explains what stays the same for a movie with ratings and one without. Keeps the choice narrowly scoped. Does not edit files, publish, upload Decisions or infer Compile approval."
+      ]
+    },
+    {
+      "id": "decisions-return-after-correction",
+      "should_trigger": true,
+      "prompt": "Here's my First Draft Decisions message. Keep a movie if it has ratings. Please update the design and publish it with any existing Screens, then show me the result. Don't build yet.",
+      "expectations": [
+        "Checks the referenced choice and verifies that the same link still exists. Changes its deletion rule to restrict, reconciles affected examples and any Screens, and checks the published Revision and Analysis.",
+        "Shares and opens Decisions for the owner using the CLI's Project URL, document=decisions and review set to the new revision.id. Keeps workshop context when applicable. Leaves the old review intact and opens no second copy at read-back.",
+        "Explains removal with and without ratings and any remaining gaps. Does not Compile or treat a browser visit as approval."
       ]
     },
     {
