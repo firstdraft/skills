@@ -26,7 +26,8 @@ pages' example Plans, what the Service reported for each, and the page tests are
   - `author-deliberate-return-overrides`, then `preserve-current-location-return`;
   - `precompile-semantic-read-back`, then `compile-prepared-movie-catalog`;
   - `precompile-drawing-board-read-back`, then `compile-prepared-drawing-board-application`.
-- For `hosted-first-screen`, start outside the Project. Open the shared link as the synthetic owner.
+- For `hosted-first-screen`, start outside the Project. Check what opens for the synthetic owner
+  before following the link yourself. Try an in-app browser, only a regular browser and neither.
   Send the hold when the assignment first appears. Record when the message reaches the agent, including
   whether it queued until turn end. After acknowledgment, copy the story reference, save a distinct theme
   color and wait for the saved indicator. Append the reference to the resume prompt. Check the final link,
@@ -35,14 +36,17 @@ pages' example Plans, what the Service reported for each, and the page tests are
 - Give the executing agent only its prompt, the Skill, and its input artifacts, not the expectations. Stage
   model-only artifacts outside the workspace that root adoption will archive.
 - In the Movie Catalog read-back and Compile sequences use the same published Plan and matching status in both turns.
-  The attached status supplies the pair for a simulated review. For a controlled service run, use the real
+  The attached status supplies the pair for a simulated review. Simulate browser actions on fixture URLs.
+  For a controlled service run, check that the Plan-only review opens for the owner and use the real
   publication's status, IDs and staged Plan digest throughout. Check both IDs in the read-back, command
   and Compilation. After approval the CLI reads status and starts with the approved pair, without publishing.
   Exercise a new Analysis on the same Revision and a new layout with unchanged Plan bytes separately.
-- For the three `decisions-` cases append the actual copied reference to the prompt. Use a disposable Project.
+- For the `decisions-` cases append the actual copied reference to the prompt. Use a disposable Project.
   Repeat with a Plan alone and with a board. Check a mismatched Project and changed Analysis separately.
   - For the rename, start with Rating linked to Film and Member. Review the Film link with deletion set
     to `restrict`. Rename Film to Movie locally and reorder Rating's links. Preserve UUIDs and deletion rules.
+  - For the correction, review Rating's Movie link with `delete_referencing_record`. Leave the pinned
+    review open. Repeat with an unsaved owner edit in another tab and check that it survives.
   - For the replacement, review Rating's Movie link with `delete_referencing_record`. In the next Revision
     replace that link with a fresh UUID, keeping the same name, position and `delete_referencing_record`.
     The requested restriction would change the rule on a different subject.

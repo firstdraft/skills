@@ -264,7 +264,12 @@ what was proposed. Only the owner can say what they now intend.
    corrected account of an earlier choice from a new decision. Preserve unrelated work. Follow the usual
    [publication rules](diagnostics-and-recovery.md#publication-and-analysis) within existing permission.
    Show the same choice before and after, what stayed unchanged, a case on each side of the rule where
-   applicable, and any remaining gaps. Ask separately for approval of the exact Revision and Analysis.
+   applicable, and any remaining gaps.
+5. When presenting a published correction, [open and share](screen-review.md#open-the-project-for-the-owner)
+   **Decisions** on the new Revision. Use the publication's `project.url` with `review=<revision-id>`
+   and `document=decisions`. Preserve `context=workshop` for workshops. This is the pinned review for
+   that read-back. Point to the affected Plan rule or Screen when there is one.
+   Ask separately for approval of the exact Revision and Analysis.
 
 ## Publish Decisions
 
@@ -691,8 +696,9 @@ Write it for a reader who is not technical, in this order:
 5. Where the app will be written: this folder or another folder, and whether you will then push it to a new
    [private GitHub repository](diagnostics-and-recovery.md#create-a-github-repository); or plan only.
 6. Where to review the candidate. Identify the published Revision and Analysis together using
-   `project.revision.id` and `analysis.id` from matching valid status. Share the pinned review for every
-   hosted Revision, including a Plan alone. For a local-only walkthrough, link the local screens and Plan.
+   `project.revision.id` and `analysis.id` from matching valid status. For every hosted Revision, including
+   a Plan alone, [open and share the pinned review](screen-review.md#open-the-project-for-the-owner).
+   For a local-only walkthrough, link the local screens and Plan.
 
 When the user asks about the generated schema or models, explain what the reviewed Plan requests. A separate
 preview Compile also needs approval of the exact pair, even for Plan-only work. Pass both `--revision` and

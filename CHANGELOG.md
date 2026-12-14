@@ -101,6 +101,17 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-14: Open the Project for review
+
+**Skills — unreleased.**
+
+- Existing apps: nothing to do. This guidance applies during hosted planning.
+
+Your agent [opens the Project](skills/create-full-stack-app/references/screen-review.md#open-the-project-for-the-owner)
+in your in-app browser or regular browser when available. Watch the live design take shape, then
+review a specific Revision. After a published correction from Decisions, the review opens there so
+you can check the change against the Plan and any Screens. You still get the link in chat.
+
 ## 2026-12-13: Check a choice copied from Decisions
 
 **Skills — released in plugin 0.14.1.**

@@ -1,11 +1,23 @@
 # Design the screens before the data model
 
 For a new hosted interview, run `firstdraft_cli project start` in the planning folder after readiness.
-Share its `project.url` immediately so the owner can watch **Screens** fill in. Keep that live link for
-work in progress. Resume an existing Project with its own Plan, sources and identities.
+[Share and open its `project.url`](#open-the-project-for-the-owner) immediately so the owner
+can watch **Screens** fill in. Keep that live link for work in progress. Resume an existing Project
+with its own Plan, sources and identities.
 
 A local-only request applies to revisions too, even on a previously hosted Project. Keep all files and
 inspection local. Skip hosted commands until the owner asks to share again.
+
+## Open the Project for the owner
+
+For hosted review, give the owner a clickable link and open the Project details in their in-app browser.
+If unavailable, use their regular browser. If neither is accessible, share the link and say so. Respect
+requests to stay local or leave the browser alone. Leave sign-in to the owner. Never open the CLI login link.
+
+Use the Project URL from the CLI. If the right view is already open, bring it into view without
+reloading it. Keep the live view open as Screens arrive, without refocusing it on each publication.
+Inspect layouts separately. For a pinned review, match the exact Revision. Leave other Revisions and
+unsaved work intact. Opening a page implies neither review nor approval.
 
 ## Make the first walkthrough
 
@@ -94,8 +106,9 @@ wants to keep, and resolve conflicting values with them. Publish the reconciled 
    as a query parameter, as in `/projects/<project-id>?review=<revision-id>`. For a workshop use
    `/projects/<project-id>?context=workshop&review=<revision-id>`. Use an authorized browser on this pinned
    review without moving the owner's view. Check desktop and mobile, scrolling to important controls.
-   If hosted inspection is unavailable, check the local files where possible. Say which views or controls
-   you couldn't check. A successful upload alone says nothing about the layout.
+   If you can't inspect the hosted layout without disrupting the owner's view, check the local files
+   separately where possible. Say which views or controls you couldn't check. A successful upload
+   alone says nothing about the layout.
 4. **Show meaningful changes.** Group related edits. Republish corrections, new steps and owner changes
    with the other screens intact. Announce what changed and recheck the affected views. Keep screen order
    stable during inspection. Let the owner respond to the first example before deciding an open question
