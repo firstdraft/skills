@@ -101,9 +101,18 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-15: Find the records and access rules during review
+
+**Skills — released in plugin 0.14.2.**
+
+- Existing apps: nothing to do. This guidance applies during hosted planning.
+
+The [walkthrough](skills/create-full-stack-app/references/screen-review.md#make-the-first-walkthrough) now
+points you to the ERD for relationships, Tables for sample records and Auth policies for access rules.
+
 ## 2026-12-14: Open the Project for review
 
-**Skills — unreleased.**
+**Skills — released in plugin 0.14.2.**
 
 - Existing apps: nothing to do. This guidance applies during hosted planning.
 

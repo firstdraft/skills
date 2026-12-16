@@ -31,7 +31,8 @@ For a new hosted design, start with one Screen that makes a choice visible. Sett
 before the first import, which pins it. In a newly reserved folder, the working Plan from `plan init` can
 still have zero Entities. Use plain example text until the records exist. Leave unavailable actions labeled
 as examples and link only to destinations already on the board. Mark the early example as work in progress
-and tell the owner that its actions are simulated. Explain that Data and Access will fill in as you model them.
+and tell the owner that its actions are simulated. Explain that Tables and Auth policies will fill in as you
+model them.
 
 Build the app's screens in the planning folder's `screens/`. First Draft supplies the shared canvas and device
 controls. List the current screens in reading order with their shared assets in `screens/board.json`.
@@ -56,7 +57,8 @@ so feedback follows it when the ballot is reordered. Its ordinary Vote button is
 that support element selectors. Keep the card key while its meaning stays the same. Use visible text for its
 label, or supply `data-screen-label` if the owner needs a more recognizable name.
 When a screen displays a scalar from the Plan, bind its text with `data-plan-pointer` and the JSON Pointer to
-that value in the submitted document. Supply readable fallback text for locally opened HTML. The hosted screen takes its value from the published Plan shown in Data.
+that value in the submitted document. Supply readable fallback text for locally opened HTML. The hosted screen
+takes its value from the published Plan. You can check sample records in Tables.
 For records and subjects the screen represents, include their `subject_uuid` values in the screen's
 `sample_keys` and `plan_subjects` arrays. Those IDs travel in the reference the owner pastes into chat.
 

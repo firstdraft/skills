@@ -26,7 +26,7 @@ Record owner requirements and delegated choices. Compile approval gives no new a
 
 ## Current boundary
 
-Targets plugin 0.14.1, CLI 0.14.0, API 0.12.x, and Plan 0.25.
+Targets plugin 0.14.2, CLI 0.14.0, API 0.12.x, and Plan 0.25.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
@@ -254,9 +254,10 @@ instruction to build it after the read-back. Delegation cannot approve an unseen
 
 End a hosted read-back by [opening and sharing](references/screen-review.md#open-the-project-for-the-owner) the
 [pinned review](references/screen-review.md#publish-and-inspect), even for a Plan alone.
-Point out the diagram of records, fields and links, and the relevant available views of sample data, access,
-decisions and gaps. On a local-only walkthrough, link the selected local screens. Ask what they would change
-and stop. Do not prompt for a go-ahead or require an ID or digest echo or gap-acknowledgment field.
+Point out the records, fields and links in the ERD. Show the relevant sample records in Tables and walk
+through Auth policies, Decisions and Gaps where they apply. On a local-only walkthrough, link the selected
+local screens. Ask what they would change and stop. Do not prompt for a go-ahead or require an ID or
+digest echo or gap-acknowledgment field.
 When a go-ahead comes from a user who has not said they looked at the page, remind them once what it
 shows, then Compile in the same turn for the reviewed pair. Never hold Compile for a page visit.
 
