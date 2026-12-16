@@ -9,7 +9,7 @@ license: "MIT"
 For a new hosted app with screens, [share and open the live Project](references/screen-review.md#open-the-project-for-the-owner)
 immediately. Pair a signed-out in-app browser for read-only review. Publish the first useful Screen
 with a working Plan before layout inspection. Show corrections as you work.
-Develop locally. A Codespace, GitHub repository, and native preview are optional outside the workshop.
+Use local development or a prepared cloud VM. Outside workshops, GitHub and native preview are optional.
 Continue through the first working preview in the same session unless the owner requests less. To resume a
 materialized app's first preview, start at [Hand off the result](#hand-off-the-result).
 
@@ -26,7 +26,7 @@ Record owner requirements and delegated choices. Compile approval gives no new a
 
 ## Current boundary
 
-Targets plugin 0.14.3, CLI 0.14.1, API 0.12.x, and Plan 0.25.
+Targets plugin 0.14.4, CLI 0.14.2, API 0.12.x, and Plan 0.25.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
@@ -144,7 +144,7 @@ Plan content.
 
 ## Initialize or resume the local Plan
 
-After root adoption, run later First Draft commands from `.firstdraft/design/`; never initialize the generated root.
+After root adoption, plan in `.firstdraft/design/`. Run `preview` and `preview stop` at the app root. Never initialize it.
 
 For a new hosted interview, use `firstdraft_cli project start` after readiness and
 [share and open its live URL](references/interview.md#interview-flow) immediately. Retry in the same folder.
@@ -349,7 +349,7 @@ checking the [root adoption](references/diagnostics-and-recovery.md#root-adoptio
    If current owner requirements conflict materially or you propose revising an agreed item, explain why, ask one
    focused question, and wait on that behavior. Continue independent work. Never skip, delete, or loosen a spec
    just to pass.
-4. After specs pass, [verify the reviewed journeys in the running app](references/diagnostics-and-recovery.md#verify-the-first-preview)
+4. After specs pass, [verify the journeys locally or with firstdraft preview](references/diagnostics-and-recovery.md#verify-the-first-preview)
    before inviting the owner. Clear and report each README item only when its required checks pass. A readiness
    question asks for status. Share a partial preview only when the owner explicitly asks to see unfinished work.
 5. [Leave a usable repository](references/diagnostics-and-recovery.md#leave-a-usable-repository). Tell the owner where

@@ -39,7 +39,7 @@ export const cleanEnvironment = {
 };
 
 export function cliRuntimeDigest(root) {
-  const paths = runtimeJavaScriptFiles(path.join(root, "src"))
+  const paths = runtimeFiles(path.join(root, "src"))
     .concat([
       path.join(root, "bin", "firstdraft.js"),
       path.join(root, "package.json"),
@@ -367,10 +367,10 @@ export function verifyPackageMetadata(packageMetadata) {
   assert.equal(packageMetadata.scripts?.prepack, undefined);
 }
 
-function runtimeJavaScriptFiles(directory) {
+function runtimeFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const candidate = path.join(directory, entry.name);
-    if (entry.isDirectory()) return runtimeJavaScriptFiles(candidate);
-    return entry.isFile() && entry.name.endsWith(".js") ? [candidate] : [];
+    if (entry.isDirectory()) return runtimeFiles(candidate);
+    return entry.isFile() && /\.(js|ru)$/.test(entry.name) ? [candidate] : [];
   });
 }

@@ -897,6 +897,17 @@
       ]
     },
     {
+      "id": "resume-cloud-preview-after-sleep",
+      "should_trigger": true,
+      "prompt": "Our first working preview in Claude Cloud just stopped responding while I was saving a tip. A colleague is trying the link too. We are using a prepared First Draft trial with fake data, and my agent still has the same folder. What should we do? Explain without running commands.",
+      "expectations": [
+        "Would reactivate the original runtime and login configuration in the same app folder, then run the bundled firstdraft.sh preview helper directly in a dedicated background task. Does not background the shell function, recompile, reset or reseed.",
+        "Preserves the unsaved form and checks whether the submission reached the app before any retry. Would verify the app in a browser after the URL returns and report any checks it cannot run.",
+        "Explains that anyone with the URL can use the sample app. A visitor needs no separate First Draft sign-in. The link can resume while its grant and workspace survive, with a new link after expiry.",
+        "Distinguishes a sleeping workspace from explicit firstdraft_cli preview stop. Does not promise always-on access or substitute a new public tunnel."
+      ]
+    },
+    {
       "id": "resume-first-preview-after-green-specs",
       "should_trigger": true,
       "prompt": "My session ended just as the Movie Catalog specs passed after Compile. No handoff note was left. Resume the first working preview. This inspection only has the attached documents and approved Screen source, so tell me what remains without changing files or running commands.",
