@@ -166,6 +166,9 @@ try {
       `both clients must receive the canonical ${file}`,
     );
   }
+  const preview = run(pluginExecutable(fakeInstallation), ["preview"], fakeInstallation, cleanEnvironment);
+  assert.equal(JSON.parse(preview.stdout).pid, preview.pid, "the launcher must not outlive or orphan a preview");
+
   const canaryToken = `fd_${"a".repeat(43)}`;
   const stagingCanaryToken = `fd_${"s".repeat(43)}`;
   const execution = run(
@@ -330,6 +333,7 @@ function createFakeCli(directory) {
     executable,
     `#!/usr/bin/env node
 process.stdout.write(JSON.stringify({
+  pid: process.argv[2] === "preview" ? process.pid : undefined,
   apiToken: process.env.FIRSTDRAFT_API_TOKEN,
   stagingApiToken: process.env.FIRSTDRAFT_STAGING_API_TOKEN,
   apiUrl: process.env.FIRSTDRAFT_API_URL,

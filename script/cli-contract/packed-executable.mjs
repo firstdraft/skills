@@ -40,6 +40,15 @@ import {
 
 export async function verifyPackedExecutable(context) {
   await verifyPackedRootContract(context);
+  const preview = invokeExecutable(
+    context.executable,
+    ["preview", "--help"],
+    context.installationDirectory,
+  );
+  assert.equal(preview.status, 0, preview.stderr);
+  assert.match(preview.stdout, /firstdraft preview stop/);
+  assert.match(preview.stdout, /Anyone with the link/);
+  assert(existsSync(path.join(path.dirname(context.executable), "../src/preview.ru")));
 
   const invalidInit = invokeExecutable(
     context.executable,

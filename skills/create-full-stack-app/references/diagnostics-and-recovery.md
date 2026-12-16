@@ -10,8 +10,8 @@ other prefix or suffix, and any interleaved output fail closed. Branch on the ob
 fields rather than the human-readable `detail` or broad process exit status. A successful `compile` or
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
-This plugin bundles `@firstdraft.com/cli@0.14.1`. Its exact reviewed revision and runtime digest are owned by
-[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.14.3/script/cli-contract/config.mjs)
+This plugin bundles `@firstdraft.com/cli@0.14.2`. Its exact reviewed revision and runtime digest are owned by
+[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.14.4/script/cli-contract/config.mjs)
 at this plugin's protected release tag. The version alone does not establish that First Draft accepts this setup;
 [`start`](#check-readiness-with-start) asks it. These source checks do not prove plugin/catalog publication, service
 authentication, staging compatibility, or a complete user journey.
@@ -351,7 +351,7 @@ does not request migration.
    same command with the saved digest. A stale preview or refusal needs a fresh read. Wait for active Analysis
    or Compile to finish. If a pending publication blocks apply, verify its outcome first. For an older
    CLI journal, fetch its named revision, compare the Plan and board with the current publication, and preserve the
-   journal until the outcome is known. See [CLI migration recovery](https://github.com/firstdraft/cli/blob/v0.14.1/docs/errors.md#plan-source-and-migration-recovery).
+   journal until the outcome is known. See [CLI migration recovery](https://github.com/firstdraft/cli/blob/v0.14.2/docs/errors.md#plan-source-and-migration-recovery).
    Report a lasting refusal and preserve the original. Offer support if the owner wants
    to keep the URL. A separate Project is their choice.
 4. When you have a conversion receipt, fetch its accepted bytes with
@@ -687,7 +687,8 @@ worklist is empty, or an earlier session stopped before leaving a note. Continue
 whose results are missing or stale. Preserve the existing edits and database. Do not reinitialize or Compile again.
 If you pause deliberately, leave one useful next action and any failing command in the existing notes.
 
-Continuation needs no First Draft login or new CLI capabilities. Follow the app's existing opt-in reporting procedure
+Local iteration needs no First Draft login. To bring back a [live link](#temporary-cloud-preview), use the
+original workspace and login. Follow the app's existing opt-in reporting procedure
 when applicable, and skip remote commands for local-only work. Report missing sources, prerequisites, or observations
 that limit what you can verify and continue independent work.
 
@@ -718,11 +719,10 @@ If a test contradicts the agreed behavior, explain why before correcting it and 
 
 ### Verify the first preview
 
-After every item is written and the specs pass, boot `bin/dev`. It does not return, and a server started inside
-one of your commands stops when that command or your session ends. Start it the way your harness keeps a
-long-running process alive, such as a background task or a separate terminal, and wait until `/up` answers before
-you give the user the address. When you cannot keep it running after your last message, say so, and give the user
-the command to start it themselves, `bin/dev`, instead of reporting a preview that will be gone.
+After every item is written and the specs pass, start the app as a background task or in a separate terminal.
+For a prepared, enabled cloud workspace use the [temporary cloud preview](#temporary-cloud-preview).
+For local development, boot `bin/dev` and wait for `/up`. If your harness cannot keep the server running,
+say so and give the owner the restart command. A cloud VM's localhost URL is not usable on their computer.
 
 Compare the approved data with the reviewed gaps and actual `db/seeds/development.rb`; report omitted records or
 dependencies instead of fabricating replacements. `bin/setup` prepares the database and seeds a newly initialized
@@ -731,9 +731,10 @@ samples. Do not reset a database to hide missing data. Inspect the existing data
 generated attribute tuples, so changing those values can make a later seed run recreate the original sample.
 Reseeding does not reconcile customized records.
 
-If the app has image or attachment Fields, uploads need the user's Cloudinary `CLOUDINARY_URL`
-([setup](plan/uploads.md#setup-after-compile)) before you check them. Seeded samples attach a placeholder file
-only to a required upload, and the README's Uploaded files section names each one; an optional upload starts empty.
+For image or attachment Fields, ordinary local development needs the user's Cloudinary `CLOUDINARY_URL`
+([setup](plan/uploads.md#setup-after-compile)). The temporary cloud preview uses local disk. Skip Cloudinary
+there. Seeded samples attach a placeholder file only to a required upload. The README's Uploaded files
+section names each one. An optional upload starts empty.
 
 Open the running app in a browser and check representative visible records, their relationships, and relevant
 states in the intended flow. If screens were selected, compare the running pages with the same roles, records and
@@ -747,7 +748,7 @@ that file presence, Compilation, or setup success proves login or a populated UI
 Demo credentials are deliberately public development values and may be documented. Keep real owner/provider
 secrets, First Draft tokens, and production passwords out of documentation. The seed preserves an existing local
 password; initial credentials may no longer work after it changes. Do not reset it merely to match the README.
-Keep the development preview private and demo data development-only. Report which setup, browser, and sign-in
+Keep local previews private. Use only disposable demo data on a live link. Report which setup, browser, and sign-in
 steps actually ran, plus any remaining gaps or unavailable verification.
 
 For iPhone and Android, follow the [native preview steps](plan/native-apps.md#previewing-after-compile). A quick
@@ -762,6 +763,45 @@ When a required check is blocked, leave its entry, say what is unverified, and c
 credentials only affect journeys that need them. A readiness question like “Can I try the index now?” calls for its
 actual status. Share an unfinished preview only when the owner explicitly asks to see unfinished work. Label the
 preview partial and identify the unwritten or unverified paths.
+
+### Temporary cloud preview
+
+In a trusted Linux workspace with an enabled trial account, tell the owner that **anyone with this link
+can use and change the app**. Use it for the agreed development preview with disposable data only.
+Keep private work local. Never expose production services, real credentials or personal records.
+This link runs the working app. The signed-in Project review still shows the Plan and Screens.
+Rails uses its test mailer and local uploads here. Verify real delivery separately.
+
+1. Use the original app root, CLI login, configuration and local PostgreSQL socket. If the workshop prepared
+   a runtime, source its original `activate` file and export `FIRSTDRAFT_PREVIEW_RUNTIME` as that directory.
+   Keep the login's `XDG_CONFIG_HOME`. Otherwise start the development database yourself. Leave any
+   existing database intact. Build the assets first. Use a workspace without development `.env` files.
+   If it already contains credentials, keep them in place and use a clean sample workspace or stay local.
+2. Start a dedicated background task with `exec sh "<skill-dir>/scripts/firstdraft.sh" preview`.
+   Run the helper directly so the task controls the preview process. Backgrounding the
+   `firstdraft_cli` shell function can leave the app running when the task stops.
+   Wait for the JSON `preview_url` and `expires_at`. [Check the real journeys](#verify-the-first-preview)
+   before inviting the owner.
+   Open the app in their browser when available and give them a clickable link in chat. The receipt
+   confirms that the gateway reached the app's database check. Report any journeys you couldn't verify.
+   The VM needs outbound HTTPS to First Draft and HTTPS and WebSockets to `tunnel.firstdraft.build`.
+   If the VM requires its configured HTTPS proxy, launch the CLI on Node 24 with `NODE_USE_ENV_PROXY=1`.
+   If the VM blocks the app's hostname, use a local browser check and say which live checks remain.
+   Keep credentials and private state out of chat.
+3. Browser traffic may not keep a VM awake. On “bring it back”, reactivate the same workspace and run the
+   same command. It can return the same link before expiry when state survives. Preserve unsaved forms.
+   Check whether an interrupted submission saved before retrying. Do not recompile, reset or reseed to
+   resume. Share the new URL if the old one expired. Links last at most one hour.
+4. When the owner wants to end sharing, run `firstdraft_cli preview stop` from the same app root.
+   Confirm `stopped: true`. Closing a tab or pausing the server leaves the link resumable. A stopped
+   link stays retired.
+
+If `preview_unavailable` reports `preview_source_mismatch`, compare the app's original GapSet to the
+retained Compilation. When multiple builds match, append `--compilation <uuid>` to the launch command
+with the verified original ID. A Compilation without a reviewed Revision cannot use this preview.
+For `preview_retired` after a new login, confirm `firstdraft_cli preview stop` for the saved link before
+repeating step 2 for a new link. If the trial is disabled or the command is unavailable, continue local
+checks and explain the limit. Never expose another port or start another public tunnel on your own.
 
 ### Implementation notes handoff
 
@@ -952,6 +992,7 @@ write the field it names again in plain words, or give a page or code in its sha
 | `note unstated_request`, `note unclear_guidance`, `note wrong_output` | `note_incomplete` | Exit 2: a field the note needs had nothing left after shaping, so nothing was sent. `detail` names each such field. Write it again in plain words, or give a page or code in its shape. |
 | `plan init` | `local_initialization_failed` | Preserve possibly partial local state. |
 | `plan fetch` | `plan_fetch_failed` | Choose an absent output file. For `400 invalid_source_sha256`, use the exact digest from the publication. For `404 plan_source_not_found`, check the Project and digest, then recover a verified copy. For `409 plan_source_unavailable`, the service could not verify its stored bytes. Preserve the draft and use a verified copy or contact support. See [conditional replacement](#concurrent-replacement). |
+| `preview`, `preview stop` | `preview_unavailable`, `invalid_server_response`, `authentication_required` | [Restore the original workspace](#temporary-cloud-preview). Use `start` for a rejected login. Follow the linked steps for `preview_retired`. Never guess a link or claim a failed stop succeeded. |
 | `plan migrate` | `plan_migration_failed` | Use the [preview and recovery steps](#retired-target-profile). For `400 invalid_migration_receipt`, check the CLI version and generate a fresh preview in the linked folder. Retry a lost apply response with the same digest. Re-read a stale result. |
 | `compile`, `compilation download` | `screen_review_failed` | Follow [hosted screen review recovery](#hosted-screen-review-recovery). |
 | `start` | `authentication_required`, `account_unavailable`, `invalid_server_response`, `invalid_configuration` | Not ready; see [check readiness with start](#check-readiness-with-start). |

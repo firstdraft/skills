@@ -101,6 +101,17 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-15: Resume a running app from a cloud workspace
+
+**Skills and CLI — released in plugin 0.14.4.**
+
+- Existing apps need a Compilation with a reviewed Revision and the original GapSet. Older Plan-only
+  builds without a Revision are ineligible. No app code changes are required.
+
+In a supported Linux trial, `firstdraft preview` returns a [temporary development link](skills/create-full-stack-app/references/diagnostics-and-recovery.md#temporary-cloud-preview).
+Anyone with it can use the app. Stick to sample data. If the VM sleeps, ask the agent to bring the app
+back in the same workspace. The link may be reused for up to an hour. `firstdraft preview stop` retires it.
+
 ## 2026-12-15: Review a Project in a signed-out browser
 
 **Skills — released in plugin 0.14.3.**
