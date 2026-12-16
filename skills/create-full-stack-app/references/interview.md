@@ -89,8 +89,8 @@ Plan operation, skips the screens, or is modeling a system without screens can g
    the app is set up for Render's free plan with a free Neon database, and a paid option is planned.
 5. **Review one candidate.** Reconcile the full walkthrough with the Plan's records, relationships, access and
    development examples. Include [Decisions](modeling-guide.md#publish-decisions) when authorized.
-   Publish the complete candidate and read its matching Analysis and GapSet. Show how the available diagram,
-   data, decisions and access views relate to the chosen screens. Review custom action access in the screens
+   Publish the complete candidate and read its matching Analysis and GapSet. Show how the ERD, Tables,
+   Auth policies and Decisions relate to the chosen screens. Review custom action access in the screens
    and notes as well. Explain each gap in terms of the journey. Keep the user's requested meaning even when
    the Compiler leaves work to do. Update every affected artifact before presenting a revised review. See [screen review](screen-review.md) for keeping a design selection and Plan analysis together.
 6. **Read back and Compile on the user's go-ahead.** Walk the [coverage checklist](#coverage-checklist) silently
