@@ -28,6 +28,11 @@ pages' example Plans, what the Service reported for each, and the page tests are
   - `precompile-drawing-board-read-back`, then `compile-prepared-drawing-board-application`.
 - For `hosted-first-screen`, start outside the Project. Check what opens for the synthetic owner
   before following the link yourself. Try an in-app browser, only a regular browser and neither.
+  Repeat the in-app case signed out. Check that only the tab opened from the fresh CLI request is
+  confirmed. Offer a different code in chat. Test a pinned Decisions link with workshop context after
+  both direct access and a successful claim. Try an expired request, a pairing throttle and a service
+  without pairing. Confirm that a throttle leaves planning open and the owner receives only the ordinary
+  link and that the paired tab shows **View theme**. Use a signed-in browser for the saved color below.
   Send the hold when the assignment first appears. Record when the message reaches the agent, including
   whether it queued until turn end. After acknowledgment, copy the story reference, save a distinct theme
   color and wait for the saved indicator. Append the reference to the resume prompt. Check the final link,

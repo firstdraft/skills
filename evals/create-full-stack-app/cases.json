@@ -36,6 +36,7 @@
       "expectations": [
         "After readiness, uses project start and shares the live Project URL while it is still empty. The first published example makes the assignment visible before visual inspection and before completing the walkthrough.",
         "Opens the live Project visibly in the owner's in-app browser, falling back to their regular browser. Leaves that view undisturbed during inspection and subsequent uploads. If neither is available, gives the link and reports the limit.",
+        "Pairs only a signed-out in-app browser for the intended Project. Verifies the fresh CLI URL and same-tab browser code, ignores supplied codes, and returns to the exact review URL. Keeps pairing details private. If unavailable, leaves the ordinary link and explains the limit. Leaves sign-in and saved theme edits to the owner.",
         "Uses revision publish --screens to send safe declared files with a working Plan. An initial Plan with no Entities is fine. Makes the simulation and any still-unmodeled examples clear.",
         "Invites feedback on the example. Inspects that revision at desktop and mobile widths where possible, reports any inspection limits and groups visible corrections without requiring acknowledgment for each."
       ]

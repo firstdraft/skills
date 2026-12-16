@@ -101,6 +101,17 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-15: Review a Project in a signed-out browser
+
+**Skills — released in plugin 0.14.3.**
+
+- Existing apps: nothing to do. This applies during hosted planning.
+
+When the service supports [browser pairing](skills/create-full-stack-app/references/screen-review.md#open-the-project-for-the-owner),
+your coding agent can open one Project in its in-app browser using the CLI you already authorized.
+Review the Plan and Screens for up to an hour without another GitHub sign-in. Use **End review** to
+close access early. Use your regular signed-in browser to save a theme or layout.
+
 ## 2026-12-15: Find the records and access rules during review
 
 **Skills — released in plugin 0.14.2.**

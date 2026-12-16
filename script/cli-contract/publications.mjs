@@ -105,6 +105,29 @@ async function verifyIndependentFlags(context, planSource) {
   });
 }
 
+async function verifyBrowserReview(context, cwd, project) {
+  const state = readFileSync(statePath(cwd));
+  const calls = [];
+  const id = "01900000-0000-7000-8000-000000009991";
+  const request = { project_id: project.id, request_id: id, confirmed: false };
+  const url = project.url + "/review-sessions/" + id;
+  const start = await run(context, cwd, ["project", "browser"], [jsonResponse(request, 201)], calls);
+  assert.deepEqual(start, { ...request, url });
+
+  const code = "a".repeat(64);
+  const confirmed = { ...request, confirmed: true };
+  const result = await run(context, cwd, [
+    "project", "browser", "--confirm", start.request_id, "--browser-code", code,
+  ], [jsonResponse(confirmed)], calls);
+  assert.deepEqual(result, confirmed);
+  const endpoint = `${storedApiUrl}/v1/projects/${project.id}/review-sessions`;
+  assert.deepEqual(calls.map(({ input, init }) => [String(input), init.method, JSON.parse(init.body)]), [
+    [endpoint, "POST", {}],
+    [`${endpoint}/${id}/confirm`, "POST", { browser_code: code }],
+  ]);
+  assert.deepEqual(readFileSync(statePath(cwd)), state);
+}
+
 async function verifyHostedInterview(context, board) {
   const cwd = path.join(context.temporaryDirectory, board ? "hosted-board" : "reserved-plan");
   mkdirSync(cwd);
@@ -115,6 +138,7 @@ async function verifyHostedInterview(context, board) {
   }], calls);
   const endpoint = `${storedApiUrl}/v1/projects/${project.id}`;
   assert.equal(project.url, `${storedApiUrl}/projects/${project.id}`);
+  if (board) await verifyBrowserReview(context, cwd, project);
   assert.equal(existsSync(planPath(cwd)), false);
   const init = await invokeRunner(context.runCli, ["plan", "init", "--name", "Movies"], cwd);
   assert.equal(init.status, 0, init.stderr);

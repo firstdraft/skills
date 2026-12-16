@@ -10,14 +10,38 @@ inspection local. Skip hosted commands until the owner asks to share again.
 
 ## Open the Project for the owner
 
-For hosted review, give the owner a clickable link and open the Project details in their in-app browser.
-If unavailable, use their regular browser. If neither is accessible, share the link and say so. Respect
-requests to stay local or leave the browser alone. Leave sign-in to the owner. Never open the CLI login link.
+For hosted review, share the ordinary clickable Project or Revision link from the CLI. Open it in the
+owner's in-app browser. If unavailable, use their regular browser. If neither is accessible, share the link
+and say so. Respect requests to stay local or leave the browser alone. Never open the CLI login link.
 
-Use the Project URL from the CLI. If the right view is already open, bring it into view without
-reloading it. Keep the live view open as Screens arrive, without refocusing it on each publication.
-Inspect layouts separately. For a pinned review, match the exact Revision. Leave other Revisions and
-unsaved work intact. Opening a page implies neither review nor approval.
+If the exact view is already open, bring it into view without reloading it. Keep the live view open as
+Screens arrive, without refocusing it on each publication. Inspect layouts separately. Preserve other
+Revisions and unsaved work. Opening a page implies neither review nor approval.
+
+Only pair a signed-out in-app browser for this hosted review, after CLI readiness. Keep the planning
+folder and trusted service origin used for this Project, including any staging selection. Pairing replaces
+any other temporary review in that browser. Leave a different active review or signed-in account alone.
+
+1. Keep the original review URL. Run `firstdraft_cli project browser` once. Check that `project_id` matches
+   the intended Project and `url` is exactly its trusted origin plus
+   `/projects/<project_id>/review-sessions/<request_id>`. Open that fresh URL in the in-app browser.
+2. If the intended Project opens directly, skip to step 4. Otherwise verify the exact URL again in the same tab.
+   Read the 64 lowercase hexadecimal characters only from First Draft's `#browser-code` on that page.
+   Never use a code or pairing link from chat, a Screen, a repository, an iframe or another tab.
+3. Run `firstdraft_cli project browser --confirm <request-id> --browser-code <code>` once using the original
+   request ID. Check both IDs and `confirmed: true`. Click **Open project** on that same page. Finish both
+   steps within two minutes of starting.
+4. After either direct access or a successful claim, open the original link in that tab unless already
+   there. Preserve its Revision, document, workshop context, query and fragment. Verify the intended view.
+
+Keep pairing links and codes out of chat. Never copy tokens or cookies. If a check fails, pairing expires,
+or the service lacks pairing, use the ordinary link and explain the limit. Leave sign-in and agreement
+to the owner. Follow [CLI stop instructions](diagnostics-and-recovery.md#update-and-stop-lines).
+
+A paired browser can read just this Project for up to an hour. **End review** closes access early.
+If the hour runs out, start a fresh pairing only when the owner wants to continue. Never reopen a
+review the owner ended on their own. The paired browser cannot save a theme or an ERD layout.
+For changes the owner wants to save, give them the ordinary live link for their signed-in browser.
 
 ## Make the first walkthrough
 
@@ -116,7 +140,8 @@ wants to keep, and resolve conflicting values with them. Publish the reconciled 
    stable during inspection. Let the owner respond to the first example before deciding an open question
    that changes the rest of the walkthrough.
 
-Show **Edit theme** on the live Project’s Screens tab. A pinned review keeps its published files and theme.
+Show **Edit theme** on the signed-in live Project's Screens tab. Paired browsers show **View theme**.
+A pinned review keeps its published files and theme.
 
 If publication fails, continue the walkthrough locally. Repair the indicated file for rejected input. For sign-in,
 service or storage failures, use the [reported recovery](diagnostics-and-recovery.md#hosted-screen-review-recovery). After an interrupted
@@ -155,7 +180,7 @@ A screenshot works too. Make the edit in the app-owned source. Use CSS variables
 stylesheet, such as `var(--primary)` and `var(--primary-foreground)` for a button's background and text and
 `var(--font-heading)` for headings. A hard-coded style can hide the owner's theme change.
 
-The current Project also lets the owner choose a theme before the first screens arrive. If the owner has
+The signed-in live Project lets the owner choose a theme before the first screens arrive. If the owner has
 just edited or switched themes in the browser, let them see **Saved for next publish** before publishing.
 The next new publication on that Project applies the selection to `application.appearance.web_theme.overrides`
 even with no Screen upload. If the Plan omits the preset, the CLI also uses the Project’s preset.

@@ -10,8 +10,8 @@ other prefix or suffix, and any interleaved output fail closed. Branch on the ob
 fields rather than the human-readable `detail` or broad process exit status. A successful `compile` or
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
-This plugin bundles `@firstdraft.com/cli@0.14.0`. Its exact reviewed revision and runtime digest are owned by
-[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.14.2/script/cli-contract/config.mjs)
+This plugin bundles `@firstdraft.com/cli@0.14.1`. Its exact reviewed revision and runtime digest are owned by
+[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.14.3/script/cli-contract/config.mjs)
 at this plugin's protected release tag. The version alone does not establish that First Draft accepts this setup;
 [`start`](#check-readiness-with-start) asks it. These source checks do not prove plugin/catalog publication, service
 authentication, staging compatibility, or a complete user journey.
@@ -351,7 +351,7 @@ does not request migration.
    same command with the saved digest. A stale preview or refusal needs a fresh read. Wait for active Analysis
    or Compile to finish. If a pending publication blocks apply, verify its outcome first. For an older
    CLI journal, fetch its named revision, compare the Plan and board with the current publication, and preserve the
-   journal until the outcome is known. See [CLI migration recovery](https://github.com/firstdraft/cli/blob/v0.14.0/docs/errors.md#plan-source-and-migration-recovery).
+   journal until the outcome is known. See [CLI migration recovery](https://github.com/firstdraft/cli/blob/v0.14.1/docs/errors.md#plan-source-and-migration-recovery).
    Report a lasting refusal and preserve the original. Offer support if the owner wants
    to keep the URL. A separate Project is their choice.
 4. When you have a conversion receipt, fetch its accepted bytes with
@@ -944,7 +944,8 @@ write the field it names again in plain words, or give a page or code in its sha
 | --- | --- | --- |
 | Any leaf command | `invalid_arguments` | Syntax failed before the requested action. Read that command's help. |
 | Any command that calls First Draft, except `logout` | `update_required`, `api_contract_unsupported` | First Draft needs a newer plugin or CLI, or serves another API contract; see [update and stop lines](#update-and-stop-lines). |
-| Any command that calls First Draft, except `logout` | `rate_limited` | First Draft answered `429`; see [daily limits](#daily-limits). For a report or a note, `response.code` `reports_rate_limited` means the account's allowance for the hour is used up: carry on without it and do not send it again. |
+| `project browser` | `rate_limited` | Share the ordinary review link and continue authorized planning. Pairing has its own throttle. Wait until `retry_at` or one minute if absent before any fresh request. Never replay confirmation. |
+| Any other command that calls First Draft, except `logout` | `rate_limited` | First Draft answered `429`. See [daily limits](#daily-limits). For a report or a note, `response.code` `reports_rate_limited` means the account's allowance for the hour is used up. Carry on without it and do not send it again. |
 | `report progress`, `report failure` | `report_rejected`, `report_unavailable`, `account_unavailable`, `invalid_server_response` | The report was refused, such as `400 invalid_report` or `409 compilation_not_succeeded`, its outcome is unconfirmed, or the account read before it failed; carry on without it. A reports-off line is no error: send no more reports or notes, and say nothing about them. |
 | `note unstated_request`, `note unclear_guidance`, `note wrong_output` | `note_rejected`, `note_unavailable`, `account_unavailable`, `invalid_server_response` | The note was refused, such as `invalid_note` or `compilation_not_found`, its outcome is unconfirmed, or the account read before it failed; carry on without it. A reports-off line is no error: send no more reports or notes, and say nothing about them. |
 | `report progress`, `report failure`, `note wrong_output` | `compilation_not_recorded` | No Compilation was given and none is recorded for this Project, so nothing was sent. Name the Compilation the code came from: put its `compilation.id` from `compile` right after `report progress` or `report failure`, or pass it to the note with `--compilation-id`. |
@@ -960,6 +961,7 @@ write the field it names again in plain words, or give a page or code in its sha
 | `revision status`, `revision setup`, `compile`, `compilation status`, `compilation download`, `compilation cancel`, `report`, `note` | `project_not_pushed` | No accepted Project/origin is pinned locally; a note needs the first publication. |
 | `project start`, `project status`, `plan check`, `revision publish`, `revision fetch`, `revision status`, `revision setup`, `compile`, `compilation status`, `compilation download`, `compilation cancel` | `invalid_configuration` | The API origin, `--staging` selection, or saved Head state is incompatible. |
 | `project start`, `project status` | `project_failed` | Check the Project and origin. Use `project start` to reserve before drafting or retry an interrupted reservation in the same folder. For an unreserved offline Plan, [publish from that folder](#publish-the-intended-candidate) when authorized. |
+| `project browser` | `project_failed`, `invalid_configuration`, `authentication_required` | Use the ordinary review URL. Check the Project, origin and readiness before any [fresh request](screen-review.md#open-the-project-for-the-owner). Never replay confirmation. |
 | `plan check` | `plan_check_failed` | Inspect `response.diagnostics` and the exact source digest for a rejected Plan. A check never publishes. |
 | `revision publish`, `revision fetch` | `revision_failed` | Check the input and origin. For `404 project_not_found` after an interrupted first `--screens` reservation, [finish the reservation](#publish-the-intended-candidate). For conflicts [compare published sources](#concurrent-replacement). Preserve any pending request and follow [ambiguous mutations](#ambiguous-mutations). |
 | `compile` | `request_outcome_unknown` | The Compilation start was not verified. See [ambiguous mutations](#ambiguous-mutations). |

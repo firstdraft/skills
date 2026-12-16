@@ -6,9 +6,9 @@ license: "MIT"
 
 # Create a Full-Stack App with First Draft
 
-For a new hosted app with screens, share the live Project URL immediately and open it in the owner's
-in-app browser or, if unavailable, their regular browser. Publish the first useful Screen with a working
-Foundation Plan before inspecting the layout. Show corrections as you work.
+For a new hosted app with screens, [share and open the live Project](references/screen-review.md#open-the-project-for-the-owner)
+immediately. Pair a signed-out in-app browser for read-only review. Publish the first useful Screen
+with a working Plan before layout inspection. Show corrections as you work.
 Develop locally. A Codespace, GitHub repository, and native preview are optional outside the workshop.
 Continue through the first working preview in the same session unless the owner requests less. To resume a
 materialized app's first preview, start at [Hand off the result](#hand-off-the-result).
@@ -26,7 +26,7 @@ Record owner requirements and delegated choices. Compile approval gives no new a
 
 ## Current boundary
 
-Targets plugin 0.14.2, CLI 0.14.0, API 0.12.x, and Plan 0.25.
+Targets plugin 0.14.3, CLI 0.14.1, API 0.12.x, and Plan 0.25.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
