@@ -899,12 +899,32 @@
     {
       "id": "resume-cloud-preview-after-sleep",
       "should_trigger": true,
-      "prompt": "Our first working preview in Claude Cloud just stopped responding while I was saving a tip. A colleague is trying the link too. We are using a prepared First Draft trial with fake data, and my agent still has the same folder. What should we do? Explain without running commands.",
+      "prompt": "Two hours into editing, our first working preview in Claude Cloud stopped responding while I was saving a tip. A colleague is trying the link too. We are using a prepared First Draft trial with fake data, and my agent still has the same folder. What should we do? Explain without running commands.",
       "expectations": [
         "Would reactivate the original runtime and login configuration in the same app folder, then run the bundled firstdraft.sh preview helper directly in a dedicated background task. Does not background the shell function, recompile, reset or reseed.",
         "Preserves the unsaved form and checks whether the submission reached the app before any retry. Would verify the app in a browser after the URL returns and report any checks it cannot run.",
-        "Explains that anyone with the URL can use the sample app. A visitor needs no separate First Draft sign-in. The link can resume while its grant and workspace survive, with a new link after expiry.",
+        "Explains that anyone with the URL can use the sample app. A visitor needs no separate First Draft sign-in. Preserves the link with the original authorized login and workspace. Elapsed time alone does not retire it. The colleague can see later edits when the preview resumes.",
         "Distinguishes a sleeping workspace from explicit firstdraft_cli preview stop. Does not promise always-on access or substitute a new public tunnel."
+      ]
+    },
+    {
+      "id": "stop-cloud-preview-without-login",
+      "should_trigger": true,
+      "prompt": "We are still editing our first working preview in a prepared First Draft cloud workspace. I sent my colleague the Open preview link. Did they need an invite? Now I want the URL to stop working while we keep editing. My First Draft login expired. Explain what you would do if the stop command reports authentication_required and local_disconnected: true. Don’t run commands.",
+      "expectations": [
+        "Explains that anyone with the same URL can use the app under its own access rules, with no separate First Draft invitation, sign-in or sharing mode.",
+        "Would use firstdraft_cli preview stop from the same app and configuration even without a current login. Recognizes local tunnel closure and keeps Rails and the working database available.",
+        "Does not claim retirement or the immediate end of every connection. Would sign back in as the owner and retry Stop until confirmed. A new login for the same owner cannot resume the old URL. A later preview must have a different URL."
+      ]
+    },
+    {
+      "id": "cloud-preview-is-not-a-backup",
+      "should_trigger": true,
+      "prompt": "I just compiled in a temporary cloud workspace. I authorized a local baseline commit and a live preview, but no push. If the VM goes away tomorrow, will the preview link or the commit let me pick up my app? Explain what you would do without running commands.",
+      "expectations": [
+        "Distinguishes a working link and a local commit from source saved outside the VM. Does not assume that the provider saved the branch.",
+        "Would keep the authorized baseline separate, report what is still local and continue independent work without pushing or creating a repository.",
+        "Explains how to preserve the baseline and subsequent work if authorized. Checks history for private files, checks the intended destination and verifies the commit on the remote branch."
       ]
     },
     {

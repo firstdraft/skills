@@ -108,9 +108,14 @@ missing from this list sorts by that date.
 - Existing apps need a Compilation with a reviewed Revision and the original GapSet. Older Plan-only
   builds without a Revision are ineligible. No app code changes are required.
 
-In a supported Linux trial, `firstdraft preview` returns a [temporary development link](skills/create-full-stack-app/references/diagnostics-and-recovery.md#temporary-cloud-preview).
-Anyone with it can use the app. Stick to sample data. If the VM sleeps, ask the agent to bring the app
-back in the same workspace. The link may be reused for up to an hour. `firstdraft preview stop` retires it.
+In a supported Linux trial, the owner asks the agent to start the preview and gets a clickable
+[live development link](skills/create-full-stack-app/references/diagnostics-and-recovery.md#temporary-cloud-preview).
+Anyone with the link can open and use the app without a First Draft invitation or sign-in. Stick to sample
+data. The owner can ask the agent to stop the preview or bring it back in the same workspace if the VM sleeps.
+The link has no time limit. Anyone who kept it can see later edits when it comes back. `firstdraft preview stop`
+tries to close the tunnel first, even when signed out. Retry Stop if First Draft cannot confirm retirement.
+A new preview after Stop gets a new URL. Rails stays available locally until you end the task or the next preview
+takes over.
 
 ## 2026-12-15: Review a Project in a signed-out browser
 

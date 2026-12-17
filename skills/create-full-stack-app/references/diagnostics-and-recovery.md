@@ -184,6 +184,13 @@ already started: follow `current.compilation.id` with `compilation status` inste
 begins `First Draft: FIRSTDRAFT_PLUGIN_VERSION is set but is not a plugin version` means the plugin passed a version
 the CLI cannot read; tell the person, and carry on.
 
+`preview stop` may also write one of these lines before a service refusal:
+
+- `First Draft: Local tunnel closed. Link retirement is unconfirmed.`
+- `First Draft: Could not confirm local disconnection or link retirement.`
+
+Follow the [preview Stop steps](#temporary-cloud-preview) for the local outcome.
+
 ## Daily limits
 
 In any 24 hours, one account can start 50 Compilations and create 20 new Projects. Every Compilation started counts,
@@ -653,6 +660,11 @@ originals. Leave previously untracked planning files, including `implementation-
 authorization covers the file and audience. Preserve unintended originals locally and follow the
 [artifact guidance](modeling-guide.md#learn-from-examples-and-artifacts).
 
+In a cloud workspace, the VM can disappear with its local commits. If the owner authorized a remote
+checkpoint, [check the history and destination](#create-a-github-repository) and save this baseline to
+the approved branch now. Use the provider's branch workflow when needed. Verify the remote commit
+before calling it saved. Otherwise say what is still local and keep working.
+
 On resumption, reuse any baseline already committed. If materialized files and later edits are mixed, isolate the
 verified baseline in the index only if you can do so without capturing later edits or disturbing the owner's staged
 or working changes. Otherwise keep those edits, report the missing checkpoint, and continue the authorized local work.
@@ -766,8 +778,11 @@ preview partial and identify the unwritten or unverified paths.
 
 ### Temporary cloud preview
 
-In a trusted Linux workspace with an enabled trial account, tell the owner that **anyone with this link
-can use and change the app**. Use it for the agreed development preview with disposable data only.
+Start the live preview with the owner's authorization in a trusted Linux workspace with an enabled trial account.
+Explain that **anyone with the link can use the app and change its sample data**. The owner can forward the same
+link or open it in a second browser. Visitors just open the link, with no First Draft invitation or sign-in. The
+app's own access rules still apply.
+Use only disposable data for the agreed preview.
 Keep private work local. Never expose production services, real credentials or personal records.
 This link runs the working app. The signed-in Project review still shows the Plan and Screens.
 Rails uses its test mailer and local uploads here. Verify real delivery separately.
@@ -780,28 +795,36 @@ Rails uses its test mailer and local uploads here. Verify real delivery separate
 2. Start a dedicated background task with `exec sh "<skill-dir>/scripts/firstdraft.sh" preview`.
    Run the helper directly so the task controls the preview process. Backgrounding the
    `firstdraft_cli` shell function can leave the app running when the task stops.
-   Wait for the JSON `preview_url` and `expires_at`. [Check the real journeys](#verify-the-first-preview)
-   before inviting the owner.
-   Open the app in their browser when available and give them a clickable link in chat. The receipt
-   confirms that the gateway reached the app's database check. Report any journeys you couldn't verify.
+   Wait for `preview_url` in the JSON receipt. [Check the real journeys](#verify-the-first-preview)
+   and open the app in the owner’s browser when available. Give them one clickable **Open preview** link in
+   chat. Explain that anyone with the link can see later edits whenever the preview is online. Tell the owner
+   they can ask you to stop the preview or bring it back if the workspace sleeps. The receipt confirms that the
+   gateway reached the app's database check. Report any journeys you couldn't verify.
    The VM needs outbound HTTPS to First Draft and HTTPS and WebSockets to `tunnel.firstdraft.build`.
    If the VM requires its configured HTTPS proxy, launch the CLI on Node 24 with `NODE_USE_ENV_PROXY=1`.
    If the VM blocks the app's hostname, use a local browser check and say which live checks remain.
    Keep credentials and private state out of chat.
-3. Browser traffic may not keep a VM awake. On “bring it back”, reactivate the same workspace and run the
-   same command. It can return the same link before expiry when state survives. Preserve unsaved forms.
-   Check whether an interrupted submission saved before retrying. Do not recompile, reset or reseed to
-   resume. Share the new URL if the old one expired. Links last at most one hour.
-4. When the owner wants to end sharing, run `firstdraft_cli preview stop` from the same app root.
-   Confirm `stopped: true`. Closing a tab or pausing the server leaves the link resumable. A stopped
-   link stays retired.
+3. Keep unsaved forms open. Check the intended change in the original database before retrying any save.
+   The tunnel can recover on its own while Rails keeps running. Browser traffic may not keep the VM awake.
+   On “bring it back”, reactivate the original workspace if needed and repeat step 2. The link has no
+   time limit. Reuse it with the original login, private CLI configuration and app. Never recompile, reset
+   or reseed to resume. If the workspace was lost, explain what survived before offering a new preview.
+4. To end the preview, run `firstdraft_cli preview stop` in the original app and CLI configuration,
+   even if signed out. Confirm `stopped: true`. Existing connections can take time to close.
+   On failure, `local_disconnected: true` or the [line confirming local closure](#update-and-stop-lines)
+   means the local tunnel closed. Link retirement still needs confirmation. If local closure is uncertain,
+   end the original task too. Report what was confirmed, fix the reported problem and retry Stop in place.
+   Stop leaves Rails running locally. End the original task when finished with Rails. Ending
+   the task alone leaves an active link resumable. Starting again after confirmed Stop uses a fresh URL.
 
 If `preview_unavailable` reports `preview_source_mismatch`, compare the app's original GapSet to the
 retained Compilation. When multiple builds match, append `--compilation <uuid>` to the launch command
 with the verified original ID. A Compilation without a reviewed Revision cannot use this preview.
-For `preview_retired` after a new login, confirm `firstdraft_cli preview stop` for the saved link before
-repeating step 2 for a new link. If the trial is disabled or the command is unavailable, continue local
-checks and explain the limit. Never expose another port or start another public tunnel on your own.
+A new CLI login, even for the same owner, cannot resume the old link. For `preview_retired` with a saved
+link, confirm `firstdraft_cli preview stop` before repeating step 2 for a new link. If the old workspace
+is lost, the owner can revoke its original CLI login on `/api-tokens`. Explain that this affects everything
+using that login. If the trial is disabled or the command is unavailable, continue local checks and explain
+the limit. Never expose another port or start another public tunnel on your own.
 
 ### Implementation notes handoff
 
@@ -846,9 +869,9 @@ section and obsolete links, preserving remaining coverage and owner setup. Retir
 notes and keep unresolved work in the README, with any supporting open question linked. Preserve private originals.
 Check the application and tests can run without planning context. For an authorized commit, inspect the staged files
 and commit tree. Verify that a clean checkout can find the topic, its discovery link, and acceptance tests.
-For an authorized remote handoff, also verify the commit reached the destination. Check reachable history before
-sharing. If it contains private material, stop distribution and tell the owner. When the Git workflow is outside the
-request, say which edits are still local.
+For an authorized remote handoff, check reachable history before pushing the working app. If it contains private
+material, stop distribution and tell the owner. Verify the commit reached the approved branch and show the owner
+where to find it. A working preview link does not back up the app. Say which edits are still local.
 
 #### UI continuation
 
