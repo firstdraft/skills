@@ -48,6 +48,7 @@ export async function verifyPackedExecutable(context) {
   assert.equal(preview.status, 0, preview.stderr);
   assert.match(preview.stdout, /firstdraft preview stop/);
   assert.match(preview.stdout, /Anyone with the link/);
+  assert.match(preview.stdout, /Rails keeps running locally/);
   assert(existsSync(path.join(path.dirname(context.executable), "../src/preview.ru")));
 
   const invalidInit = invokeExecutable(
