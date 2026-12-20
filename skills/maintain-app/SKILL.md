@@ -13,12 +13,16 @@ owner with a recorded question.
 
 ## Run the CLI
 
-Run First Draft commands from the application's folder, where you edit and test it. The CLI finds the Project there
-in every layout: from planning state in that folder or its `.firstdraft/design` archive, and otherwise, as in a fresh
-clone or an application compiled with `--output`, from the application's own `.firstdraft/gaps.json`. A planning
-folder elsewhere on this computer gives you only the origin and the Compilation, below. Resolve `<skill-dir>` to the
-absolute directory containing this `SKILL.md`; the helper is the one the authoring Skill uses. Shell functions do not
-persist between tool calls, so define the function in each call.
+Run commands from the application's root. Use the bundled launcher below even if the shell has no
+`firstdraft` executable. Resolve `<skill-dir>` to the directory containing this file and define the helper in
+each shell call. The CLI looks for planning state here or in `.firstdraft/design`, then `.firstdraft/gaps.json`.
+A planning folder elsewhere supplies only the origin and Compilation described below.
+
+For an existing app with neither file, the CLI matches the GitHub origin remote to one of the owner's
+Environments. On `maintenance_target_required`, use the matching URLs or run `firstdraft_cli maintain --targets`.
+Ask the owner to choose if several are plausible. Keep the list private. Pass the selected Project or Environment
+URL with `--project` on every maintain command. Preserve malformed files and tell the owner which file needs repair.
+Never create a Project, publish a Plan or write a GapSet to get past a lookup error.
 
 Choose the Project's origin once, and give it to every First Draft command in the run through `FIRSTDRAFT_API_URL`,
 as the helper function below does: `start`, both login steps, each maintain command, and `report failure`. Setting it
@@ -75,6 +79,22 @@ Draft report or note: describe the defect in your own words, and reproduce it wi
 
 ## Triage the whole index first
 
+Start with `firstdraft_cli maintain --summary` to see all pages grouped by ecosystem, package and manifest.
+Use the regular index and `show` for individual records. Check each advisory ID and source URL independently.
+One change may address several advisories. Grouping gives no permission to resolve them together.
+
+The Environment page lets the owner switch between Automatic (the default) and Manual review. First Draft
+can resolve a closed or merged Dependabot PR, a passing workflow or two consecutive successful checks of one
+monitor between reads. If an item leaves the queue, use `show` to verify its resolution before reporting it.
+Questions and active deferrals block automatic resolution. App errors and alerts still require review.
+
+Use `observation` when present. An open item can already have a passing workflow or a merged or closed PR.
+Compare the source check time, original event and recovery link. If state is unknown, verify it at the source.
+The failure times are distinct observations and may omit attempts. Say when the attempt count is unknown.
+For a scheduled failure, verify a later success of the same operation on the same target before
+using `stopped_occurring`. A missing error, a scheduled retry or a different job's success is insufficient.
+Keep it open when uncertain. For a code fix, still require the regression test and a verified deployment.
+
 Read every open item before fixing any. Items are grouped by exception class and in-app location, so one root cause
 can appear as several items, for example one per caller. Decide for each group:
 
@@ -120,8 +140,8 @@ For each group you fix, on its own branch:
 
 Merge under the owner's policy. Every policy keeps these gates: the error is confirmed in production and recurring;
 the test fails without the fix; checks pass; and no other open pull request or item covers the same group. An item
-seen once has not recurred, so it never merges without a human's approval: wait for more occurrences, or open the
-pull request and ask the owner.
+seen once has not recurred. A burst of reports from one interruption cannot establish recurrence for an automatic
+merge. Verify separate failed attempts or wait for human approval.
 
 Read `.firstdraft/maintain.yml` in the application's root when it exists, and follow it. Unless that file, the
 owner, or the repository's agent guidance sets another policy, use this default. A small fix outside
@@ -156,7 +176,8 @@ For a duplicate, give the cause of the item it duplicates. For an item that stop
 evidence points to, or `unknown` when it points nowhere. A `response.code` of `item_already_resolved` means another
 run resolved it; read the index again.
 
-An item that is not an error still takes a cause. Its title says what it is: `Uptime check failed:`,
+An item that is not an error still takes a cause. Use `observation.signal` when available, even if its title
+has changed to reflect recovery. On older services the title says what it is: `Uptime check failed:`,
 `Heartbeat missed:`, `Security alert:`, `Dependabot alerts are off:`, `Dependabot pull request left open:`,
 `CI failing on the default branch:`, `Core behind the Compiler's pin:`, or a host's memory, disk, or slow queries.
 Every other item is an error, titled with its exception class, or `Message`, and where it happened, such as
@@ -209,6 +230,9 @@ they run out Render suspends every free web service in the workspace until the n
 
 ## Report the run
 
-End with a short report to the owner: what you fixed and merged, what you resolved and why, which pull requests
+Lead with what needs the owner's attention, what was checked and when, and what recovered. Use everyday
+language. Give technical details and source links for anyone who wants to investigate.
+
+End with a short report to the owner covering what you fixed and merged, what you resolved and why, which pull requests
 wait for them, which items you deferred and until when, and what you need from them. Mention items that reopened:
 a reopened error or check means a fix did not hold, but a reopened Core item means the Compiler pins a newer Core.

@@ -26,7 +26,7 @@ Record owner requirements and delegated choices. Compile approval gives no new a
 
 ## Current boundary
 
-Targets plugin 0.14.4, CLI 0.14.2, API 0.12.x, and Plan 0.25.
+Targets plugin 0.14.5, CLI 0.14.3, API 0.12.x, and Plan 0.25.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.

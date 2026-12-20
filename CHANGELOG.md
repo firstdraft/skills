@@ -101,6 +101,17 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-20: Check an existing app and see what recovered
+
+**Skills and CLI — released in plugin 0.14.5.**
+
+- Existing apps can use maintenance without adding First Draft files. Open the monitored repository and ask
+  your coding agent to check it. If more than one Project matches, give it the Environment URL.
+
+The bundled CLI 0.14.3 groups related advisories while keeping each item accessible. The maintenance Skill
+reports what needs your input, what was checked and what recovered. The Environment page offers Manual review
+if you want verified recoveries to stay open.
+
 ## 2026-12-15: Resume a running app from a cloud workspace
 
 **Skills and CLI — released in plugin 0.14.4.**

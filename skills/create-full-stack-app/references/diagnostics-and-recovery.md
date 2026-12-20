@@ -10,8 +10,8 @@ other prefix or suffix, and any interleaved output fail closed. Branch on the ob
 fields rather than the human-readable `detail` or broad process exit status. A successful `compile` or
 `compilation download` may also write the [Compilation record line](#progress-and-failure-reports) on standard error.
 
-This plugin bundles `@firstdraft.com/cli@0.14.2`. Its exact reviewed revision and runtime digest are owned by
-[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.14.4/script/cli-contract/config.mjs)
+This plugin bundles `@firstdraft.com/cli@0.14.3`. Its exact reviewed revision and runtime digest are owned by
+[the CLI contract configuration](https://github.com/firstdraft/skills/blob/claude-v0.14.5/script/cli-contract/config.mjs)
 at this plugin's protected release tag. The version alone does not establish that First Draft accepts this setup;
 [`start`](#check-readiness-with-start) asks it. These source checks do not prove plugin/catalog publication, service
 authentication, staging compatibility, or a complete user journey.
@@ -358,7 +358,7 @@ does not request migration.
    same command with the saved digest. A stale preview or refusal needs a fresh read. Wait for active Analysis
    or Compile to finish. If a pending publication blocks apply, verify its outcome first. For an older
    CLI journal, fetch its named revision, compare the Plan and board with the current publication, and preserve the
-   journal until the outcome is known. See [CLI migration recovery](https://github.com/firstdraft/cli/blob/v0.14.2/docs/errors.md#plan-source-and-migration-recovery).
+   journal until the outcome is known. See [CLI migration recovery](https://github.com/firstdraft/cli/blob/v0.14.3/docs/errors.md#plan-source-and-migration-recovery).
    Report a lasting refusal and preserve the original. Offer support if the owner wants
    to keep the URL. A separate Project is their choice.
 4. When you have a conversion receipt, fetch its accepted bytes with
