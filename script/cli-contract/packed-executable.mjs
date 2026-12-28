@@ -432,7 +432,7 @@ async function verifyPackedGitRootDownload({
 }) {
   const root = path.join(context.installationDirectory, "packed-git-root");
   mkdirSync(root);
-  git(root, ["init", "--quiet"]);
+  git(root, ["init", "--quiet", "--template="]);
   git(root, ["config", "user.name", "First Draft Contract"]);
   git(root, ["config", "user.email", "contract@firstdraft.test"]);
   const originalRemote = "https://github.com/firstdraft-contract/planning.git";
@@ -557,7 +557,7 @@ function verifyPackedRootRefusals({ apiUrl, context, requests }) {
 
   const dirty = path.join(context.installationDirectory, "packed-root-dirty");
   mkdirSync(dirty);
-  git(dirty, ["init", "--quiet"]);
+  git(dirty, ["init", "--quiet", "--template="]);
   git(dirty, ["config", "user.name", "First Draft Contract"]);
   git(dirty, ["config", "user.email", "contract@firstdraft.test"]);
   assert.equal(

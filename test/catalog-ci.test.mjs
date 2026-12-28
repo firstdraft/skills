@@ -38,7 +38,7 @@ test("git scope falls back to full CI without a base or after another file chang
   const root = mkdtempSync(path.join(tmpdir(), "firstdraft-catalog-ci-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
-  git("init", "--quiet");
+  git("init", "--quiet", "--template=");
   git("config", "user.name", "Test");
   git("config", "user.email", "test@example.com");
   mkdirSync(path.join(root, ".claude-plugin"));
@@ -63,7 +63,7 @@ test("CI compares the plugin digest only in a change that edits it", (t) => {
   const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
   const compatibility = (digest) =>
     `${JSON.stringify({ version: "0.8.1", plugin_source: { tarball_sha256: digest } }, null, 2)}\n`;
-  git("init", "--quiet");
+  git("init", "--quiet", "--template=");
   git("config", "user.name", "Test");
   git("config", "user.email", "test@example.com");
   mkdirSync(path.join(root, "release"));
