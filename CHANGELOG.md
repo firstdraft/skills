@@ -63,6 +63,7 @@ missing from this list sorts by that date.
 
 | Release | In use from |
 | --- | --- |
+| `2026-12-30-date-entry` | 2026-12-30 |
 | `2026-12-30-money-forms` | 2026-12-30 |
 | `2026-12-30-app-language` | 2026-12-30 |
 | `2026-12-01-preview-json-utf8` | 2026-12-01 |
@@ -102,6 +103,25 @@ missing from this list sorts by that date.
 | `2026-10-03-accounts-without-verification` | 2026-10-04 |
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
+
+## 2026-12-30: Protect an optional date while editing a form
+
+**Compiler — live on firstdraft.com. Skills — unreleased.**
+
+- Existing apps with optional dates can adopt the [model check](https://firstdraft.github.io/firstdraft/docs/architecture/targets/rails/fields.html#optional-dates)
+  and [form behavior](https://firstdraft.github.io/firstdraft/docs/architecture/targets/rails/ui.html#ownership-and-composition)
+  together. Update the date picker and its fallback. Check the native input on Account Edit too, if present.
+  Erase only the month and try to save. The form should stop. Then clear the whole date and save again.
+  It should stay empty after a reload.
+- Compiler: release `2026-12-30-date-entry`, in use on firstdraft.com from 2026-12-30.
+
+A browser can submit an unfinished date as an empty string. When the browser flags an incomplete entry,
+the form asks the person to finish or clear it. On Edit pages with an optional date, Back reloads the
+record and discards unsaved edits. If Rails casts an impossible date to `nil`, the model adds an error.
+The edit form shows the saved date with that error.
+
+An [Account](skills/create-full-stack-app/references/plan/accounts.md#what-sign-up-asks-for) can require a date
+at sign-up and let the person clear it later.
 
 ## 2026-12-30: Enter amounts with a point or a comma
 

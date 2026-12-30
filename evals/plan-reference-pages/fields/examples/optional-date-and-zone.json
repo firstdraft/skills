@@ -1,0 +1,117 @@
+{
+  "format": "firstdraft.foundation-plan/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails/2026-12-04"
+  },
+  "application": {
+    "key": "club",
+    "name": "Club",
+    "native": {},
+    "delivery": {},
+    "topics": [
+      {
+        "name": "Memberships",
+        "entities": [
+          "membership"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "subject_uuid": "01a2c88a-d6ff-7412-9725-718a5e9361eb",
+        "key": "membership",
+        "name": "Membership",
+        "primary_descriptor": {
+          "system_field": "id"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a2c88a-d700-720a-9a80-3fca6fb3f0e0",
+            "key": "starts_on",
+            "name": "Starts on",
+            "type": "date",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a2c88a-d700-7b65-9eef-32661e0d93f7",
+            "key": "ends_on",
+            "name": "Ends on",
+            "type": "date",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a2c88a-d700-7198-88d0-48b4ad31ea51",
+            "key": "time_zone",
+            "name": "Time zone",
+            "type": "time_zone",
+            "required": false
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index",
+            "show",
+            "new",
+            "create",
+            "edit",
+            "update"
+          ],
+          "index": {
+            "authorization": "public",
+            "projection": [
+              {
+                "field": "membership.starts_on"
+              },
+              {
+                "field": "membership.ends_on"
+              }
+            ]
+          },
+          "show": {
+            "authorization": "public",
+            "projection": [
+              {
+                "field": "membership.starts_on"
+              },
+              {
+                "field": "membership.ends_on"
+              },
+              {
+                "field": "membership.time_zone"
+              }
+            ]
+          },
+          "create": {
+            "authorization": "public",
+            "inputs": [
+              {
+                "field": "membership.starts_on"
+              },
+              {
+                "field": "membership.ends_on"
+              },
+              {
+                "field": "membership.time_zone"
+              }
+            ]
+          },
+          "update": {
+            "authorization": "public",
+            "inputs": [
+              {
+                "field": "membership.starts_on"
+              },
+              {
+                "field": "membership.ends_on"
+              },
+              {
+                "field": "membership.time_zone"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

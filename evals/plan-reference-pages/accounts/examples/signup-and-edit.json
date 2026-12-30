@@ -1,0 +1,135 @@
+{
+  "format": "firstdraft.foundation-plan/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails/2026-12-04"
+  },
+  "application": {
+    "key": "personal_ledger",
+    "name": "Personal Ledger",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a2c819-89da-74b3-a2b4-95f03f787ccb",
+        "key": "user",
+        "name": "User",
+        "primary_descriptor": {
+          "field": "user.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a2c819-89db-72b8-8af2-5c2d1d5e4afe",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a2c819-89db-7dc1-ad50-937bad8dc31d",
+            "key": "opening_balance",
+            "name": "Opening balance",
+            "type": "money",
+            "required": false,
+            "settings": {
+              "currency": "USD"
+            },
+            "validations": [
+              {
+                "subject_uuid": "01a2c819-89db-72f6-98c0-82ccc49213d0",
+                "key": "opening_balance_range",
+                "kind": "comparison",
+                "comparisons": [
+                  {
+                    "operator": "greater_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": "-9999999999.995"
+                    }
+                  },
+                  {
+                    "operator": "less_than_or_equal_to",
+                    "right": {
+                      "kind": "literal",
+                      "value": "9999999999.995"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "subject_uuid": "01a2c856-4534-7614-9437-c96839a9e067",
+            "key": "starts_on",
+            "name": "Starts on",
+            "type": "date",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a2c856-4534-71cc-987d-b3234ec5546a",
+            "key": "nickname",
+            "name": "Nickname",
+            "type": "short_text",
+            "required": false
+          },
+          {
+            "subject_uuid": "01a2c862-0a4b-7577-8f11-a84a6ebf4a5d",
+            "key": "joined_on",
+            "name": "Joined on",
+            "type": "date",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a2c862-0a4b-7458-abcb-a18521419a67",
+            "key": "time_zone",
+            "name": "Time zone",
+            "type": "time_zone",
+            "required": false
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "name": "Email"
+            }
+          ],
+          "sign_in_methods": [
+            {
+              "kind": "password"
+            }
+          ],
+          "registration": {
+            "mode": "self_service",
+            "inputs": [
+              {
+                "field": "user.name",
+                "required": true
+              },
+              {
+                "field": "user.starts_on",
+                "required": true
+              },
+              {
+                "field": "user.opening_balance",
+                "required": true
+              },
+              {
+                "field": "user.nickname",
+                "required": true
+              },
+              {
+                "field": "user.joined_on",
+                "required": true
+              },
+              {
+                "field": "user.time_zone",
+                "required": true
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

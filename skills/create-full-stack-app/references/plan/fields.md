@@ -90,7 +90,7 @@ A plain Field takes no `settings`; analysis rejects one (`foundation_plan.schema
 
 ### Types
 
-| Type | Column | Form control | Shown as | Required check |
+| Type | Column | Scaffold form control | Shown as | Required check |
 | --- | --- | --- | --- | --- |
 | `short_text` | `string` | `text_field` | the text | `presence: true` |
 | `email` | `string` or `citext` | `email_field`, `autocomplete: "email"` | the address as text | `presence: true` when required, plus email syntax validation |
@@ -110,10 +110,16 @@ An optional `date`, `datetime`, `boolean`, or `url` with no value shows "Not set
 codes, and time zones show nothing. `url: true` comes from a generated `app/validators/url_validator.rb` that accepts
 only `http` and `https` addresses with a host.
 
+If the browser flags an incomplete optional `date`, the person must finish or clear it before saving.
+Omitting the Field on update keeps the saved date. An empty string or `nil` clears it. If Rails casts another
+value, such as `2028-02-31`, to `nil`, the model adds an error. The edit form shows the saved date with that error.
+
 Form controls fix some values that an optional Field could otherwise hold:
 
 - **An optional `boolean`** is a check box, so a submitted form stores `false`, never `nil`.
-- **An optional `time_zone`** select has no blank option, so a submitted form always stores a zone.
+- **An optional `time_zone`** has no blank option on a Scaffold form. If the stored zone is unset or missing
+  from the list, the browser selects the first zone. Saving an unrelated edit can store that zone.
+  See [Accounts](accounts.md#what-sign-up-asks-for) for sign-up and Edit details.
 - **An optional `short_text`, `long_text`, `email`, or `url` Field** stores `""` for an empty input without
   `blank_to_null`. An `is_null` Predicate misses those records. Add `["trim", "blank_to_null"]` when a blank
   should mean absence. The `rich_text` type takes no Plan normalization.
@@ -435,8 +441,8 @@ Member.find_or_create_by!(handle: "ada", joined_on: Date.iso8601("2026-03-01"), 
   list item (`_list_item.html.erb`). The form's `datetime_local_field` value is read as UTC; to let people type the
   record's local time, parse it in the controller's create and update with
   `ActiveSupport::TimeZone[time_zone].parse(value)` and fill the edit form with the converted value.
-- **Checking a language code or time zone.** Any string is accepted by the model and by example records. The time zone
-  select offers only real zones; a language code is free text.
+- **Checking a language code or time zone.** Any string is accepted by the model and by example records. The Scaffold
+  select lists Rails time zones. A language code is free text.
 - **Encryption at rest** (`foundation_plan.gap.field_modifier.encrypted_at_rest`). Nothing is generated for it yet;
   the column stores plain text. The generated README lists the Field under "Behavior to write", in "Data":
   "Encryption at rest is not applied." Keep `encrypted_at_rest` in the Plan when the person asks for it, and write
