@@ -114,7 +114,7 @@ it lists none.
 
 | Key | Required | Values | Default | Generates |
 | --- | --- | --- | --- | --- |
-| `field` | one of `field`, `association` | `"<entity>.<field>"` on the Account Entity | | A required sign-up control of the Field's form kind: a text box, a select for an enum, a date picker. |
+| `field` | one of `field`, `association` | `"<entity>.<field>"` on the Account Entity | | A required sign-up control for supported Fields. An enum uses a select, a `date` uses the browser's date input, and a `time_zone` uses a text box. |
 | `association` | one of `field`, `association` | the Account Entity's own Association over its Reference | | Nothing: `foundation_plan.gap.account.partially_generated`. |
 | `required` | yes | `true`, `false` | | Write `true` for a required question. `true`: the control, required even when the Field is optional. `false` adds nothing: on an optional Field there is no control (`foundation_plan.gap.account.partially_generated`; see [Not generated](#not-generated)); on a required Field the control stays. |
 | `default` | no | `{"kind": "literal", "value": …}` | none | Used when the parameter is absent from the request. Generated only on `short_text` and `time_zone` Fields; on another kind it is a `partially_generated` gap. |
@@ -146,6 +146,13 @@ Sign-up shows each supported `required: true` input, then each other supported r
 that the app does not fill itself, then sign-in email, password, and Terms. The app fills a Field that has a `default`, a
 State Machine's starting state, a `secure_token`, a counter, and a position. Optional Fields not listed as inputs
 are not asked for, and appear on `/account` only through a `profile`.
+
+Sign-up can require `user.starts_on` and `user.time_zone` even when both Fields are optional. The default
+**Edit details** form uses the Fields' own `required` settings. The person can clear the date and choose a
+blank time zone. A required date such as `user.joined_on` stays required.
+
+A blank time zone on Edit saves `""`, so an `is_null` condition misses it. Sign-up also accepts text that the
+Edit list lacks. Saving another change can erase that zone. Check the stored value after editing.
 
 | Account Entity Field | Listed as an input | On the sign-up form |
 | --- | --- | --- |

@@ -1,0 +1,9 @@
+{
+  "analyzer_release": "foundation-plan-rails/application-2026-12-12-seed-validation",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-30-date-entry",
+  "status": "valid",
+  "diagnostics": [],
+  "gaps": [],
+  "compile": "succeeded",
+  "readme": []
+}
