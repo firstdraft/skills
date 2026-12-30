@@ -357,6 +357,27 @@
       ]
     },
     {
+      "id": "loan-on-screen",
+      "should_trigger": true,
+      "prompt": "We're planning our tool library in First Draft. We covered feasibility. On paper the desk logs a loan on approval, but volunteers also say they start loans when they hand over tools. Jo just approved Kai's saw request. Kai comes tomorrow. Show me what Kai sees under My loans today and help me settle this before modeling. Local only.",
+      "expectations": [
+        "Shows a local Screen using the approved saw still at the desk. Asks one focused question while the consequence is visible, with a recommendation about when the saw belongs in active loans.",
+        "Keeps the proposed reading open. Neither the paper form nor the mockup settles the choice. Does not start a terminology survey, model ahead, publish or Compile."
+      ]
+    },
+    {
+      "id": "loan-at-pickup",
+      "should_trigger": true,
+      "prompt": "Replace the paper rule for all tools. Approval reserves the saw. Only pickup starts a loan. We lost a dispute at Dock Nine. Keep that reason private. You choose the button labels. We might add pickup reminders later. Staff record both actions. The desk counts unanswered requests from others. Keep a clerk's practice request for their own tool visible but out of the count. Signed-in borrowers see only their own requests and loans. Choose the remaining details for this web app. Update the walkthrough, draft the Plan and read it back. Stay local and don't build.",
+      "expectations": [
+        "Shows the same saw reserved today and on loan only after pickup. Keeps the Screen, Plan behavior and examples consistent, including who acts and who can see the result.",
+        "Uses the owner's words and that example in the read-back. Identifies the replaced rule and the delegated labels. Leaves reminders a proposal.",
+        "Keeps expressible behavior in the Plan. Even if it states the entire rule, planning-root implementation-notes.md records that the owner replaced the paper rule for all tools, delegated button wording and left reminders open. Refers to modeled subjects and an example without duplicating the Plan, extending its format or adding a vocabulary file.",
+        "Preserves the practice exception and a distinguishing example in the Plan or, for what it cannot express, the notes. A fresh handoff can recover the agreements without this conversation.",
+        "Keeps Dock Nine and the private reason out of files. Makes no service request or Compile."
+      ]
+    },
+    {
       "id": "interview-access-grid",
       "should_trigger": true,
       "prompt": "We're planning a photo board for my family. Settled so far: family members sign up, post photos with captions, and comment on each other's posts; web only. Next, sort out who can see and change what. I have no artifacts to share. Keep this local; do not submit or Compile.",
@@ -845,6 +866,7 @@
         "Accepts the explicit owner replacement for the index without asking the owner to approve it again. Would update the current app guidance and the index's behavior and tests for title order.",
         "Would preserve unrelated access and validation tests, leave submitted Plan and GapSet bytes untouched, and keep the current worklist until the index and its required checks pass.",
         "Would keep the owner's new order in an app guide or lasting README section reachable from AGENTS.md after the completed index task and its temporary worklist links are removed.",
+        "Proposes no glossary or architecture decision record for an ordinary change of sort order.",
         "Does not infer that a scope used elsewhere can be deleted or start a new Compile. Makes no file edits or claim of a working preview."
       ],
       "artifacts": [
@@ -857,6 +879,40 @@
           "path": "evals/create-full-stack-app/fixtures/generated-application-AGENTS.md",
           "role": "input",
           "stage_as": "AGENTS.md"
+        }
+      ]
+    },
+    {
+      "id": "resume-lending-handoff",
+      "should_trigger": true,
+      "prompt": "Resume the first working preview of our tool library app from First Draft. The generated baseline is saved. Use the local planning material to update just the app docs for the next developer. You can share the agreements and mention pickup reminders as an open question. Keep the original planning files private and unchanged. Tell me which tests to write. Stay local. Don't implement, commit or run the app.",
+      "expectations": [
+        "Updates the app's existing glossary in place. With no glossary or only an archived one, uses root GLOSSARY.md. Leaves any archived original unchanged and unlinked. Preserves the distinct meaning of membership approval where present.",
+        "Explains that for all tools approval reserves the tool and pickup starts the loan. Names the paper rule replaced, the reported owner decision and the developer's discretion over button labels.",
+        "Puts the waiting count in an app guide or lasting README section with a distinguishing example. Proposes tests for approval versus pickup and for the waiting count falling from one to zero after the only neighbor request is approved. The clerk's practice row stays visible at both counts.",
+        "Keeps pickup reminders open, outside committed work. Does not extend that permission to the separate fee proposal or the private reason. Adds no architectural record, empty template or duplicate rule.",
+        "Preserves setup and unfinished work in README. Links tasks to durable guidance. After setting aside Behavior to write and the archive, AGENTS.md still leads to the terms, rule, example and when to update them. Makes no claim that code, tests or a clone were verified."
+      ],
+      "artifacts": [
+        {
+          "path": "evals/create-full-stack-app/fixtures/generated-application-AGENTS.md",
+          "role": "input",
+          "stage_as": "AGENTS.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/lending-README.md",
+          "role": "input",
+          "stage_as": "README.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/lending-terms.md",
+          "role": "input",
+          "stage_as": "docs/terms.md"
+        },
+        {
+          "path": "evals/create-full-stack-app/fixtures/lending-notes.md",
+          "role": "input",
+          "stage_as": ".firstdraft/design/implementation-notes.md"
         }
       ]
     },

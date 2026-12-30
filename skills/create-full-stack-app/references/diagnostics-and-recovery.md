@@ -830,7 +830,8 @@ the limit. Never expose another port or start another public tunnel on your own.
 
 Recover `implementation-notes.md` for the first preview. Match the actual content to the submitted Plan and Project
 using available identities and sources. For a published Screen selection verify its pinned review, receipt, and
-sources. Inspect the actual app before using the notes. If a consequential choice or source is missing, recover it
+sources. Check the notes for authority, scope and replacements even when the Plan states the rule in full.
+Inspect the actual app before using the notes. If a consequential choice or source is missing, recover it
 or ask a focused question before inventing a replacement. Proceed with routine or delegated choices you can verify.
 
 | Output mode | What carries the notes |
@@ -849,26 +850,39 @@ alone cannot resume an interview.
 
 ### Leave a usable repository
 
-Preserve lasting intent a future developer could not reliably recover from the code, tests, Git, or archived Plan.
-Write one concise current statement in the relevant existing app guide or a focused new page. Link it from the app's
-root `AGENTS.md` if the route is missing. State the constraint and scope, the shareable reason if given, and an
-example when it distinguishes plausible readings. Say what the owner committed to. For delegated choices, name
+Preserve lasting intent a future developer could not reliably recover from the app. Check what is suitable
+for the repository's readers, even if the owner shared it on the Project. Keep one current statement in the
+app. Ensure root `AGENTS.md` links to it and tells the next developer to update it with the behavior and tests.
+
+- Use a glossary only where different readings would change behavior. Update the app's existing glossary
+  or start `GLOSSARY.md` at the app root if there is none. Preserve an archived glossary as planning input.
+  Never use it as the app's link destination. Define terms within their workflow. In an awards pool, a pick
+  is one prediction and a ballot collects a guest's picks. Use those words in the UI, code, checklists and specs.
+- Put product rules in the relevant guide or a lasting README section with an acceptance example. If each
+  award closes separately, announcing Sound locks that pick but still lets guests pick a winner for Editing.
+  Test both outcomes in the app. Keep the closing rule out of the glossary.
+- Consider a short architecture decision record only for a settled, surprising tradeoff that's costly to
+  reverse and has a shareable reason. Explain the choice, alternative and reason. Skip empty templates.
+
+State what the owner requires, where it applies and any shareable reason given. For delegated choices, name
 who can act and the limits of that discretion. Record who suggested the choice only when known and useful.
 Preserve the source of a reported decision. Neither an agent's account of an interview nor approval to Compile
 establishes direct owner confirmation of an individual choice in First Draft.
 
 When the owner replaces a decision, name the earlier instruction and the scope of the change. Keep a trustworthy
 decision or effective date when chronology matters and retain it on republish. Neither a later decision date nor
-a later recording date alone establishes replacement. A newer proposal cannot override a commitment. Mark
-unresolved conflicts in the guide so a future maintainer knows what to ask before changing that behavior. Keep
-independent work moving and cover the behavior in application tests where possible.
+a later recording date alone establishes replacement. A newer proposal cannot override a commitment.
+Mark shareable questions and conflicts as unresolved. Permission to share agreements does not cover proposals.
+Keep independent work moving and cover the behavior in application tests where possible.
 
 Check README's description against the working app. Before clearing a verified item, move any lasting decision
 still recorded only there to its app guide. Update links that would disappear with the list. Remove the empty
 section and obsolete links, preserving remaining coverage and owner setup. Retire duplicate statements in working
-notes and keep unresolved work in the README, with any supporting open question linked. Preserve private originals.
+notes and keep unresolved work in the README, linking only shareable questions. Preserve private originals.
 Check the application and tests can run without planning context. For an authorized commit, inspect the staged files
-and commit tree. Verify that a clean checkout can find the topic, its discovery link, and acceptance tests.
+and commit tree. Use a clean checkout without the conversation, `.firstdraft/` or an older app's `design/`
+archive. Follow the links from `AGENTS.md` to the relevant terms and rules and find the matching acceptance
+tests. Without a commit, check a clean copy of the intended files and report that limit.
 For an authorized remote handoff, check reachable history before pushing the working app. If it contains private
 material, stop distribution and tell the owner. Verify the commit reached the approved branch and show the owner
 where to find it. A working preview link does not back up the app. Say which edits are still local.

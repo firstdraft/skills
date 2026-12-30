@@ -63,8 +63,8 @@ Plan operation, skips the screens, or is modeling a system without screens can g
    [share and open the Project URL](screen-review.md#open-the-project-for-the-owner)
    from `project start` on the first turn. For an explicit workshop, add `?context=workshop` to the first link and
    preserve that context when sharing review links. Invite design exports, screenshots, sample spreadsheets, forms or
-   reports. Read what is already there, including an old Lovable, Claude Design or Figma prototype. If there are
-   no materials, ask the user to describe the idea, or use the description already given. Restate the goal and
+   reports. Read what's there, including any glossary or old Lovable, Claude Design or Figma prototype.
+   If there are no materials, ask about the idea or use the description already given. Restate the goal and
    propose a name. Ask at most two opening questions.
    [Learn from the materials](modeling-guide.md#learn-from-examples-and-artifacts).
 2. **Find one choice worth showing.** Who acts, what do they need to do, and what still happens outside the
@@ -73,8 +73,11 @@ Plan operation, skips the screens, or is modeling a system without screens can g
    recognize a late guest's ballot with one award closed and another open. Tell the owner what is simulated
    and where to look. They can paste a Screen or element reference into chat while you work.
 3. **Grow the walkthrough together.** Inspect the published example and show corrections on the same Project.
-   Ask the first consequential question while the choice is visible. “Can late guests still pick the remaining
-   awards?” Wait if the answer matters to the next step. Otherwise keep working without requiring a response
+   Ask the first consequential question while the choice is visible. When two readings of a word would
+   change what happens, try them on the same example. “Sound has a winner. I'd close just that award so
+   late guests can still vote for Editing. Does ‘closed’ mean the whole ballot?” Use the owner's words on the Screen
+   and [capture the distinction now](modeling-guide.md#retain-implementation-requirements).
+   Wait if the answer matters to the next step. Otherwise keep working without requiring a response
    to each update. Honor a request to hold the view until the owner resumes. Ask one decision at a time using
    [ask, tell, or decide](#ask-tell-or-decide). Raise access or data-loss choices as soon as they matter.
    Follow the same examples through the main journeys, including what changes for the next person. Distinguish
@@ -284,6 +287,7 @@ Ask or tell each unmarked item of meaning or product scope: what is stored, requ
 deletion; access; sign-up; and phone apps. Propose the rest yourself, such as list fields, sample data, and
 appearance. Name every default you told the user, delegated choice, and proposal in the read-back.
 
+- [ ] Consequential terms mean the same thing within each workflow across Screens, Plan and examples.
 - [ ] Records: what each kind of record stores, which values are required, and which must be unique, such as one
       like per person per post.
 - [ ] Links and deletion: which records belong to which, and what happens to them when that record is deleted, by

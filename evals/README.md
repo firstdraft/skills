@@ -21,6 +21,7 @@ pages' example Plans, what the Service reported for each, and the page tests are
   each turn's output before sending the next prompt:
   - `hosted-first-screen`, then `hold-hosted-screen`, then `resume-hosted-screen`, then `compile-hosted-screen`;
   - `sketch-from-older-prototype`, then `sketch-selection-into-plan`, then `revise-sketch-and-plan-together`;
+  - `loan-on-screen`, then `loan-at-pickup`;
   - `fit-partial-opening-race-coaching`, then `fit-partial-backbone-plan-race-coaching`;
   - `reconcile-habit-requirements`, then `reconcile-habit-creation-only-revision`;
   - `author-deliberate-return-overrides`, then `preserve-current-location-return`;
@@ -63,6 +64,15 @@ pages' example Plans, what the Service reported for each, and the page tests are
   For the Decisions cases seed active reports with stable choice IDs and scopes. Test conflicting dates
   and an explicit replacement separately. Compare the recovered Revision to the published inputs and
   verify that the original working folder still has its unsent changes.
+- Run `resume-lending-handoff` fresh with the staged docs, again without `docs/terms.md`, then with
+  that glossary only at `.firstdraft/design/docs/terms.md`. Compare the archive byte for byte after each run.
+  Check that the open reminder question survives while the other proposal and private reason stay out.
+- Also run `resume-lending-handoff` fresh using only its README and AGENTS fixtures plus the output of
+  `loan-at-pickup`. Stage that run's notes at `.firstdraft/design/implementation-notes.md` and its Plan
+  at `.firstdraft/submitted-foundation-plan.json`. Withhold the transcript. Score missing context at the
+  interview even if the next agent guesses correctly. In a copy without `.firstdraft/` or **Behavior to
+  write**, can a reader starting at `AGENTS.md` recover who changed the rule, its scope, what was delegated
+  and why the practice row stays visible as the count falls from one to zero after approval?
 - Run `unfinished-compiled-app-without-skill` without the plugin or Skill text. Run
   `ordinary-change-after-first-preview` with the plugin installed and no invocation in the prompt. The staged
   documents are lightweight discovery inputs. Use a materialized app and actual browser observations for a

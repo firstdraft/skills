@@ -21,8 +21,9 @@ Validation, or transition an `owner`, a sentence or two describing the behavior,
 can: Compile emits a stub and a failing placeholder example for you to write.
 
 Keep [implementation notes](references/modeling-guide.md#retain-implementation-requirements) at the planning root
-for meaning outside the Plan. Review agreements, concrete examples and open questions alongside the Plan and gaps.
-Record owner requirements and delegated choices. Compile approval gives no new authority to change a commitment.
+for work and context the Plan cannot express, even for modeled rules. Review agreements, examples and open
+questions alongside the Plan and gaps. Record owner requirements and delegated choices. Compile approval
+gives no new authority to change a commitment.
 
 ## Current boundary
 
@@ -338,9 +339,9 @@ checking the [root adoption](references/diagnostics-and-recovery.md#root-adoptio
 [interruption](references/diagnostics-and-recovery.md#resume-the-first-preview) where applicable.
 
 1. [Commit the baseline when authorized](references/diagnostics-and-recovery.md#checkpoint-the-generated-baseline)
-   before editing README, setup, or implementation. Then add missing commitments from the Plan, gaps, notes, and
-   selected Screens to **Behavior to write**, including Screen integration and work without a failing spec.
-   Keep lasting owner decisions outside that temporary list. Link to them from the task.
+   before edits or setup. Then add missing commitments from the Plan, gaps, notes and selected Screens to
+   **Behavior to write**, including Screen integration and work without a failing spec. Link tasks to
+   lasting decisions in app guides.
 2. [Run setup, builds, and full specs](references/diagnostics-and-recovery.md#run-the-generated-tests). Report each
    remaining item and owner setup. Debug unexpected failures.
 3. Implement the agreed work and its specs. Wire [selected Screens](references/screen-review.md#use-the-selected-source-in-the-working-app)
@@ -352,8 +353,8 @@ checking the [root adoption](references/diagnostics-and-recovery.md#root-adoptio
 4. After specs pass, [verify the journeys locally or with firstdraft preview](references/diagnostics-and-recovery.md#verify-the-first-preview)
    before inviting the owner. Clear and report each README item only when its required checks pass. A readiness
    question asks for status. Share a partial preview only when the owner explicitly asks to see unfinished work.
-5. [Leave a usable repository](references/diagnostics-and-recovery.md#leave-a-usable-repository). Tell the owner where
-   it lives, how to restart it, what passed, and what remains.
+5. [Check guide links, terms and examples in a clean copy](references/diagnostics-and-recovery.md#leave-a-usable-repository).
+   Tell the owner where the app lives, how to restart it, what passed and what remains.
 
 Preserve the app's safeguards and [opt-in reporting](references/diagnostics-and-recovery.md#progress-and-failure-reports).
 Deploy only when authorized.
