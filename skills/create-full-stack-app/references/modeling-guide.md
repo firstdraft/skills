@@ -189,7 +189,8 @@ extend `db/seeds/development.rb`; keep demo Accounts out of all-environment seed
 Maintain `implementation-notes.md` at the planning workspace root as the conversation establishes what the Plan
 cannot express. Keep it in three lists, then the after-Compile steps:
 
-- `## What First Draft builds`: a line or two naming the Plan and its gaps file; do not copy them.
+- `## What First Draft builds`: name the Plan and its gaps file. Link decision context to the relevant Plan
+  subjects without copying their rules.
 - `## What is built otherwise`: each agreed requirement outside the Plan, with relevant Entities or interactions,
   shareable rationale, and a few acceptance examples; and each part of the idea that First Draft does not cover, with
   where it will be built, such as native Swift in the generated `ios/` project.
@@ -197,11 +198,14 @@ cannot express. Keep it in three lists, then the after-Compile steps:
   each unresolved question or proposal.
 - `## After Compile`: the applicable [after-Compile checklist](interview.md#after-compile-checklist).
 
-Keep it concise and revise it when the user's decisions change. Record references to the selected Screen source.
-For consequential choices, distinguish what the owner requires from what they left open. Record who may change
-it and within what limits, when known. Distinguish a suggestion from an owner accepting it. Attribute an earlier
-agent's report to that agent and leave unknown origins unknown. Leave private sources and interview transcripts
-in their existing private locations.
+Even when the Plan states the whole rule, keep its decision context current as the owner settles or changes it.
+For consequential choices, briefly note who decided, the scope, what the choice replaces and who may change
+what within delegated limits. Attribute earlier reports to their source. Leave unknown origins unknown.
+Treat inferences as proposals. Keep private sources, rationale and transcripts out.
+
+When a term affects behavior or changes meaning, update the affected Screens, Plan names, rules and examples
+together. Refer to the selected Screen source and a distinguishing example in the notes. Qualify a term by
+workflow if it has more than one meaning. Use only material cleared for each audience.
 
 For example, an agreed CSV import may need to preview all row errors before saving anything and save a valid file
 as one transaction. Record examples such as "one invalid row leaves all records unchanged" and "a valid file saves
@@ -221,7 +225,8 @@ Keep these outcomes distinct:
 | Explicit user exclusion | Honor the agreed scope and retain the exclusion in the existing decisions/read-back; do not reintroduce it during a later revision. |
 
 Notes may refer to a structured subject or its gap, but do not duplicate the Plan or keep a gap list in the notes.
-Before Compile, summarize outstanding agreed behavior and open questions during the existing semantic read-back.
+Before Compile, check that the Plan and notes together preserve that context without the conversation.
+Summarize outstanding agreed behavior and open questions during the existing semantic read-back.
 Use the [output-mode handoff](diagnostics-and-recovery.md#implementation-notes-handoff) to recover these agreements
 for the first preview. Keep lasting intent in [the app's own guidance](diagnostics-and-recovery.md#leave-a-usable-repository)
 so a later developer can work from a clone. App setup, runtime, and tests must remain independent of removable
@@ -674,6 +679,8 @@ The read-back reviews the reconciled candidate; it is not a last-minute authorin
 identity and present remaining concerns as warnings. Do not require a candidate edit without a user correction,
 a confirmed product decision, or a demonstrated diagnostic.
 
+Use the owner's terms in the relevant part of the read-back. Show the consequence with the same example,
+including what changed. Distinguish confirmed answers, delegated choices and proposals.
 Write it for a reader who is not technical, in this order:
 
 1. What First Draft builds, as a plain-language summary: what the app is for and who uses it; each kind of record

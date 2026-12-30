@@ -101,6 +101,18 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-30: Keep the owner's terms from Screen to app
+
+**Skills — unreleased.**
+
+- Existing apps can update their glossary or start `GLOSSARY.md` at the app root if they have none.
+  Only do this when different readings would change how the app works.
+
+When an award closes, can a guest still change picks for other awards? Your agent can show the ballot
+and walk through what the guest can do. It carries the distinction into the review and
+[app guidance](skills/create-full-stack-app/references/diagnostics-and-recovery.md#leave-a-usable-repository)
+so another developer can find the answer without the planning conversation.
+
 ## 2026-12-20: Check an existing app and see what recovered
 
 **Skills and CLI — released in plugin 0.14.5.**
