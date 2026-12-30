@@ -63,6 +63,8 @@ missing from this list sorts by that date.
 
 | Release | In use from |
 | --- | --- |
+| `2026-12-30-money-forms` | 2026-12-30 |
+| `2026-12-30-app-language` | 2026-12-30 |
 | `2026-12-01-preview-json-utf8` | 2026-12-01 |
 | `2026-11-30-cloudinary-url-template` | 2026-12-01 |
 | `2026-11-30-node-24-22-3` | 2026-12-01 |
@@ -101,17 +103,33 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-30: Enter amounts with a point or a comma
+
+**Compiler — live on firstdraft.com. Skills — unreleased.**
+
+- Existing apps can adopt the [Money example](skills/create-full-stack-app/references/plan/money-fields.md#generates).
+  Update the inputs, model writers, validations and translations together. Check that `12,50` and `12.50`
+  save the same amount and `12.500` prompts for correction.
+- Compiler: release `2026-12-30-money-forms`, in use on firstdraft.com from 2026-12-30.
+
+With this Compiler change, Money Fields use text inputs labeled with the currency and preserve the entry on
+errors. Plan amounts still use canonical decimal strings.
+
 ## 2026-12-30: Keep the owner's terms from Screen to app
 
-**Skills — unreleased.**
+**Compiler — live on firstdraft.com. Skills — unreleased.**
 
 - Existing apps can update their glossary or start `GLOSSARY.md` at the app root if they have none.
   Only do this when different readings would change how the app works.
+- Compiler: release `2026-12-30-app-language`, in use on firstdraft.com from 2026-12-30.
 
 When an award closes, can a guest still change picks for other awards? Your agent can show the ballot
 and walk through what the guest can do. It carries the distinction into the review and
 [app guidance](skills/create-full-stack-app/references/diagnostics-and-recovery.md#leave-a-usable-repository)
 so another developer can find the answer without the planning conversation.
+
+In new Rails apps, `AGENTS.md` asks the next developer to trace an example when a rule changes
+and update the affected screens, code, tests and docs together.
 
 ## 2026-12-20: Check an existing app and see what recovered
 

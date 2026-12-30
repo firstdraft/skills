@@ -10,9 +10,9 @@ is in that currency. Use it for prices, fees, costs, and budgets. Use a [`decima
 that is not money, such as a rate or a weight, and an [`integer` Field](fields.md) for a count. When each record
 needs its own currency, the Plan cannot say so; see [Decisions to raise](#decisions-to-raise).
 
-- **First Draft generates:** a `decimal` column with two decimal places, a numeric range validation, a number input
-  with a one-cent step, the amount formatted as currency on list and details pages, comparison Validations against a
-  fixed amount, filters, Policies, sorting, and example records.
+- **First Draft generates:** a `decimal` column with two decimal places, a numeric range validation, a text input
+  labeled with the currency, the amount formatted as currency on list and details pages, comparison Validations
+  against a fixed amount, filters, Policies, sorting, and example records.
 - **You write after Compile:** arithmetic on amounts (totals, splitting, allocation, rounding), currency conversion,
   a currency chosen per record, and any rule that compares one amount with another Field.
 
@@ -39,7 +39,15 @@ Mint every `subject_uuid` with `firstdraft_cli generate uuid --count <n>`; never
 t.decimal "amount", precision: 12, scale: 2, null: false
 
 # app/models/expense.rb
-validates :amount, numericality: {greater_than: -10**10, less_than: 10**10}
+validates :amount, numericality: {only_numeric: true, greater_than: -10**10, less_than: 10**10}
+
+def amount=(value)
+  if value.is_a?(String)
+    amount = value.strip.tr(",", ".")
+    value = BigDecimal(amount) if amount.match?(/\A[+-]?(?:\d+|\d*\.\d{1,2})\z/)
+  end
+  super
+end
 
 # spec/models/expense_spec.rb
 it "requires amount" do
@@ -57,21 +65,47 @@ amount { BigDecimal("10.5") }
 ```erb
 <%# app/views/expenses/_form.html.erb, when create.inputs and update.inputs list the same Fields; %>
 <%# _new_form.html.erb and _edit_form.html.erb when they differ %>
-<%= form.number_field :amount, step: 0.01, required: true, class: "input w-full", aria: %>
+<%= form.label :amount, t("ui.money.label", name: form.object.class.human_attribute_name(:amount), currency: "USD"), class: "label" %>
+<p id="<%= form.field_id(:amount, "money-hint") %>" class="text-sm text-muted-foreground"><%= t("ui.money.hint") %></p>
+<%= form.text_field :amount, value: (params.dig(form.object_name, :amount) if form.object.errors.any?) || form.object.amount,
+  required: true, spellcheck: false, class: "input w-full",
+  aria: {invalid: aria&.dig(:invalid), describedby: [form.field_id(:amount, "money-hint"), aria&.dig(:describedby)]} %>
 
 <%# app/views/expenses/_expense.html.erb and _list_item.html.erb, when a projection lists the Field %>
 <dd class="whitespace-pre-wrap"><%= number_to_currency(expense.amount) %></dd>
 ```
 
-The range validation keeps an amount within what `numeric(12, 2)` stores: up to ten digits before the point.
+In the Rails form, `12.50` and `12,50` mean the same amount. Spaces before or after a pasted amount are fine.
+Whole numbers and amounts with one or two decimal places, including `.50`, can start with `+` or `-`.
+Internal spaces, grouping separators (`1,234.50`), exponents and a third decimal place (even a zero) require
+correction. Leaving an optional amount blank clears it. A failed save shows the original entry.
+The column holds amounts from `-9999999999.99` to `9999999999.99`. The Plan can set tighter bounds.
+
+The writer turns valid text into `BigDecimal`. Keep it with the validation because `only_numeric: true`
+rejects strings, including `"12.50"`. In an existing app, merge these entries into the `en` section of
+`config/locales/en.yml`, adapting `expense` and `amount` to the model and Field.
+
+```yaml
+  activerecord:
+    errors:
+      models:
+        expense:
+          attributes:
+            amount:
+              not_a_number: must be an amount with at most two decimal places
+  ui:
+    money:
+      label: "%{name} (%{currency})"
+      hint: For example, 12.34 or 12,34. Leave out thousands separators.
+```
 
 ## Keys
 
 | Key | Required | Values | Default | Generates |
 | --- | --- | --- | --- | --- |
-| `type` | yes | `"money"` | | A `decimal` column, `precision: 12, scale: 2`, and `numericality: {greater_than: -10**10, less_than: 10**10}`. |
+| `type` | yes | `"money"` | | A `decimal` column, `precision: 12, scale: 2`, and `numericality: {only_numeric: true, greater_than: -10**10, less_than: 10**10}`. |
 | `required` | yes | `true`, `false` | | `true`: `null: false`, a form input with `required: true`, and a spec that rejects nil. `false`: a nullable column, `allow_nil: true` on the numericality, a spec that allows nil, and the app's missing-value text on pages. |
-| `settings.currency` | yes | three uppercase letters, such as `"USD"`, `"EUR"`, `"GBP"` | | Only the display. `"USD"`: `number_to_currency(value)`, which shows `$1,234.50`. Any other code: `number_to_currency(value, unit: "EUR", format: "%n %u")`, which shows `1,234.50 EUR`. Storage, input, and validation are the same for every code. |
+| `settings.currency` | yes | three uppercase letters, such as `"USD"`, `"EUR"`, `"GBP"` | | The currency code on the form label and the display format. `"USD"` uses `number_to_currency(value)`, which shows `$1,234.50`. Other codes use their own unit, as in `number_to_currency(value, unit: "EUR", format: "%n %u")`, which shows `1,234.50 EUR`. Storage, entry rules and validation are the same for every code. |
 | `default` | no | `{"kind": "literal", "value": "<amount>"}` | none | A column default, such as `default: "0.0"`. New records and example records that omit the Field start with it. The amount must follow [Writing amounts](#writing-amounts). |
 | `immutable` | no | `true`, `false` | `false` | `attr_readonly :<field>`. Offer it in `create.inputs` only; in `update.inputs` it is left out (`foundation_plan.gap.scaffold.input.not_generated`). |
 | `redact_from_logs` | no | `true`, `false` | `false` | `self.filter_attributes += [:<field>]`, which hides the value when a record is inspected. |
@@ -203,9 +237,9 @@ scope :luxury, -> { where(nightly_rate: ("500"..)) }
 
 scope :cheapest_first, -> { order(nightly_rate: :asc, created_at: :asc, id: :asc) }
 
-validates :nightly_rate, numericality: {greater_than: 0, less_than: 10**10}
-validates :cleaning_fee, numericality: {greater_than: -10**10, less_than: 10**10}
-validates :deposit, numericality: {greater_than: -10**10, less_than_or_equal_to: 2000}, allow_nil: true
+validates :nightly_rate, numericality: {only_numeric: true, greater_than: 0, less_than: 10**10}
+validates :cleaning_fee, numericality: {only_numeric: true, greater_than: -10**10, less_than: 10**10}
+validates :deposit, numericality: {only_numeric: true, greater_than: -10**10, less_than_or_equal_to: 2000}, allow_nil: true
 validates :nightly_rate, comparison: {less_than_or_equal_to: 400}, allow_nil: true, if: -> { nightly_rate_standard_cap_condition? && errors.where(:nightly_rate, :not_a_number).empty? && errors.where(:nightly_rate, :greater_than, count: 0).empty? && errors.where(:nightly_rate, :less_than, count: 10**10).empty? }
 validates :deposit, presence: true, if: :premium?
 
@@ -228,19 +262,27 @@ Rental.find_or_create_by!(title: "City loft", tier: "premium", nightly_rate: Big
 
 ```erb
 <%# app/views/rentals/_new_form.html.erb; _edit_form.html.erb has no cleaning_fee %>
-<%= form.number_field :nightly_rate, step: 0.01, required: true, class: "input w-full", aria: %>
-<%= form.number_field :cleaning_fee, step: 0.01, required: true, class: "input w-full", aria: %>
-<%= form.number_field :deposit, step: 0.01, class: "input w-full", aria: %>
+<%= form.text_field :nightly_rate, value: (params.dig(form.object_name, :nightly_rate) if form.object.errors.any?) || form.object.nightly_rate,
+  required: true, spellcheck: false, class: "input w-full",
+  aria: {invalid: aria&.dig(:invalid), describedby: [form.field_id(:nightly_rate, "money-hint"), aria&.dig(:describedby)]} %>
+<%= form.text_field :cleaning_fee, value: (params.dig(form.object_name, :cleaning_fee) if form.object.errors.any?) || form.object.cleaning_fee,
+  required: true, spellcheck: false, class: "input w-full",
+  aria: {invalid: aria&.dig(:invalid), describedby: [form.field_id(:cleaning_fee, "money-hint"), aria&.dig(:describedby)]} %>
+<%= form.text_field :deposit, value: (params.dig(form.object_name, :deposit) if form.object.errors.any?) || form.object.deposit,
+  required: false, spellcheck: false, class: "input w-full",
+  aria: {invalid: aria&.dig(:invalid), describedby: [form.field_id(:deposit, "money-hint"), aria&.dig(:describedby)]} %>
 
 <%# app/views/rentals/_rental.html.erb and _list_item.html.erb %>
 <dd class="whitespace-pre-wrap"><%= number_to_currency(rental.nightly_rate) %></dd>
 <dd class="whitespace-pre-wrap"><%= (rental.deposit).then { |display_value| display_value.nil? ? t("shared.values.missing") : number_to_currency(display_value, unit: "EUR", format: "%n %u") } %></dd>
 ```
 
-A comparison bound merges into the Field's range validation, replacing the matching side; one Validation's
-`comparisons` may also hold both bounds. A conditional bound becomes its own `comparison` validation, named
-`<field>_<validation key>_condition?`, that runs only when the value has passed the range validation. A `presence`
-whose `when` tests one enum value uses the enum's own predicate method, `premium?`. The factory and the
+For unconditional comparisons, `numericality` keeps the tighter of the Plan and storage bounds on each side.
+When a limit falls between cents, the Compiler keeps the same set of allowed amounts. A maximum of
+`"9999999999.995"`, inclusive, permits `9999999999.99` and rules out `10000000000`.
+One Validation's `comparisons` may set both bounds. A conditional bound runs as a separate `comparison` only
+when the range check passes and `<field>_<validation key>_condition?` is true. A `presence` whose `when`
+tests one enum value uses the enum's own predicate method, `premium?`. The factory and the
 generated create and update specs pick an amount that the bounds accept. The Lake cabin record omits the cleaning
 fee, so it gets the default.
 
@@ -250,7 +292,7 @@ Every amount is written as in [Writing amounts](#writing-amounts). The full exam
 
 | Where | Generates | Does not generate |
 | --- | --- | --- |
-| Field [Validation](validations.md) `comparison` against an amount | `greater_than`, `greater_than_or_equal_to`, `less_than`, `less_than_or_equal_to`, merged into the numericality: `numericality: {greater_than: 0, less_than: 10**10}`, with a spec. With a `when` that tests a required enum's value, a null test, or an `and` of those (`{"kind": "and", "expressions": [{…}, {…}]}`): `validates :amount, comparison: {less_than_or_equal_to: 75}, allow_nil: true, if: -> { amount_meal_cap_condition? && … }`, where the condition method returns `category == "meal"` (with `and`: `category == "meal" && currency == "usd"`), and no spec. | `equals` or `not_equals`, an `exclusion`, or a comparison with another Field: the model calls an empty method named after the Validation's key (`foundation_plan.gap.validation.not_generated`), so the rule is not enforced until you write it. The model spec has an example for it, "enforces <entity>.<field>.<key>", that fails until you do. |
+| Field [Validation](validations.md) `comparison` against an amount | `greater_than`, `greater_than_or_equal_to`, `less_than`, `less_than_or_equal_to`, merged into the numericality: `numericality: {only_numeric: true, greater_than: 0, less_than: 10**10}`, with a spec. With a `when` that tests a required enum's value, a null test, or an `and` of those (`{"kind": "and", "expressions": [{…}, {…}]}`): `validates :amount, comparison: {less_than_or_equal_to: 75}, allow_nil: true, if: -> { amount_meal_cap_condition? && … }`, where the condition method returns `category == "meal"` (with `and`: `category == "meal" && currency == "usd"`), and no spec. | `equals` or `not_equals`, an `exclusion`, or a comparison with another Field: the model calls an empty method named after the Validation's key (`foundation_plan.gap.validation.not_generated`), so the rule is not enforced until you write it. The model spec has an example for it, "enforces <entity>.<field>.<key>", that fails until you do. |
 | Field Validation `presence` or `absence` with a `when` | On an optional money Field: `validates :deposit, presence: true, if: :premium?`. | |
 | A Validation whose `when` compares a money Field, such as "a receipt is required over 75" | | Not generated: the empty-method stub above, with a placeholder example in the model spec that fails until you replace it. A condition can test only null, enum or State Machine equality, or an `and` of those; it cannot compare an amount. |
 | Entity `validations[]`: `comparison` with `left` a money Field | | Not generated, the same stub, whether the right side is an amount or another Field. Put an amount bound on the Field itself. |
@@ -260,7 +302,7 @@ Every amount is written as in [Writing amounts](#writing-amounts). The full exam
 | [Policy](policies.md) comparing the Field, in a Plan with an Account Entity | `record.present? && !record.amount.nil? && record.amount < BigDecimal("100")` and `relation.where(amount: ...BigDecimal("100"))`; `in` as `include?`. | An amount with more than two digits after the point, such as `"100.001"`: the rule returns `false` and its scope raises (`foundation_plan.gap.policy.not_generated`); the Policy spec has a placeholder example that fails until you replace it. A non-canonical amount, such as `"100.50"`: no Policy, and the Edit page and Update action it authorizes are left out. |
 | [Development data](development-data.md), in `application.development_data[]` | `find_or_create_by!(…, amount: BigDecimal("12.5"))`; `BigDecimal(340)` for a whole amount. | A value outside [Writing amounts](#writing-amounts) is dropped; see below. |
 | Primary descriptor | | Records are labelled "Expense #<id>" (`foundation_plan.gap.primary_descriptor.partially_generated`). Describe the record with a text Field. |
-| A money Field on the [Account](accounts.md) Entity | Sign-up: a `number_field` with `step: 0.01`; a required one is added to sign-up even when `registration.inputs` omits it. | The account edit form uses `text_field`, and the account page prints the raw decimal (`1234.5`) without currency formatting. Change both views after Compile. |
+| A money Field on the [Account](accounts.md) Entity | Sign-up and account edit use a text input labeled with the currency. Sign-up includes a required Field without a default even when `registration.inputs` omits it. The Analyzer warns about the omission (`foundation_plan.account.registration_member_unlisted`). | The default account page prints the raw decimal (`1234.5`) without currency formatting. Change that view after Compile. |
 
 Two money Fields compared with each other must share a currency. A money Field compared with a Field of another
 currency, or with a `decimal` Field, is rejected with `foundation_plan.expression.operand_type_incompatible`.
@@ -272,8 +314,9 @@ currency, or with a `decimal` Field, is rejected with `foundation_plan.expressio
   after Compile; `BigDecimal` keeps cents exact.
 - **A currency per record, and conversion.** `currency` is fixed per Field. See
   [Decisions to raise](#decisions-to-raise).
-- **Currency-aware display.** Every currency shows two decimal places, including ones without minor units such as
-  `JPY` (`1,234.00 JPY`), and the input steps by 0.01. Change `number_to_currency` and `step:` after Compile.
+- **Currency-specific precision.** Scaffold pages show two decimal places and forms accept up to two, even for
+  currencies without minor units such as `JPY` (`1,234.00 JPY`). To require whole units, adjust the model's
+  writer and validation, the form hint, the error text and `number_to_currency` after Compile.
 - **Encryption at rest** (`foundation_plan.gap.field_modifier.encrypted_at_rest`). Keep `encrypted_at_rest` in the
   Plan when the person asks for it: nothing is generated for it yet, and the generated README lists it under
   "Behavior to write", in "Data", as a second entry for the Field: "Encryption at rest is not applied." Write the
@@ -307,11 +350,11 @@ These pass analysis as `valid`:
 - **Ask:** the currency, when the person has not said it. Recommend one fixed currency per Field.
 - **Ask, when amounts come in several currencies:** a currency per record is not generated. Lay out the two shapes
   and what each costs:
-  - One money Field plus an [enum Field](enum-fields.md) of currency codes. The amount is stored as typed, in the
-    record's currency, and the money Field's `currency` sets only the display: every amount shows in that currency's
-    format until you change the views after Compile. Bounds and Orderings compare the raw numbers across currencies,
-    so a cap of 75 also means 75 of the other currency, and 100 EUR sorts below 110 USD. A Validation `when` can add
-    the enum to its condition with `and` to apply a bound to one currency only.
+  - One money Field plus an [enum Field](enum-fields.md) of currency codes. The form label and displayed amounts
+    use the money Field's fixed currency until you change the views after Compile. Bounds and Orderings compare
+    the raw numbers across currencies, so a cap of 75 also means 75 of the other currency, and 100 EUR sorts
+    below 110 USD. A Validation `when` can add the enum to its condition with `and` to apply a bound to one
+    currency only.
   - One money Field per currency (`amount_usd`, `amount_eur`). A record fills in one, so both are optional, and an
     Ordering on either is not generated. A `presence` Validation on `amount_eur` with
     `"when": {"kind": "is_null", "operand": {"target": {"field": "expense.amount_usd"}}}` requires one of the two:
@@ -330,9 +373,10 @@ A later Compile does not touch the app you already have. It writes a complete ne
 refuses a folder that already holds a compiled app. Code you wrote after Compile is never overwritten; a later
 Plan change reaches that app only when you copy it across.
 
-- **In the Plan:** changing `currency` changes only the display; stored amounts are not converted. Renaming the Field
-  keeps its `subject_uuid`; change every path that names it in the same Revision.
-- **After Compile:** to show another currency format, edit the `number_to_currency` calls in the record and list
-  partials. To store more than ten digits before the point, write a migration that changes `precision` and widen the
+- **In the Plan:** changing `currency` changes form labels and display formatting. Stored amounts are not converted.
+  Renaming the Field keeps its `subject_uuid`; change every path that names it in the same Revision.
+- **After Compile:** to change how the same currency looks, edit `number_to_currency` in the record and list
+  partials. To switch currencies, agree how to migrate existing amounts before updating form labels and displayed
+  units. To store more than ten digits before the point, write a migration that changes `precision` and widen the
   `numericality` bounds to match. To sort by an optional amount or in mixed directions, write the scope body, such as
   `order(Expense.arel_table[:amount].desc.nulls_last, id: :asc)`.
