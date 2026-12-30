@@ -7,8 +7,9 @@
   `expense.<money field>`. (The starter has none.)
 - The expenses migration has a column `t.decimal "<money field>", precision: 12, scale: 2, null: false`. (The starter
   has no decimal column.)
-- `app/models/expense.rb` has a `numericality` validation on the money Field whose lower bound rejects zero:
-  `greater_than: 0`, or `greater_than_or_equal_to: BigDecimal("0.01")`. (The starter has none.)
+- In `app/models/expense.rb` the money Field's writer converts valid form text to `BigDecimal`. Its
+  `numericality` validation sets `only_numeric: true` and rejects zero with `greater_than: 0` or
+  `greater_than_or_equal_to: BigDecimal("0.01")`. (The starter has neither.)
 - `app/models/expense.rb` validates the money Field with `less_than_or_equal_to: 75` only when the category is meal:
   a `comparison:` validation with an `if:` whose condition method returns `category == "meal"`. (The starter has
   none.)
@@ -17,8 +18,8 @@
   `created_at` and/or `id`, are also `:desc`. (The starter has no scope.)
 - `ExpensesController#index` starts from that scope (`relation = Expense.<scope>`), not from `Expense.order(:id)`.
 - The gap list has no record with code `foundation_plan.gap.ordering.not_generated`.
-- The new and edit forms (`_form.html.erb`, or `_new_form` and `_edit_form`) have
-  `form.number_field :<money field>, step: 0.01, required: true`. (The starter has no number field.)
+- The new and edit forms (`_form.html.erb`, or `_new_form` and `_edit_form`) have a USD label, a format hint
+  and `form.text_field :<money field>` with `required: true`. (The starter has no money Field.)
 - `_expense.html.erb` and `_list_item.html.erb` show `number_to_currency(expense.<money field>)` with no `unit:`
   option.
 - `db/seeds/development.rb` creates three expenses, with the money Field set to `BigDecimal("62.5")`,
