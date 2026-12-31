@@ -1,6 +1,6 @@
 {
   "analyzer_release": "foundation-plan-rails/application-2026-12-12-seed-validation",
-  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-30-date-entry",
+  "compiler_release": "foundation-plan-rails/compiler-application-2026-12-30-time-zone-forms",
   "status": "valid",
   "diagnostics": [],
   "gaps": [
@@ -19,6 +19,18 @@
       "group": "Data",
       "title": "`user.opening_balance`",
       "file": "app/models/user.rb"
+    },
+    {
+      "section": "Test coverage to complete",
+      "group": null,
+      "title": "Account registration: persists submitted registration values",
+      "file": "spec/requests/account_registration_spec.rb"
+    },
+    {
+      "section": "Test coverage to complete",
+      "group": null,
+      "title": "Account registration: rejects registration without Terms",
+      "file": "spec/requests/account_registration_spec.rb"
     }
   ]
 }
