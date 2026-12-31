@@ -27,7 +27,7 @@ gives no new authority to change a commitment.
 
 ## Current boundary
 
-Targets plugin 0.14.5, CLI 0.14.3, API 0.12.x, and Plan 0.25.
+Targets plugin 0.14.6, CLI 0.14.3, API 0.12.x, and Plan 0.25.
 
 - Bounded generation includes Web Accounts/Policies/Scaffolds, development data, and selected iPhone/Android
   clients. [Appearance](references/plan/appearance.md) sets web themes and native colors.
