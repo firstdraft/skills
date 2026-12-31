@@ -105,6 +105,18 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-30: Check Account pickers and unique indexes
+
+**Skills — unreleased.**
+
+- Existing apps can check which Accounts each form offers and accepts. For a uniqueness rule left out of the
+  model, check the schema for a matching unique index and test that the app rejects duplicates.
+
+The [Scaffold forms reference](skills/create-full-stack-app/references/plan/scaffold-forms.md#keys) now explains
+when a picker offers every Account and when the form asks for an exact sign-in email. The
+[uniqueness reference](skills/create-full-stack-app/references/plan/validations.md#uniqueness) explains why a
+`long_text` Field gets no unique index even for an unconditional rule. These corrections change no generated code.
+
 ## 2026-12-30: Preserve a blank or unlisted time zone
 
 **Compiler — live on firstdraft.com. Skills — unreleased.**

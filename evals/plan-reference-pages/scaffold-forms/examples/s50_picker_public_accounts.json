@@ -1,0 +1,139 @@
+{
+  "format": "firstdraft.foundation-plan/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails/2026-12-04"
+  },
+  "application": {
+    "key": "purchasing",
+    "name": "Purchasing",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a2c9a3-ec3b-7743-8687-9ffcf0d170df",
+        "key": "user",
+        "name": "User",
+        "primary_descriptor": {
+          "field": "user.name"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a2c9a3-ec3b-7743-8687-9ffda893c05d",
+            "key": "name",
+            "name": "Name",
+            "type": "short_text",
+            "required": true
+          }
+        ],
+        "account": {
+          "identifiers": [
+            {
+              "kind": "email",
+              "name": "Email"
+            }
+          ],
+          "sign_in_methods": [
+            {
+              "kind": "password"
+            }
+          ],
+          "registration": {
+            "mode": "self_service",
+            "inputs": [
+              {
+                "field": "user.name",
+                "required": true
+              }
+            ]
+          }
+        },
+        "policies": [
+          {
+            "subject_uuid": "01a2c9a3-ec3b-7743-8687-9ffe70a2f7d2",
+            "key": "signed_in",
+            "operation": "use_app",
+            "allow_when": {
+              "kind": "comparison",
+              "left": {
+                "target": {
+                  "record": "current"
+                }
+              },
+              "operator": "equals",
+              "right": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            }
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "index"
+          ],
+          "index": {
+            "authorization": "public",
+            "projection": [
+              {
+                "field": "user.name"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "subject_uuid": "01a2c9a3-ec3b-7743-8687-9fff50347e39",
+        "key": "purchase",
+        "name": "Purchase",
+        "primary_descriptor": {
+          "field": "purchase.number"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a2c9a3-ec3b-7743-8687-a0001ac957b2",
+            "key": "number",
+            "name": "Number",
+            "type": "short_text",
+            "required": true
+          }
+        ],
+        "references": [
+          {
+            "subject_uuid": "01a2c9a3-ec3b-7743-8687-a001867616a9",
+            "key": "buyer",
+            "name": "Buyer",
+            "targets": [
+              "user"
+            ],
+            "required": true,
+            "on_referenced_deleted": "restrict"
+          }
+        ],
+        "scaffold": {
+          "resource_routes": [
+            "new",
+            "create"
+          ],
+          "create": {
+            "authorization": {
+              "policy": "user.signed_in",
+              "record": {
+                "kind": "environment",
+                "name": "current_account"
+              }
+            },
+            "inputs": [
+              {
+                "field": "purchase.number"
+              },
+              {
+                "association": "purchase.buyer"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

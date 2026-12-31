@@ -111,15 +111,30 @@ and is listed as `foundation_plan.gap.scaffold.input.not_generated`, when it nam
 - a target a binding also sets: the binding wins;
 - a Field of another Entity, a `has_many` Association, or the same target twice.
 
-A Reference input lists the target's records and accepts only those:
+A Reference picker offers and accepts the same set of records. Check this set before assuming a form keeps
+Account names private.
 
-| Target Entity | The control |
+1. Check the form's own Scaffold. If it displays the Association, every display must use the same Policy on
+   the same subject, either the associated record or `current_account`, for that Policy to decide the choices.
+   For example, `{"association": "purchase.supplier", "authorization": {"policy": "supplier.read_own"}}`
+   limits the picker to suppliers that `supplier.read_own` allows. A public display or a check on
+   `"scaffold_record"` does not decide which records the form offers.
+2. If the displays do not decide, use the authorization of the target's generated `show` page. If there is
+   no such page, use the generated `index`. If neither page exists, use the last three rows below.
+
+| What decides | The control |
 | --- | --- |
-| Has no Policies | Every record. |
-| Has Policies | Only records its `show` Policy allows (its `index` Policy when it has no `show`): `authorized_scope(Project.all, as: :manage, with: ProjectPolicy)`. A submitted ID outside it answers 404. |
-| The Account Entity, with Policies | An email box. Create and update assign `User.find_by(email: …)`; analysis warns `foundation_plan.rails_target.scaffold.account_lookup`, because whoever saves the form learns whether an address has an account. |
-| Has Policies, and no `show` or `index` page | No control: "No authored Policy connects Supplier records to the signed-in Account for this Reference input, so nothing decides which Supplier records it may offer or accept." A page of the form's own Entity that shows the Reference under the target's Policy, such as `{"association": "purchase.supplier", "authorization": {"policy": "supplier.read_own"}}`, gives the control, listing what that Policy allows. |
-| Pages behind a role gate, such as buyers only, and a form behind another gate, such as clerks only | No control: "This form's authorization does not prove the current_account gate that authorizes reading Supplier records." A form behind the same gate, or behind a role that the target's `in` gate lists, keeps the control, listing every record. Which records the form's users may pick is the person's decision. |
+| A public target page | Every record. A picker that follows a public Account `index` offers every Account even if the Entity has Policies. |
+| A Policy on the target records | Only records the Policy allows, as in `authorized_scope(Project.all, as: :manage, with: ProjectPolicy)`. A submitted ID outside it answers 404. |
+| A `current_account` gate that only requires sign-in | Every record if the form also requires sign-in, including through a Policy that checks ownership against `current_account`. Otherwise no control. |
+| A role gate on `current_account` | Every record if the form directly uses the same gate, or if its own `current_account` gate tests the same Field with `equals` against one literal in the read gate's `in` list. Otherwise no control. |
+| Neither source decides and the target has no Policies | Every record. |
+| Neither source decides and the target is an Account Entity with Policies | The form asks for the exact sign-in email. Create and update assign `User.find_by(email: …)`. Analysis warns `foundation_plan.rails_target.scaffold.account_lookup` because whoever saves the form learns whether an address has an account. |
+| Neither source decides and another target has Policies | No control. "No authored Policy connects Supplier records to the signed-in Account for this Reference input, so nothing decides which Supplier records it may offer or accept." |
+
+A form with a gate for clerks keeps the picker when the read gate lists clerks and buyers. If the read gate
+requires a buyer, the form loses the picker. The gap says "This form's authorization does not prove the
+current_account gate that authorizes reading Supplier records."
 
 A Reference input with no control is `foundation_plan.gap.scaffold.input.not_generated` on each form that names it.
 New and Edit are generated without the control and without its `<key>_id` parameter; for a required Reference,
