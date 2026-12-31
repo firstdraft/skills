@@ -114,12 +114,15 @@ If the browser flags an incomplete optional `date`, the person must finish or cl
 Omitting the Field on update keeps the saved date. An empty string or `nil` clears it. If Rails casts another
 value, such as `2028-02-31`, to `nil`, the model adds an error. The edit form shows the saved date with that error.
 
-Form controls fix some values that an optional Field could otherwise hold:
+A `time_zone` select starts blank when unset. A required zone needs a choice. Edit keeps a saved zone
+selected even if it is missing from the Rails list. For an optional zone, the action that receives the form
+converts a blank choice to `nil` before validation. An action without a matching form passes `""` through.
+Omitting the parameter on update leaves the value alone. See [Accounts](accounts.md#what-sign-up-asks-for)
+for sign-up and Edit details.
+
+Other controls limit what an optional Field can store:
 
 - **An optional `boolean`** is a check box, so a submitted form stores `false`, never `nil`.
-- **An optional `time_zone`** has no blank option on a Scaffold form. If the stored zone is unset or missing
-  from the list, the browser selects the first zone. Saving an unrelated edit can store that zone.
-  See [Accounts](accounts.md#what-sign-up-asks-for) for sign-up and Edit details.
 - **An optional `short_text`, `long_text`, `email`, or `url` Field** stores `""` for an empty input without
   `blank_to_null`. An `is_null` Predicate misses those records. Add `["trim", "blank_to_null"]` when a blank
   should mean absence. The `rich_text` type takes no Plan normalization.
@@ -395,7 +398,12 @@ Member.find_or_create_by!(handle: "ada", joined_on: Date.iso8601("2026-03-01"), 
 <%= render "shared/ui/date_field", form: form, attribute: :joined_on, … %>
 <%= form.datetime_local_field :last_seen_at, class: "input w-full", aria: %>
 <%= form.check_box :active, class: "checkbox", aria: %>
-<%= form.select :time_zone, ActiveSupport::TimeZone.all … .map { |zone| [zone.to_s, zone.tzinfo.canonical_identifier] }, {}, required: true, … %>
+<%
+  zone_options = ActiveSupport::TimeZone.all.map { |zone| [zone.to_s, zone.tzinfo.canonical_identifier] }
+  current_zone = form.object.time_zone
+  zone_options << [current_zone, current_zone] unless current_zone.to_s.empty?
+%>
+<%= form.select :time_zone, zone_options.uniq(&:last), {include_blank: true}, required: true, class: "select w-full", aria: %>
 
 <%# app/views/members/_member.html.erb %>
 <dd class="whitespace-pre-wrap"><%= (member.last_seen_at).then { |display_value| display_value.nil? ? t("shared.values.missing") : l(display_value, format: :long) } %></dd>
@@ -466,8 +474,9 @@ These pass analysis as `valid`:
   (`foundation_plan.gap.development_data.field_assignment.not_generated`); on a required Field the whole record is
   dropped too.
 - **A language code or time zone that does not exist,** such as `"english"` or `"Mars/Base"`, in a Predicate or an
-  example record. It is stored as written. Use IANA names (`"America/Chicago"`), because the form submits those; a
-  Rails name such as `"Central Time (US & Canada)"` never matches what the form stores.
+  example record. It is stored as written. Use IANA names such as `"America/Chicago"` to match the value
+  submitted by the standard Central Time option. A saved Rails name such as `"Central Time (US & Canada)"`
+  appears as a separate choice on Edit and keeps its value when you change another Field.
 - **`redact_from_logs`** hides the value in `inspect` only; request logs still show submitted parameters.
 
 ## Decisions to raise

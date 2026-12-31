@@ -63,6 +63,7 @@ missing from this list sorts by that date.
 
 | Release | In use from |
 | --- | --- |
+| `2026-12-30-time-zone-forms` | 2026-12-30 |
 | `2026-12-30-date-entry` | 2026-12-30 |
 | `2026-12-30-money-forms` | 2026-12-30 |
 | `2026-12-30-app-language` | 2026-12-30 |
@@ -103,6 +104,25 @@ missing from this list sorts by that date.
 | `2026-10-03-accounts-without-verification` | 2026-10-04 |
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
+
+## 2026-12-30: Preserve a blank or unlisted time zone
+
+**Compiler — live on firstdraft.com. Skills — unreleased.**
+
+- Existing apps with a time-zone select can follow the [Scaffold form guidance](https://firstdraft.github.io/firstdraft/docs/architecture/targets/rails/scaffolds.html#forms).
+  Include a blank option even for a required zone so the person must choose one. Keep a saved value
+  selected even when the list lacks it. For an optional zone, convert a submitted blank to `nil` before
+  validation. Leave omitted parameters and actions without a matching form alone. Check Account Edit too.
+- Compiler: release `2026-12-30-time-zone-forms`, in use on firstdraft.com from 2026-12-30.
+
+In older forms, editing only a date could select the first time zone in the list. Try that edit with a
+null zone and with `US/Central`. Reload both records. Check that the date changed and the zones stayed
+the same. Then clear an optional zone. Check that rules for a missing zone run and that a successful
+save stores null.
+
+A saved empty string looks blank but does not match `is_null`. It stays an empty string until someone
+submits the blank choice and the form saves successfully. Review old records before correcting them.
+A saved choice may have been intentional.
 
 ## 2026-12-30: Protect an optional date while editing a form
 

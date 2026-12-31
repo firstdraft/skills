@@ -70,7 +70,22 @@
             "key": "nickname",
             "name": "Nickname",
             "type": "short_text",
-            "required": false
+            "required": false,
+            "validations": [
+              {
+                "subject_uuid": "019f9425-5412-7152-9b2a-5b2f5841e6f2",
+                "key": "zone_missing",
+                "kind": "presence",
+                "when": {
+                  "kind": "is_null",
+                  "operand": {
+                    "target": {
+                      "field": "user.time_zone"
+                    }
+                  }
+                }
+              }
+            ]
           },
           {
             "subject_uuid": "01a2c862-0a4b-7577-8f11-a84a6ebf4a5d",

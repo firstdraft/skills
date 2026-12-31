@@ -151,8 +151,14 @@ Sign-up can require `user.starts_on` and `user.time_zone` even when both Fields 
 **Edit details** form uses the Fields' own `required` settings. The person can clear the date and choose a
 blank time zone. A required date such as `user.joined_on` stays required.
 
-A blank time zone on Edit saves `""`, so an `is_null` condition misses it. Sign-up also accepts text that the
-Edit list lacks. Saving another change can erase that zone. Check the stored value after editing.
+Someone who types `US/Central` at sign-up can change their name without losing that zone. Edit keeps the
+saved value selected even when it is missing from the Rails list. Clearing an optional time zone sets it to
+`nil` before validation. For example, if a nickname is required when the zone `is_null`, the person must
+supply one before saving the blank zone.
+
+With that condition, the README asks you to finish two sign-up tests in
+`spec/requests/account_registration_spec.rb`. Use inputs that satisfy the rule. Check that sign-up saves
+those values and that leaving Terms unchecked prevents sign-up.
 
 | Account Entity Field | Listed as an input | On the sign-up form |
 | --- | --- | --- |
