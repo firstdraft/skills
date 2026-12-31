@@ -63,10 +63,21 @@ missing from this list sorts by that date.
 
 | Release | In use from |
 | --- | --- |
+| `2026-12-30-core-minimatch` | 2026-12-31 |
 | `2026-12-30-time-zone-forms` | 2026-12-30 |
 | `2026-12-30-date-entry` | 2026-12-30 |
 | `2026-12-30-money-forms` | 2026-12-30 |
 | `2026-12-30-app-language` | 2026-12-30 |
+| `2026-12-29-core-pagy` | 2026-12-30 |
+| `2026-12-29-core-puma-debug` | 2026-12-29 |
+| `2026-12-28-core-audits` | 2026-12-29 |
+| `2026-12-20-trix-crass` | 2026-12-20 |
+| `2026-12-12-seed-validation` | 2026-12-13 |
+| `2026-12-11-core-postgres-reports` | 2026-12-12 |
+| `2026-12-10-core-puma-pagy` | 2026-12-11 |
+| `2026-12-07-fields-and-screens` | 2026-12-08 |
+| `2026-12-07-core-typeset-websocket-driver` | 2026-12-07 |
+| `2026-12-01-json-3` | 2026-12-04 |
 | `2026-12-01-preview-json-utf8` | 2026-12-01 |
 | `2026-11-30-cloudinary-url-template` | 2026-12-01 |
 | `2026-11-30-node-24-22-3` | 2026-12-01 |
@@ -105,9 +116,19 @@ missing from this list sorts by that date.
 | `2026-10-03-workshop-core` | 2026-10-03 |
 | `2026-09-29-skipped-data-defaults` | 2026-10-01 or earlier |
 
+## 2026-12-31: Use the updated interview and Rails guidance
+
+**Skills — released in plugin 0.14.6.**
+
+- Existing apps can use the five December 30 entries below to check their forms and project notes.
+  Updating the plugin leaves the app's code unchanged.
+
+The interview now carries the owner's terminology into the app. The Rails references cover Money,
+optional dates, time zones, Account pickers and unique indexes. The bundled CLI remains at 0.14.3.
+
 ## 2026-12-30: Check Account pickers and unique indexes
 
-**Skills — unreleased.**
+**Skills — released in plugin 0.14.6.**
 
 - Existing apps can check which Accounts each form offers and accepts. For a uniqueness rule left out of the
   model, check the schema for a matching unique index and test that the app rejects duplicates.
@@ -119,7 +140,7 @@ when a picker offers every Account and when the form asks for an exact sign-in e
 
 ## 2026-12-30: Preserve a blank or unlisted time zone
 
-**Compiler — live on firstdraft.com. Skills — unreleased.**
+**Compiler — live on firstdraft.com. Skills — released in plugin 0.14.6.**
 
 - Existing apps with a time-zone select can follow the [Scaffold form guidance](https://firstdraft.github.io/firstdraft/docs/architecture/targets/rails/scaffolds.html#forms).
   Include a blank option even for a required zone so the person must choose one. Keep a saved value
@@ -138,7 +159,7 @@ A saved choice may have been intentional.
 
 ## 2026-12-30: Protect an optional date while editing a form
 
-**Compiler — live on firstdraft.com. Skills — unreleased.**
+**Compiler — live on firstdraft.com. Skills — released in plugin 0.14.6.**
 
 - Existing apps with optional dates can adopt the [model check](https://firstdraft.github.io/firstdraft/docs/architecture/targets/rails/fields.html#optional-dates)
   and [form behavior](https://firstdraft.github.io/firstdraft/docs/architecture/targets/rails/ui.html#ownership-and-composition)
@@ -157,7 +178,7 @@ at sign-up and let the person clear it later.
 
 ## 2026-12-30: Enter amounts with a point or a comma
 
-**Compiler — live on firstdraft.com. Skills — unreleased.**
+**Compiler — live on firstdraft.com. Skills — released in plugin 0.14.6.**
 
 - Existing apps can adopt the [Money example](skills/create-full-stack-app/references/plan/money-fields.md#generates).
   Update the inputs, model writers, validations and translations together. Check that `12,50` and `12.50`
@@ -169,7 +190,7 @@ errors. Plan amounts still use canonical decimal strings.
 
 ## 2026-12-30: Keep the owner's terms from Screen to app
 
-**Compiler — live on firstdraft.com. Skills — unreleased.**
+**Compiler — live on firstdraft.com. Skills — released in plugin 0.14.6.**
 
 - Existing apps can update their glossary or start `GLOSSARY.md` at the app root if they have none.
   Only do this when different readings would change how the app works.
@@ -278,20 +299,21 @@ Ask about any remaining conflict before changing that behavior. The dates alone 
 
 ## 2026-12-12: Allow empty documents in required JSON Fields
 
-**Compiler, Analysis and Skills — unreleased.**
+**Compiler and Analysis — live on firstdraft.com. Skills — released in plugin 0.14.0.**
 
 - Existing apps: check whether empty objects and arrays are valid for each required JSON Field. If they are,
   replace the Rails presence check with the [generated nil check](skills/create-full-stack-app/references/plan/json-fields.md#generates).
   Update the model spec to accept `{}` and `[]` and reject `nil`. Restore any missing example records. For seeds
   that look up a record by a JSON array, [compare the whole array](skills/create-full-stack-app/references/plan/json-fields.md#full-example).
   Run the seeds twice in a disposable database and check that the same records remain.
+- Compiler: release `2026-12-12-seed-validation`, in use on firstdraft.com from 2026-12-13.
 
 An empty object or array satisfies a required JSON Field. Blank input and JSON `null` still fail. Example records
 take objects or arrays directly. Keep any application-specific rules that require particular keys.
 
 ## 2026-12-12: Check sample records before Plan review
 
-**Skills and Analysis — unreleased.**
+**Analysis — live on firstdraft.com. Skills — released in plugin 0.14.0.**
 
 - Existing apps: optional. Check the Data section of the generated README for records and values to restore
   before the preview. Verify the examples in the running app.
@@ -361,11 +383,12 @@ For a Plan-only Project, [resume with the current Plan's ETag](skills/create-ful
 
 ## 2026-12-04: Model contact email and stored link names
 
-**Skills — released in plugin 0.13.0.**
+**Compiler — live on firstdraft.com. Skills — released in plugin 0.13.0.**
 
 - Replaced: an operator can now [move an eligible Project to Plan 0.25 on its original URL](#2026-12-08-resume-planning-on-the-same-project).
 - Existing apps: optional. For a contact address or link name you already store, decide which syntax, blank
   handling, and uniqueness rules are right, then apply them in your model, forms, tests, and any database migration.
+- Compiler: release `2026-12-07-fields-and-screens`, in use on firstdraft.com from 2026-12-08.
 
 The Skill and bundled CLI use Plan 0.25. Choose an `email` Field for a contact address with an email input and
 syntax validation, or a `slug` Field for a stored link name such as `larkfield-goods`. Ask whether the value is
