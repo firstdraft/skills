@@ -1,0 +1,55 @@
+{
+  "format": "firstdraft.foundation-plan/0.25",
+  "target": {
+    "id": "rails",
+    "profile": "rails/2026-12-04"
+  },
+  "application": {
+    "key": "badges",
+    "name": "Badges",
+    "native": {},
+    "delivery": {},
+    "entities": [
+      {
+        "subject_uuid": "01a2c9a3-ec3c-7746-824a-cdc0be625d7d",
+        "key": "badge",
+        "name": "Badge",
+        "primary_descriptor": {
+          "field": "badge.label"
+        },
+        "fields": [
+          {
+            "subject_uuid": "01a2c9a3-ec3c-7746-824a-cdc1d618f94f",
+            "key": "label",
+            "name": "Label",
+            "type": "short_text",
+            "required": true
+          },
+          {
+            "subject_uuid": "01a2c9a3-ec3c-7746-824a-cdc22778be79",
+            "key": "code",
+            "name": "Code",
+            "type": "long_text",
+            "required": false
+          }
+        ],
+        "validations": [
+          {
+            "subject_uuid": "01a2c9a3-ec3c-7746-824a-cdc3d61d88e4",
+            "key": "unique_code",
+            "kind": "uniqueness",
+            "targets": [
+              {
+                "field": "badge.code"
+              }
+            ],
+            "nulls": "distinct",
+            "error_target": {
+              "field": "badge.code"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -200,10 +200,15 @@ Members must be required and stored: `email`, `short_text`, `slug`, `integer`, `
 `enum`, `url`, `language_code`, `time_zone`, `secure_token`, or a single-target Reference. A `case_insensitive`
 Field becomes `citext`, so its uniqueness ignores case without an option.
 
-Left out, with an empty method: an optional member, a `boolean`, `long_text`, or ordinal `enum` member, a `when`
-with `or` or `not`, and a single Reference with no `when`. When every member is a plain column and there is no
-`when`, the unique index is still generated, so the database refuses duplicates while the model does not. For "one
-record per parent", set `"one_to_one": true` on the [Reference](references.md) instead of a uniqueness rule.
+First Draft leaves the model rule out for an optional member, a `boolean`, `long_text`, or ordinal `enum` member,
+a `when` with `or` or `not`, or a single Reference with no `when`. You get an empty method and a failing example.
+For "one record per parent", set `"one_to_one": true` on the [Reference](references.md) instead of a uniqueness rule.
+
+An omitted model rule can still get a unique index. It must have no `when` and name 1 to 32 distinct, indexable
+columns. A single-target Reference contributes its foreign key. A multi-target Reference, upload, State Machine,
+`counter`, `long_text`, `rich_text`, `json`, or Field marked `"encrypted_at_rest": true` leaves the whole rule
+without an index. For example, an optional `long_text` code gets a text column and no unique index. Check the
+gap to see whether Compile added an index. Write the missing validation even when the database rejects duplicates.
 
 ## What `when` can say
 
@@ -496,7 +501,8 @@ These pass as `valid`:
 - **A pattern that is not a valid regexp**, such as `"\\A[A-Z\\z"`. It is left out as outside the grammar, with no
   error.
 - **`"maximum": 0`.** Generates `length: {maximum: 0}`, which accepts only an empty value.
-- **A uniqueness rule over a single Reference.** Left out, with a unique index. Use `"one_to_one": true`.
+- **An unconditional uniqueness rule over one single-target Reference.** Left out, with a unique index. Use
+  `"one_to_one": true`.
 - **A conditional rule that a form's examples would break.** The create and update request examples and each form's
   browser example submit a sample value for every input the form offers. A create keeps the defaults and the starting
   state for the rest, and an update starts from a factory record. Each example is generated when those values leave
