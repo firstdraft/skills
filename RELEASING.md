@@ -129,6 +129,23 @@ current page still calls it a candidate or unreleased. Run `sh script/check` on 
 the PR, or the next ordinary PR fails instead. Merging the PR changes the live catalog for Claude and Codex users.
 It does not refresh existing installations.
 
+## 5. Update both cloud workshops
+
+The [Starter](https://github.com/firstdraft/starter/blob/main/bin/firstdraft-start) downloads the workshop scripts
+from `firstdraft/fd-workshop-setup`. New workspaces use the package those scripts pin. Changing the catalog
+or npm `latest` leaves those pins in place.
+
+Once the published tarball matches the digest at `claude-v<x.y.z>`, open one workshop pull request for
+[Claude Cloud](https://github.com/firstdraft/fd-workshop-setup/blob/main/claude-cloud/begin) and
+[Codex Cloud](https://github.com/firstdraft/fd-workshop-setup/blob/main/codex-cloud/begin).
+In both `begin` scripts, set the download URL to npm's `dist.tarball` and the SHA-256 to
+`plugin_source.tarball_sha256` from the tagged `release/compatibility.json`. If the bundled CLI changed, update
+the version checks and messages in both scripts and the assertions in `test/claude-cloud.sh` and `test/codex-cloud.sh`.
+
+Review the change and wait for both Linux setup checks before merging. Confirm both checks on workshop `main`.
+Existing workspaces keep their original runtime. The service release verifier checks both pins before it prints
+the release record. If it stopped here, rerun the same release command after the workshop merge.
+
 ## Reproduce CI locally
 
 Without `--cli-root`, `sh script/check` packs the plugin with a stub CLI. CI uses the pinned CLI checkout, and adds
